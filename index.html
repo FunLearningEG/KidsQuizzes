@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بوابة امتحانات الأولاد - FunLearningEG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #0b111a;
+      --bg-card: #131d2b;
+      --bg-card-hover: #192638;
+      --accent-teal: #045d7d;
+      --accent-teal-bright: #0c85b0;
+      --accent-violet: #8a2be2;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --danger: #ef4444;
+      --success: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top right, rgba(4, 93, 125, 0.25), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(138, 43, 226, 0.16), transparent 45%),
+                  var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* شاشة الرمز السري PIN */
+    #pin-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .pin-box {
+      width: 100%;
+      max-width: 400px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .pin-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(4, 93, 125, 0.25);
+      color: #67d4fc;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .pin-box h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .pin-box p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 22px;
+    }
+
+    .pin-input-wrap {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .pin-input {
+      width: 180px;
+      text-align: center;
+      letter-spacing: 10px;
+      font-size: 1.5rem;
+      font-weight: 800;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: var(--bg-main);
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .pin-input:focus {
+      border-color: var(--accent-teal-bright);
+      box-shadow: 0 0 0 3px rgba(12, 133, 176, 0.25);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-teal-bright), var(--accent-violet));
+      color: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+
+    .pin-error {
+      min-height: 24px;
+      color: #f87171;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    /* الصفحة الرئيسية بعد الدخول */
+    #portal-screen {
+      display: none;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 32px 20px 60px;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+    }
+
+    .brand-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+    }
+
+    .brand-sub {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .btn-lock {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-lock:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    /* أزرار تصفية المواد */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent-teal);
+      color: #fff;
+      border-color: var(--accent-teal-bright);
+    }
+
+    /* شبكة بطاقات الامتحانات */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .quiz-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.2s, background 0.2s, border-color 0.2s;
+    }
+
+    .quiz-card:hover {
+      transform: translateY(-3px);
+      background: var(--bg-card-hover);
+      border-color: rgba(12, 133, 176, 0.45);
+    }
+
+    .subject-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(138, 43, 226, 0.18);
+      color: #d8b4fe;
+      margin-bottom: 10px;
+    }
+
+    .quiz-card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .quiz-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .quiz-link {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      padding: 11px 14px;
+      border-radius: 11px;
+      background: var(--accent-teal);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+
+    .quiz-link:hover {
+      background: var(--accent-teal-bright);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- شاشة إدخال الرمز السري -->
+  <section id="pin-screen">
+    <div class="pin-box">
+      <div class="pin-badge">منصة الاختبارات</div>
+      <h1>أهلاً بالأبطال</h1>
+      <p>أدخل الرمز السري لفتح قائمة الامتحانات التفاعلية</p>
+      <form id="pin-form">
+        <div class="pin-input-wrap">
+          <input
+            type="password"
+            id="pin-input"
+            class="pin-input"
+            inputmode="numeric"
+            maxlength="6"
+            placeholder="••••"
+            autocomplete="off"
+            required
+          />
+        </div>
+        <button type="submit" class="btn-primary">دخول إلى الامتحانات</button>
+        <div id="pin-error" class="pin-error"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- واجهة الامتحانات بعد إدخال الرمز -->
+  <main id="portal-screen">
+    <header class="top-bar">
+      <div>
+        <div class="brand-title">امتحاناتي التفاعلية</div>
+        <div class="brand-sub">اختر المادة وابدأ الحل بثقة</div>
+      </div>
+      <button type="button" id="lock-btn" class="btn-lock">قفل الشاشة</button>
+    </header>
+
+    <nav class="filters" id="filters-bar" aria-label="تصفية حسب المادة">
+      <button type="button" class="filter-btn active" data-subject="الكل">الكل</button>
+      <button type="button" class="filter-btn" data-subject="العلوم">العلوم</button>
+      <button type="button" class="filter-btn" data-subject="الدراسات">الدراسات</button>
+      <button type="button" class="filter-btn" data-subject="الرياضيات">الرياضيات</button>
+    </nav>
+
+    <section class="grid" id="quizzes-grid"></section>
+  </main>
+
+  <script>
+    // 1. غيّر الرمز السري هنا إلى الرقم الذي يناسبك
+    const SECRET_PIN = "1234";
+
+    // 2. أضف امتحاناتك هنا كلما رفعت ملف HTML جديد إلى المستودع
+    const QUIZZES = [
+      {
+        title: "العظام والعضلات والمفاصل",
+        subject: "العلوم",
+        description: "اختبار تفاعلي لمراجعة تركيب العظام وأنواع المفاصل.",
+        file: "science-bones-muscles.html"
+      },
+      {
+        title: "مراجعة الدراسات الاجتماعية",
+        subject: "الدراسات",
+        description: "أسئلة متنوعة لتثبيت المفاهيم والخرائط الأساسية.",
+        file: "social-studies-1.html"
+      },
+      {
+        title: "تحدي الأرقام والعمليات",
+        subject: "الرياضيات",
+        description: "تدريب سريع على العد والجمع والطرح الذهني.",
+        file: "math-challenge-1.html"
+      }
+    ];
+
+    const pinScreen = document.getElementById("pin-screen");
+    const portalScreen = document.getElementById("portal-screen");
+    const pinForm = document.getElementById("pin-form");
+    const pinInput = document.getElementById("pin-input");
+    const pinError = document.getElementById("pin-error");
+    const lockBtn = document.getElementById("lock-btn");
+    const quizzesGrid = document.getElementById("quizzes-grid");
+    const filtersBar = document.getElementById("filters-bar");
+
+    let activeSubject = "الكل";
+
+    function unlockPortal() {
+      sessionStorage.setItem("kids_pin_ok", "1");
+      pinScreen.style.display = "none";
+      portalScreen.style.display = "block";
+      renderQuizzes();
+    }
+
+    function lockPortal() {
+      sessionStorage.removeItem("kids_pin_ok");
+      pinInput.value = "";
+      pinError.textContent = "";
+      portalScreen.style.display = "none";
+      pinScreen.style.display = "flex";
+      pinInput.focus();
+    }
+
+    function renderQuizzes() {
+      const filtered = activeSubject === "الكل"
+        ? QUIZZES
+        : QUIZZES.filter((q) => q.subject === activeSubject);
+
+      quizzesGrid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        quizzesGrid.innerHTML = `<p style="color: var(--text-muted);">لا توجد امتحانات مضافة في هذا القسم حالياً.</p>`;
+        return;
+      }
+
+      filtered.forEach((quiz) => {
+        const card = document.createElement("article");
+        card.className = "quiz-card";
+        card.innerHTML = `
+          <div>
+            <span class="subject-tag">${quiz.subject}</span>
+            <h3>${quiz.title}</h3>
+            <p>${quiz.description}</p>
+          </div>
+          <a class="quiz-link" href="${quiz.file}">ابدأ الامتحان</a>
+        `;
+        quizzesGrid.appendChild(card);
+      });
+    }
+
+    pinForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (pinInput.value.trim() === SECRET_PIN) {
+        pinError.textContent = "";
+        unlockPortal();
+      } else {
+        pinError.textContent = "الرمز السري غير صحيح، حاول مرة أخرى.";
+        pinInput.select();
+      }
+    });
+
+    lockBtn.addEventListener("click", lockPortal);
+
+    filtersBar.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeSubject = btn.dataset.subject;
+      renderQuizzes();
+    });
+
+    if (sessionStorage.getItem("kids_pin_ok") === "1") {
+      unlockPortal();
+    } else {
+      pinInput.focus();
+    }
+  </script>
+</body>
+</html>
