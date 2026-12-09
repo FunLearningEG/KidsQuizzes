@@ -18,8 +18,6 @@
       --text-main: #f1f5f9;
       --text-muted: #94a3b8;
       --border-soft: rgba(255, 255, 255, 0.08);
-      --danger: #ef4444;
-      --success: #10b981;
     }
 
     * {
@@ -155,7 +153,7 @@
       border: 1px solid var(--border-soft);
       border-radius: 18px;
       padding: 20px 24px;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
     }
 
     .brand-title {
@@ -185,42 +183,84 @@
       background: rgba(255, 255, 255, 0.12);
     }
 
-    /* أزرار تصفية المواد */
-    .filters {
+    /* شريط التنقل الهرمي (المادة / الوحدة / الدرس) */
+    .nav-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 24px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px 18px;
+      margin-bottom: 22px;
     }
 
-    .filter-btn {
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--border-soft);
-      background: var(--bg-card);
-      color: var(--text-muted);
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .crumb-btn {
+      background: transparent;
+      border: none;
+      color: #67d4fc;
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s;
+      padding: 2px 6px;
+      border-radius: 6px;
     }
 
-    .filter-btn.active,
-    .filter-btn:hover {
-      background: var(--accent-teal);
-      color: #fff;
-      border-color: var(--accent-teal-bright);
+    .crumb-btn:hover {
+      background: rgba(12, 133, 176, 0.16);
     }
 
-    /* شبكة بطاقات الامتحانات */
+    .crumb-current {
+      color: var(--text-main);
+    }
+
+    .crumb-sep {
+      color: var(--text-muted);
+    }
+
+    .btn-back {
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      padding: 6px 14px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-back:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .section-heading {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      color: #e2e8f0;
+    }
+
+    /* شبكة البطاقات */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 18px;
     }
 
-    .quiz-card {
+    .card-item {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
       border-radius: 18px;
@@ -232,13 +272,13 @@
       transition: transform 0.2s, background 0.2s, border-color 0.2s;
     }
 
-    .quiz-card:hover {
+    .card-item:hover {
       transform: translateY(-3px);
       background: var(--bg-card-hover);
       border-color: rgba(12, 133, 176, 0.45);
     }
 
-    .subject-tag {
+    .tag {
       display: inline-block;
       font-size: 0.78rem;
       font-weight: 700;
@@ -249,30 +289,36 @@
       margin-bottom: 10px;
     }
 
-    .quiz-card h3 {
+    .card-item h3 {
       font-size: 1.15rem;
       font-weight: 800;
       margin-bottom: 6px;
     }
 
-    .quiz-card p {
+    .card-item p {
       color: var(--text-muted);
       font-size: 0.9rem;
     }
 
+    .action-btn,
     .quiz-link {
       display: block;
+      width: 100%;
       text-align: center;
       text-decoration: none;
+      border: none;
+      font-family: inherit;
       padding: 11px 14px;
       border-radius: 11px;
       background: var(--accent-teal);
       color: #fff;
       font-weight: 700;
       font-size: 0.95rem;
+      cursor: pointer;
       transition: background 0.2s;
     }
 
+    .action-btn:hover,
     .quiz-link:hover {
       background: var(--accent-teal-bright);
     }
@@ -305,39 +351,66 @@
     </div>
   </section>
 
-  <!-- واجهة الامتحانات بعد إدخال الرمز -->
+  <!-- واجهة الامتحانات الهرمية: المادة -> الوحدة -> الدرس -->
   <main id="portal-screen">
     <header class="top-bar">
       <div>
         <div class="brand-title">امتحاناتي التفاعلية</div>
-        <div class="brand-sub">اختر المادة وابدأ الحل بثقة</div>
+        <div class="brand-sub">اختر المادة ثم الوحدة ثم الدرس لبدء الامتحان</div>
       </div>
       <button type="button" id="lock-btn" class="btn-lock">قفل الشاشة</button>
     </header>
 
-    <nav class="filters" id="filters-bar" aria-label="تصفية حسب المادة">
-      <button type="button" class="filter-btn active" data-subject="الكل">الكل</button>
-      <button type="button" class="filter-btn" data-subject="العلوم">العلوم</button>
-      <button type="button" class="filter-btn" data-subject="الدراسات">الدراسات</button>
-      <button type="button" class="filter-btn" data-subject="الرياضيات">الرياضيات</button>
-    </nav>
+    <div class="nav-bar" id="nav-bar">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <button type="button" id="back-btn" class="btn-back" style="display: none;">رجوع</button>
+    </div>
 
-    <section class="grid" id="quizzes-grid"></section>
+    <h2 class="section-heading" id="section-heading">اختر المادة</h2>
+    <section class="grid" id="content-grid"></section>
   </main>
 
   <script>
-    // 1. غيّر الرمز السري هنا إلى الرقم الذي يناسبك
+    // 1. الرمز السري للبوابة
     const SECRET_PIN = "1234";
 
-    // 2. قائمة الامتحانات المربوطة بملفات HTML المرفوعة في المستودع
-    const QUIZZES = [
+    // 2. الهيكل الهرمي: المادة -> الوحدات -> الدروس
+    const CURRICULUM = [
       {
-        title: "الدرس الأول: موقع مصر الفلكي",
-        subject: "الدراسات",
-        description: "اختبار تفاعلي على خطوط الطول ودوائر العرض وموقع مصر الفلكي وحساب فروق التوقيت.",
-        file: "Social-U1-L1.html"
+        id: "social",
+        name: "الدراسات الاجتماعية",
+        description: "جغرافيا وتاريخ ومفاهيم الخرائط والموقع.",
+        units: [
+          {
+            id: "u1",
+            name: "الوحدة الأولى",
+            description: "مصر موقع متميز وطبيعة متنوعة.",
+            lessons: [
+              {
+                title: "الدرس الأول: موقع مصر الفلكي",
+                description: "اختبار تفاعلي على خطوط الطول ودوائر العرض وموقع مصر الفلكي وحساب فروق التوقيت.",
+                file: "Social-U1-L1.html"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "science",
+        name: "العلوم",
+        description: "اختبارات تفاعلية في مادة العلوم.",
+        units: []
+      },
+      {
+        id: "math",
+        name: "الرياضيات",
+        description: "اختبارات وتمارين تفاعلية في الرياضيات.",
+        units: []
       }
     ];
+
+    let selectedSubjectId = null;
+    let selectedUnitId = null;
 
     const pinScreen = document.getElementById("pin-screen");
     const portalScreen = document.getElementById("portal-screen");
@@ -345,53 +418,173 @@
     const pinInput = document.getElementById("pin-input");
     const pinError = document.getElementById("pin-error");
     const lockBtn = document.getElementById("lock-btn");
-    const quizzesGrid = document.getElementById("quizzes-grid");
-    const filtersBar = document.getElementById("filters-bar");
+    const breadcrumbEl = document.getElementById("breadcrumb");
+    const backBtn = document.getElementById("back-btn");
+    const sectionHeading = document.getElementById("section-heading");
+    const contentGrid = document.getElementById("content-grid");
 
-    let activeSubject = "الكل";
+    function getSelectedSubject() {
+      return CURRICULUM.find((s) => s.id === selectedSubjectId) || null;
+    }
+
+    function getSelectedUnit() {
+      const subj = getSelectedSubject();
+      if (!subj) return null;
+      return subj.units.find((u) => u.id === selectedUnitId) || null;
+    }
+
+    function renderBreadcrumb() {
+      const subj = getSelectedSubject();
+      const unit = getSelectedUnit();
+      const parts = [];
+
+      if (!subj) {
+        parts.push(`<span class="crumb-current">المواد الدراسية</span>`);
+        backBtn.style.display = "none";
+      } else {
+        parts.push(`<button type="button" class="crumb-btn" data-nav="root">المواد الدراسية</button>`);
+        parts.push(`<span class="crumb-sep">/</span>`);
+
+        if (!unit) {
+          parts.push(`<span class="crumb-current">${subj.name}</span>`);
+        } else {
+          parts.push(`<button type="button" class="crumb-btn" data-nav="subject">${subj.name}</button>`);
+          parts.push(`<span class="crumb-sep">/</span>`);
+          parts.push(`<span class="crumb-current">${unit.name}</span>`);
+        }
+        backBtn.style.display = "inline-block";
+      }
+
+      breadcrumbEl.innerHTML = parts.join("");
+    }
+
+    function renderView() {
+      renderBreadcrumb();
+      contentGrid.innerHTML = "";
+
+      const subj = getSelectedSubject();
+      const unit = getSelectedUnit();
+
+      // المستوى 1: عرض المواد
+      if (!subj) {
+        sectionHeading.textContent = "اختر المادة الدراسية";
+        CURRICULUM.forEach((s) => {
+          const totalLessons = s.units.reduce((acc, u) => acc + u.lessons.length, 0);
+          const card = document.createElement("article");
+          card.className = "card-item";
+          card.innerHTML = `
+            <div>
+              <span class="tag">${s.units.length} وحدة • ${totalLessons} درس</span>
+              <h3>${s.name}</h3>
+              <p>${s.description}</p>
+            </div>
+            <button type="button" class="action-btn" data-subject="${s.id}">فتح المادة</button>
+          `;
+          contentGrid.appendChild(card);
+        });
+        return;
+      }
+
+      // المستوى 2: عرض وحدات المادة المختارة
+      if (!unit) {
+        sectionHeading.textContent = `${subj.name} — اختر الوحدة`;
+        if (!subj.units.length) {
+          contentGrid.innerHTML = `<p style="color: var(--text-muted);">لا توجد وحدات مضافة في هذه المادة حالياً.</p>`;
+          return;
+        }
+        subj.units.forEach((u) => {
+          const card = document.createElement("article");
+          card.className = "card-item";
+          card.innerHTML = `
+            <div>
+              <span class="tag">${subj.name} • ${u.lessons.length} درس</span>
+              <h3>${u.name}</h3>
+              <p>${u.description}</p>
+            </div>
+            <button type="button" class="action-btn" data-unit="${u.id}">عرض الدروس</button>
+          `;
+          contentGrid.appendChild(card);
+        });
+        return;
+      }
+
+      // المستوى 3: عرض دروس الوحدة المختارة
+      sectionHeading.textContent = `${subj.name} ← ${unit.name} — اختر الدرس`;
+      if (!unit.lessons.length) {
+        contentGrid.innerHTML = `<p style="color: var(--text-muted);">لا توجد دروس مضافة في هذه الوحدة حالياً.</p>`;
+        return;
+      }
+      unit.lessons.forEach((lesson) => {
+        const card = document.createElement("article");
+        card.className = "card-item";
+        card.innerHTML = `
+          <div>
+            <span class="tag">${unit.name}</span>
+            <h3>${lesson.title}</h3>
+            <p>${lesson.description}</p>
+          </div>
+          <a class="quiz-link" href="${lesson.file}">ابدأ الامتحان</a>
+        `;
+        contentGrid.appendChild(card);
+      });
+    }
 
     function unlockPortal() {
       sessionStorage.setItem("kids_pin_ok", "1");
       pinScreen.style.display = "none";
       portalScreen.style.display = "block";
-      renderQuizzes();
+      selectedSubjectId = null;
+      selectedUnitId = null;
+      renderView();
     }
 
     function lockPortal() {
       sessionStorage.removeItem("kids_pin_ok");
       pinInput.value = "";
       pinError.textContent = "";
+      selectedSubjectId = null;
+      selectedUnitId = null;
       portalScreen.style.display = "none";
       pinScreen.style.display = "flex";
       pinInput.focus();
     }
 
-    function renderQuizzes() {
-      const filtered = activeSubject === "الكل"
-        ? QUIZZES
-        : QUIZZES.filter((q) => q.subject === activeSubject);
-
-      quizzesGrid.innerHTML = "";
-
-      if (filtered.length === 0) {
-        quizzesGrid.innerHTML = `<p style="color: var(--text-muted);">لا توجد امتحانات مضافة في هذا القسم حالياً.</p>`;
+    contentGrid.addEventListener("click", (e) => {
+      const subjBtn = e.target.closest("[data-subject]");
+      if (subjBtn) {
+        selectedSubjectId = subjBtn.dataset.subject;
+        selectedUnitId = null;
+        renderView();
         return;
       }
 
-      filtered.forEach((quiz) => {
-        const card = document.createElement("article");
-        card.className = "quiz-card";
-        card.innerHTML = `
-          <div>
-            <span class="subject-tag">${quiz.subject}</span>
-            <h3>${quiz.title}</h3>
-            <p>${quiz.description}</p>
-          </div>
-          <a class="quiz-link" href="${quiz.file}">ابدأ الامتحان</a>
-        `;
-        quizzesGrid.appendChild(card);
-      });
-    }
+      const unitBtn = e.target.closest("[data-unit]");
+      if (unitBtn) {
+        selectedUnitId = unitBtn.dataset.unit;
+        renderView();
+      }
+    });
+
+    breadcrumbEl.addEventListener("click", (e) => {
+      const navBtn = e.target.closest("[data-nav]");
+      if (!navBtn) return;
+      if (navBtn.dataset.nav === "root") {
+        selectedSubjectId = null;
+        selectedUnitId = null;
+      } else if (navBtn.dataset.nav === "subject") {
+        selectedUnitId = null;
+      }
+      renderView();
+    });
+
+    backBtn.addEventListener("click", () => {
+      if (selectedUnitId) {
+        selectedUnitId = null;
+      } else if (selectedSubjectId) {
+        selectedSubjectId = null;
+      }
+      renderView();
+    });
 
     pinForm.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -405,15 +598,6 @@
     });
 
     lockBtn.addEventListener("click", lockPortal);
-
-    filtersBar.addEventListener("click", (e) => {
-      const btn = e.target.closest(".filter-btn");
-      if (!btn) return;
-      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      activeSubject = btn.dataset.subject;
-      renderQuizzes();
-    });
 
     if (sessionStorage.getItem("kids_pin_ok") === "1") {
       unlockPortal();
