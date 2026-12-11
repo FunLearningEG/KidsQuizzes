@@ -39,7 +39,7 @@
     }
 
     .container {
-      max-width: 920px;
+      max-width: 960px;
       margin: 0 auto;
     }
 
@@ -145,12 +145,23 @@
       border-color: rgba(12, 133, 176, 0.5);
     }
 
+    .subject-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #d8b4fe;
+      background: rgba(138, 43, 226, 0.18);
+      padding: 2px 10px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
     .subject-meta {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 10px;
-      font-size: 0.83rem;
+      margin-top: 12px;
+      font-size: 0.82rem;
       color: #67d4fc;
       font-weight: 700;
     }
@@ -163,7 +174,7 @@
     }
 
     .subject-card h2 {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 800;
       margin-bottom: 6px;
     }
@@ -339,14 +350,14 @@
     <section class="hero">
       <div class="hero-top">
         <h1 id="hero-title">منصة الاختبارات التفاعلية</h1>
-        <button type="button" class="btn-switch-subject" id="switch-subject-btn">← تغيير المادة</button>
+        <button type="button" class="btn-switch-subject" id="switch-subject-btn">← جميع المواد</button>
       </div>
       <p id="hero-subtitle">اختر المادة الدراسية أولاً لعرض وحداتها ودروسها وتقييماتها التفاعلية.</p>
 
       <div class="stats-row">
         <div class="stat-box">
           <div class="stat-value" id="stat-primary-val">0</div>
-          <div class="stat-label" id="stat-primary-label">إجمالي المواد المتاحة</div>
+          <div class="stat-label" id="stat-primary-label">إجمالي المواد</div>
         </div>
         <div class="stat-box">
           <div class="stat-value" id="stat-secondary-val">0</div>
@@ -359,11 +370,10 @@
       </div>
     </section>
 
-    <!-- شاشة اختيار المواد -->
+    <!-- شاشة اختيار المواد بنفس الترتيب المطلوب -->
     <section id="subjects-view">
       <h2 class="section-title">المواد الدراسية</h2>
       <div class="subjects-grid" id="subjects-grid"></div>
-      <div class="empty-state" id="subjects-empty">لا توجد مواد دراسية مضافة في ملف lessons.js بعد.</div>
     </section>
 
     <!-- شاشة دروس وتقييمات المادة المختارة -->
@@ -379,12 +389,26 @@
       </div>
 
       <div class="lessons-grid" id="lessons-grid"></div>
-      <div class="empty-state" id="lessons-empty">لا توجد اختبارات مطابقة لخيارات البحث الحالية.</div>
+      <div class="empty-state" id="lessons-empty">لا توجد اختبارات مضافة لهذه المادة أو مطابقة للبحث حالياً.</div>
     </section>
   </div>
 
   <script src="lessons.js"></script>
   <script>
+    const ORDERED_SUBJECTS = [
+      "اللغة العربية",
+      "التربية الدينية الإسلامية",
+      "الدراسات الاجتماعية",
+      "الرياضة",
+      "العلوم",
+      "تكنولوجيا المعلومات والاتصالات",
+      "English",
+      "English \"Connect Plus\"",
+      "Math",
+      "Science",
+      "ICT"
+    ];
+
     const lessons = Array.isArray(window.QUIZ_LESSONS) ? window.QUIZ_LESSONS : [];
     let selectedSubject = null;
     let selectedUnit = "الكل";
@@ -402,7 +426,6 @@
 
     const subjectsViewEl = document.getElementById("subjects-view");
     const subjectsGridEl = document.getElementById("subjects-grid");
-    const subjectsEmptyEl = document.getElementById("subjects-empty");
 
     const subjectViewEl = document.getElementById("subject-view");
     const lessonsGridEl = document.getElementById("lessons-grid");
@@ -410,24 +433,47 @@
     const filtersEl = document.getElementById("unit-filters");
     const searchEl = document.getElementById("search-input");
 
+    function normalizeSubjectKey(name) {
+      return String(name || "")
+        .replace(/[“”"]/g, "")
+        .replace(/\s+/g, " ")
+        .trim()
+        .toLowerCase();
+    }
+
     function getSubjectsList() {
-      const map = new Map();
+      const grouped = new Map();
+
       lessons.forEach((item) => {
-        const subjectName = (item.subject || "مادة عامة").trim();
-        if (!map.has(subjectName)) {
-          map.set(subjectName, {
-            name: subjectName,
-            items: [],
-            units: new Set(),
-            questionsCount: 0
-          });
+        const key = normalizeSubjectKey(item.subject);
+        if (!grouped.has(key)) {
+          grouped.set(key, []);
         }
-        const entry = map.get(subjectName);
-        entry.items.push(item);
-        if (item.unit) entry.units.add(item.unit);
-        entry.questionsCount += Number(item.questionsCount) || 0;
+        grouped.get(key).push(item);
       });
-      return Array.from(map.values());
+
+      const orderedNames = [...ORDERED_SUBJECTS];
+      lessons.forEach((item) => {
+        const rawName = String(item.subject || "").trim();
+        if (!rawName) return;
+        const exists = orderedNames.some((n) => normalizeSubjectKey(n) === normalizeSubjectKey(rawName));
+        if (!exists) {
+          orderedNames.push(rawName);
+        }
+      });
+
+      return orderedNames.map((name, idx) => {
+        const items = grouped.get(normalizeSubjectKey(name)) || [];
+        const units = new Set(items.map((item) => item.unit).filter(Boolean));
+        const questionsCount = items.reduce((acc, item) => acc + (Number(item.questionsCount) || 0), 0);
+        return {
+          order: idx + 1,
+          name,
+          items,
+          unitsCount: units.size,
+          questionsCount
+        };
+      });
     }
 
     function renderStats() {
@@ -435,12 +481,14 @@
         const subjects = getSubjectsList();
         const totalQuestions = lessons.reduce((acc, item) => acc + (Number(item.questionsCount) || 0), 0);
         statPrimaryValEl.textContent = subjects.length;
-        statPrimaryLabelEl.textContent = "إجمالي المواد المتاحة";
+        statPrimaryLabelEl.textContent = "إجمالي المواد";
         statSecondaryValEl.textContent = lessons.length;
         statSecondaryLabelEl.textContent = "إجمالي الاختبارات المتاحة";
         statQuestionsValEl.textContent = totalQuestions;
       } else {
-        const subjectItems = lessons.filter((item) => (item.subject || "مادة عامة").trim() === selectedSubject);
+        const subjectItems = lessons.filter(
+          (item) => normalizeSubjectKey(item.subject) === normalizeSubjectKey(selectedSubject)
+        );
         const unitsCount = new Set(subjectItems.map((item) => item.unit).filter(Boolean)).size;
         const subjectQuestions = subjectItems.reduce((acc, item) => acc + (Number(item.questionsCount) || 0), 0);
         statPrimaryValEl.textContent = unitsCount;
@@ -468,22 +516,22 @@
       const subjects = getSubjectsList();
       subjectsGridEl.innerHTML = "";
 
-      if (!subjects.length) {
-        subjectsEmptyEl.style.display = "block";
-        return;
-      }
-
-      subjectsEmptyEl.style.display = "none";
       subjects.forEach((subj) => {
+        const isReady = subj.items.length > 0;
         const card = document.createElement("article");
         card.className = "subject-card";
         card.innerHTML = `
           <div>
+            <span class="subject-num">مادة ${subj.order}</span>
             <h2>${subj.name}</h2>
-            <p>استعرض وحدات ودروس وتقييمات ${subj.name} وابدأ التدريب التفاعلي.</p>
+            <p>${
+              isReady
+                ? "استعرض الوحدات والدروس والتقييمات المتاحة وابدأ التدريب."
+                : "لم تُضف اختبارات هذه المادة بعد في lessons.js."
+            }</p>
             <div class="subject-meta">
               <span>${subj.items.length} اختبار</span>
-              <span>${subj.units.size} قسم/وحدة</span>
+              <span>${subj.unitsCount} قسم/وحدة</span>
               <span>${subj.questionsCount} سؤال</span>
             </div>
           </div>
@@ -515,7 +563,9 @@
     }
 
     function renderUnitFilters() {
-      const subjectItems = lessons.filter((item) => (item.subject || "مادة عامة").trim() === selectedSubject);
+      const subjectItems = lessons.filter(
+        (item) => normalizeSubjectKey(item.subject) === normalizeSubjectKey(selectedSubject)
+      );
       const units = ["الكل", ...new Set(subjectItems.map((item) => item.unit).filter(Boolean))];
       filtersEl.innerHTML = "";
 
@@ -534,7 +584,9 @@
     }
 
     function renderCards() {
-      const subjectItems = lessons.filter((item) => (item.subject || "مادة عامة").trim() === selectedSubject);
+      const subjectItems = lessons.filter(
+        (item) => normalizeSubjectKey(item.subject) === normalizeSubjectKey(selectedSubject)
+      );
       const normalizedQuery = searchTerm.trim().toLowerCase();
 
       const filtered = subjectItems.filter((item) => {
