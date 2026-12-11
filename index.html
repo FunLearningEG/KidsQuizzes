@@ -11,13 +11,14 @@
     :root {
       --bg-main: #0b111a;
       --bg-card: #131d2b;
-      --bg-card-hover: #192638;
+      --bg-elevated: #182436;
+      --bg-hover: #1f2f46;
       --accent-teal: #045d7d;
       --accent-teal-bright: #0c85b0;
       --accent-violet: #8a2be2;
       --text-main: #f1f5f9;
       --text-muted: #94a3b8;
-      --border-soft: rgba(255, 255, 255, 0.08);
+      --border-soft: rgba(255, 255, 255, 0.09);
     }
 
     * {
@@ -33,431 +34,310 @@
                   var(--bg-main);
       color: var(--text-main);
       min-height: 100vh;
-      line-height: 1.6;
+      padding: 28px 18px 60px;
+      line-height: 1.7;
     }
 
-    /* الصفحة الرئيسية */
-    #portal-screen {
-      max-width: 1040px;
+    .container {
+      max-width: 920px;
       margin: 0 auto;
-      padding: 32px 20px 60px;
     }
 
-    .top-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+    .hero {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
-      border-radius: 18px;
-      padding: 20px 24px;
-      margin-bottom: 18px;
+      border-radius: 22px;
+      padding: 26px 24px;
+      margin-bottom: 22px;
     }
 
-    .brand-title {
-      font-size: 1.45rem;
+    .hero h1 {
+      font-size: 1.65rem;
       font-weight: 800;
+      margin-bottom: 6px;
     }
 
-    .brand-sub {
+    .hero p {
       color: var(--text-muted);
-      font-size: 0.9rem;
+      font-size: 0.98rem;
     }
 
-    /* شريط التنقل الهرمي (المادة / الوحدة / الدرس) */
-    .nav-bar {
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .stat-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px 16px;
+    }
+
+    .stat-value {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #67d4fc;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .toolbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 12px 18px;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
 
-    .breadcrumb {
+    .filters {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.92rem;
-      font-weight: 700;
+      gap: 8px;
     }
 
-    .crumb-btn {
-      background: transparent;
-      border: none;
-      color: #67d4fc;
+    .filter-btn {
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
-      cursor: pointer;
-      padding: 2px 6px;
-      border-radius: 6px;
-    }
-
-    .crumb-btn:hover {
-      background: rgba(12, 133, 176, 0.16);
-    }
-
-    .crumb-current {
-      color: var(--text-main);
-    }
-
-    .crumb-sep {
       color: var(--text-muted);
-    }
-
-    .btn-back {
-      background: rgba(255, 255, 255, 0.07);
-      color: var(--text-main);
+      background: var(--bg-card);
       border: 1px solid var(--border-soft);
-      padding: 6px 14px;
-      border-radius: 9px;
-      font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 700;
+      border-radius: 11px;
+      padding: 8px 15px;
       cursor: pointer;
+      transition: background 0.18s, color 0.18s, border-color 0.18s;
     }
 
-    .btn-back:hover {
-      background: rgba(255, 255, 255, 0.14);
+    .filter-btn:hover {
+      background: var(--bg-elevated);
+      color: var(--text-main);
     }
 
-    .section-heading {
-      font-size: 1.1rem;
-      font-weight: 800;
-      margin-bottom: 14px;
-      color: #e2e8f0;
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--accent-teal-bright), var(--accent-violet));
+      border-color: transparent;
+      color: #fff;
     }
 
-    /* شبكة البطاقات */
-    .grid {
+    .search-input {
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 11px;
+      padding: 9px 14px;
+      min-width: 230px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-teal-bright);
+    }
+
+    .lessons-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 16px;
     }
 
-    .card-item {
+    .lesson-card {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
       border-radius: 18px;
-      padding: 22px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
-      transition: transform 0.2s, background 0.2s, border-color 0.2s;
+      gap: 14px;
+      transition: transform 0.15s ease, border-color 0.18s ease;
     }
 
-    .card-item:hover {
-      transform: translateY(-3px);
-      background: var(--bg-card-hover);
+    .lesson-card:hover {
+      transform: translateY(-2px);
       border-color: rgba(12, 133, 176, 0.45);
     }
 
-    .tag {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: rgba(138, 43, 226, 0.18);
-      color: #d8b4fe;
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       margin-bottom: 10px;
     }
 
-    .card-item h3 {
+    .badge {
+      background: rgba(138, 43, 226, 0.2);
+      color: #d8b4fe;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .q-count {
+      font-size: 0.82rem;
+      color: #67d4fc;
+      font-weight: 700;
+    }
+
+    .lesson-card h2 {
       font-size: 1.15rem;
       font-weight: 800;
       margin-bottom: 6px;
     }
 
-    .card-item p {
+    .lesson-card p {
       color: var(--text-muted);
       font-size: 0.9rem;
     }
 
-    .action-btn,
-    .quiz-link {
+    .start-link {
       display: block;
-      width: 100%;
       text-align: center;
       text-decoration: none;
-      border: none;
-      font-family: inherit;
-      padding: 11px 14px;
-      border-radius: 11px;
-      background: var(--accent-teal);
-      color: #fff;
       font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-      transition: background 0.2s;
+      font-size: 0.96rem;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent-teal-bright), var(--accent-violet));
+      padding: 10px 16px;
+      border-radius: 12px;
     }
 
-    .action-btn:hover,
-    .quiz-link:hover {
-      background: var(--accent-teal-bright);
+    .start-link:hover {
+      opacity: 0.95;
+    }
+
+    .empty-state {
+      text-align: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 36px 20px;
+      color: var(--text-muted);
+      display: none;
     }
   </style>
 </head>
 <body>
+  <div class="container">
+    <section class="hero">
+      <h1>منصة الاختبارات التفاعلية</h1>
+      <p>اختر الدرس أو التقييم لبدء التدريب الفوري مع تغذية راجعة وإعادة للأسئلة الخاطئة فقط.</p>
 
-  <!-- واجهة الاختبارات الهرمية: المادة -> الوحدة -> الدرس -->
-  <main id="portal-screen">
-    <header class="top-bar">
-      <div>
-        <div class="brand-title">اختباراتي التفاعلية</div>
-        <div class="brand-sub">اختر المادة ثم الوحدة ثم الدرس لبدء الاختبار</div>
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-value" id="total-lessons">0</div>
+          <div class="stat-label">إجمالي الاختبارات المتاحة</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="total-questions">0</div>
+          <div class="stat-label">إجمالي الأسئلة التدريبية</div>
+        </div>
       </div>
-    </header>
+    </section>
 
-    <div class="nav-bar" id="nav-bar">
-      <div class="breadcrumb" id="breadcrumb"></div>
-      <button type="button" id="back-btn" class="btn-back" style="display: none;">رجوع</button>
+    <div class="toolbar">
+      <div class="filters" id="unit-filters"></div>
+      <input
+        type="search"
+        id="search-input"
+        class="search-input"
+        placeholder="ابحث باسم الدرس أو الموضوع..."
+      />
     </div>
 
-    <h2 class="section-heading" id="section-heading">اختر المادة</h2>
-    <section class="grid" id="content-grid"></section>
-  </main>
+    <div class="lessons-grid" id="lessons-grid"></div>
+    <div class="empty-state" id="empty-state">لا توجد اختبارات مطابقة لخيارات البحث الحالية.</div>
+  </div>
 
+  <script src="lessons.js"></script>
   <script>
-    // الهيكل الهرمي: المادة -> الوحدات -> الدروس
-    const CURRICULUM = [
-      {
-        id: "arabic",
-        name: "اللغة العربية",
-        units: []
-      },
-      {
-        id: "religion",
-        name: "التربية الدينية الإسلامية",
-        units: []
-      },
-      {
-        id: "social",
-        name: "الدراسات الاجتماعية",
-        units: [
-          {
-            id: "u1",
-            name: "الوحدة الأولى",
-            description: "مصر موقع متميز وطبيعة متنوعة.",
-            lessons: [
-              {
-                title: "الدرس الأول: موقع مصر الفلكي",
-                description: "اختبار تفاعلي على خطوط الطول ودوائر العرض وموقع مصر الفلكي وحساب فروق التوقيت.",
-                file: "01-Social-U1-L1.html"
-              },
-              {
-                title: "الدرس الثاني: مظاهر سطح مصر",
-                description: "اختبار تفاعلي على أقسام سطح مصر التضاريسية، الجبال والهضاب والمنخفضات، وعوامل تشكيل السطح.",
-                file: "02-Social-U1-L2.html"
-              },
-              {
-                title: "الدرس الثالث: مناخ مصر",
-                description: "اختبار شامل على الطقس والمناخ، العوامل المؤثرة، الفصول المناخية الأربعة، والأقاليم المناخية.",
-                file: "03-Social-U1-L3.html"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        id: "math-ar",
-        name: "الرياضة",
-        units: []
-      },
-      {
-        id: "science-ar",
-        name: "العلوم",
-        units: []
-      },
-      {
-        id: "ict-ar",
-        name: "تكنولوجيا المعلومات والاتصالات",
-        units: []
-      },
-      {
-        id: "english",
-        name: "English",
-        units: []
-      },
-      {
-        id: "connect-plus",
-        name: "English - Connect Plus",
-        units: []
-      },
-      {
-        id: "math",
-        name: "Math",
-        units: []
-      },
-      {
-        id: "science",
-        name: "Science",
-        units: []
-      },
-      {
-        id: "ict",
-        name: "ICT",
-        units: []
-      }
-    ];
+    const lessons = Array.isArray(window.QUIZ_LESSONS) ? window.QUIZ_LESSONS : [];
+    let selectedUnit = "الكل";
+    let searchTerm = "";
 
-    let selectedSubjectId = null;
-    let selectedUnitId = null;
+    const gridEl = document.getElementById("lessons-grid");
+    const emptyEl = document.getElementById("empty-state");
+    const filtersEl = document.getElementById("unit-filters");
+    const searchEl = document.getElementById("search-input");
+    const totalLessonsEl = document.getElementById("total-lessons");
+    const totalQuestionsEl = document.getElementById("total-questions");
 
-    const breadcrumbEl = document.getElementById("breadcrumb");
-    const backBtn = document.getElementById("back-btn");
-    const sectionHeading = document.getElementById("section-heading");
-    const contentGrid = document.getElementById("content-grid");
-
-    function getSelectedSubject() {
-      return CURRICULUM.find((s) => s.id === selectedSubjectId) || null;
+    function renderStats() {
+      totalLessonsEl.textContent = lessons.length;
+      const sumQuestions = lessons.reduce((acc, item) => acc + (Number(item.questionsCount) || 0), 0);
+      totalQuestionsEl.textContent = sumQuestions;
     }
 
-    function getSelectedUnit() {
-      const subj = getSelectedSubject();
-      if (!subj) return null;
-      return subj.units.find((u) => u.id === selectedUnitId) || null;
-    }
+    function renderUnitFilters() {
+      const units = ["الكل", ...new Set(lessons.map((item) => item.unit).filter(Boolean))];
+      filtersEl.innerHTML = "";
 
-    function renderBreadcrumb() {
-      const subj = getSelectedSubject();
-      const unit = getSelectedUnit();
-      const parts = [];
-
-      if (!subj) {
-        parts.push(`<span class="crumb-current">المواد الدراسية</span>`);
-        backBtn.style.display = "none";
-      } else {
-        parts.push(`<button type="button" class="crumb-btn" data-nav="root">المواد الدراسية</button>`);
-        parts.push(`<span class="crumb-sep">/</span>`);
-
-        if (!unit) {
-          parts.push(`<span class="crumb-current">${subj.name}</span>`);
-        } else {
-          parts.push(`<button type="button" class="crumb-btn" data-nav="subject">${subj.name}</button>`);
-          parts.push(`<span class="crumb-sep">/</span>`);
-          parts.push(`<span class="crumb-current">${unit.name}</span>`);
-        }
-        backBtn.style.display = "inline-block";
-      }
-
-      breadcrumbEl.innerHTML = parts.join("");
-    }
-
-    function renderView() {
-      renderBreadcrumb();
-      contentGrid.innerHTML = "";
-
-      const subj = getSelectedSubject();
-      const unit = getSelectedUnit();
-
-      if (!subj) {
-        sectionHeading.textContent = "اختر المادة الدراسية";
-        CURRICULUM.forEach((s) => {
-          const totalLessons = s.units.reduce((acc, u) => acc + u.lessons.length, 0);
-          const card = document.createElement("article");
-          card.className = "card-item";
-          card.innerHTML = `
-            <div>
-              <span class="tag">${s.units.length} وحدة • ${totalLessons} درس</span>
-              <h3>${s.name}</h3>
-            </div>
-            <button type="button" class="action-btn" data-subject="${s.id}">فتح المادة</button>
-          `;
-          contentGrid.appendChild(card);
+      units.forEach((unit) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `filter-btn${unit === selectedUnit ? " active" : ""}`;
+        btn.textContent = unit;
+        btn.addEventListener("click", () => {
+          selectedUnit = unit;
+          renderUnitFilters();
+          renderCards();
         });
-        return;
-      }
-
-      if (!unit) {
-        sectionHeading.textContent = `${subj.name} — اختر الوحدة`;
-        if (!subj.units.length) {
-          contentGrid.innerHTML = `<p style="color: var(--text-muted);">لا توجد وحدات مضافة في هذه المادة حالياً.</p>`;
-          return;
-        }
-        subj.units.forEach((u) => {
-          const card = document.createElement("article");
-          card.className = "card-item";
-          card.innerHTML = `
-            <div>
-              <span class="tag">${subj.name} • ${u.lessons.length} درس</span>
-              <h3>${u.name}</h3>
-              <p>${u.description}</p>
-            </div>
-            <button type="button" class="action-btn" data-unit="${u.id}">عرض الدروس</button>
-          `;
-          contentGrid.appendChild(card);
-        });
-        return;
-      }
-
-      sectionHeading.textContent = `${subj.name} ← ${unit.name} — اختر الدرس`;
-      if (!unit.lessons.length) {
-        contentGrid.innerHTML = `<p style="color: var(--text-muted);">لا توجد دروس مضافة في هذه الوحدة حالياً.</p>`;
-        return;
-      }
-      unit.lessons.forEach((lesson) => {
-        const card = document.createElement("article");
-        card.className = "card-item";
-        card.innerHTML = `
-          <div>
-            <span class="tag">${unit.name}</span>
-            <h3>${lesson.title}</h3>
-            <p>${lesson.description}</p>
-          </div>
-          <a class="quiz-link" href="${lesson.file}">ابدأ الاختبار</a>
-        `;
-        contentGrid.appendChild(card);
+        filtersEl.appendChild(btn);
       });
     }
 
-    contentGrid.addEventListener("click", (e) => {
-      const subjBtn = e.target.closest("[data-subject]");
-      if (subjBtn) {
-        selectedSubjectId = subjBtn.dataset.subject;
-        selectedUnitId = null;
-        renderView();
+    function renderCards() {
+      const normalizedQuery = searchTerm.trim().toLowerCase();
+      const filtered = lessons.filter((item) => {
+        const matchesUnit = selectedUnit === "الكل" || item.unit === selectedUnit;
+        const haystack = `${item.title || ""} ${item.description || ""} ${item.subject || ""} ${item.lesson || ""}`.toLowerCase();
+        const matchesSearch = !normalizedQuery || haystack.includes(normalizedQuery);
+        return matchesUnit && matchesSearch;
+      });
+
+      gridEl.innerHTML = "";
+      if (!filtered.length) {
+        emptyEl.style.display = "block";
         return;
       }
 
-      const unitBtn = e.target.closest("[data-unit]");
-      if (unitBtn) {
-        selectedUnitId = unitBtn.dataset.unit;
-        renderView();
-      }
+      emptyEl.style.display = "none";
+      filtered.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "lesson-card";
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <span class="badge">${item.badge || item.unit || "اختبار"}</span>
+              <span class="q-count">${item.questionsCount || 0} سؤال</span>
+            </div>
+            <h2>${item.title}</h2>
+            <p>${item.description || ""}</p>
+          </div>
+          <a class="start-link" href="${item.file}">ابدأ الاختبار</a>
+        `;
+        gridEl.appendChild(card);
+      });
+    }
+
+    searchEl.addEventListener("input", (e) => {
+      searchTerm = e.target.value || "";
+      renderCards();
     });
 
-    breadcrumbEl.addEventListener("click", (e) => {
-      const navBtn = e.target.closest("[data-nav]");
-      if (!navBtn) return;
-      if (navBtn.dataset.nav === "root") {
-        selectedSubjectId = null;
-        selectedUnitId = null;
-      } else if (navBtn.dataset.nav === "subject") {
-        selectedUnitId = null;
-      }
-      renderView();
-    });
-
-    backBtn.addEventListener("click", () => {
-      if (selectedUnitId) {
-        selectedUnitId = null;
-      } else if (selectedSubjectId) {
-        selectedSubjectId = null;
-      }
-      renderView();
-    });
-
-    renderView();
+    renderStats();
+    renderUnitFilters();
+    renderCards();
   </script>
 </body>
 </html>
