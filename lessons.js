@@ -8,7 +8,7 @@ window.QUIZ_LESSONS = [
     unit: "الوحدة الأولى",
     lesson: "الدرس الأول",
     questionsCount: 20,
-    badge: "الوحدة 1 • الدرس 1"
+    badge: "الوحدة الأولى"
   },
   {
     id: "02-social-u1-l2",
@@ -19,7 +19,7 @@ window.QUIZ_LESSONS = [
     unit: "الوحدة الأولى",
     lesson: "الدرس الثاني",
     questionsCount: 20,
-    badge: "الوحدة 1 • الدرس 2"
+    badge: "الوحدة الأولى"
   },
   {
     id: "03-social-u1-l3",
@@ -30,7 +30,7 @@ window.QUIZ_LESSONS = [
     unit: "الوحدة الأولى",
     lesson: "الدرس الثالث",
     questionsCount: 20,
-    badge: "الوحدة 1 • الدرس 3"
+    badge: "الوحدة الأولى"
   },
   {
     id: "04-social-u1-l4",
@@ -41,7 +41,7 @@ window.QUIZ_LESSONS = [
     unit: "الوحدة الأولى",
     lesson: "الدرس الرابع",
     questionsCount: 20,
-    badge: "الوحدة 1 • الدرس 4"
+    badge: "الوحدة الأولى"
   },
   {
     id: "05-social-u1-assessment",
@@ -52,6 +52,6 @@ window.QUIZ_LESSONS = [
     unit: "الوحدة الأولى",
     lesson: "تقييم الوحدة",
     questionsCount: 25,
-    badge: "الوحدة 1 • تقييم شامل"
+    badge: "الوحدة الأولى"
   }
 ];
