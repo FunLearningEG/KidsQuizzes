@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار اللغة العربية - الدرس الثالث: الرسالة عبر الزمن</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #0b111a;
+      --bg-card: #131d2b;
+      --bg-option: #182436;
+      --bg-option-hover: #1f2f46;
+      --accent-teal: #045d7d;
+      --accent-teal-bright: #0c85b0;
+      --accent-violet: #8a2be2;
+      --accent-amber: #d97706;
+      --accent-amber-bright: #f59e0b;
+      --success: #16a34a;
+      --success-bg: rgba(22, 163, 74, 0.16);
+      --danger: #dc2626;
+      --danger-bg: rgba(220, 38, 38, 0.16);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-soft: rgba(255, 255, 255, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top right, rgba(4, 93, 125, 0.25), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(138, 43, 226, 0.16), transparent 45%),
+                  var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 28px 18px 60px;
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #67d4fc;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      padding: 8px 16px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .back-link:hover {
+      background: var(--bg-option);
+    }
+
+    .lesson-badge {
+      background: rgba(138, 43, 226, 0.2);
+      color: #d8b4fe;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .header-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .header-card h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .header-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .progress-wrap {
+      margin-top: 16px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-teal-bright), var(--accent-violet));
+      transition: width 0.3s ease;
+    }
+
+    .quiz-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 26px 24px;
+    }
+
+    .q-type {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 8px;
+      background: rgba(12, 133, 176, 0.18);
+      color: #67d4fc;
+      margin-bottom: 12px;
+    }
+
+    .q-text {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      background: var(--bg-option);
+      border: 1px solid var(--border-soft);
+      border-radius: 13px;
+      padding: 14px 18px;
+      cursor: pointer;
+      transition: background 0.18s, border-color 0.18s, transform 0.12s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--bg-option-hover);
+      border-color: rgba(12, 133, 176, 0.5);
+      transform: translateX(-2px);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #86efac;
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #fca5a5;
+    }
+
+    .feedback-box {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 13px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback-box.ok {
+      display: block;
+      background: var(--success-bg);
+      border: 1px solid rgba(22, 163, 74, 0.45);
+      color: #bbf7d0;
+    }
+
+    .feedback-box.bad {
+      display: block;
+      background: var(--danger-bg);
+      border: 1px solid rgba(220, 38, 38, 0.45);
+      color: #fecaca;
+    }
+
+    .actions-row {
+      margin-top: 22px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-next {
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent-teal-bright), var(--accent-violet));
+      border: none;
+      border-radius: 12px;
+      padding: 11px 24px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .btn-next:hover {
+      opacity: 0.95;
+    }
+
+    .btn-retry-wrong {
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent-amber), var(--accent-amber-bright));
+      border: none;
+      border-radius: 12px;
+      padding: 11px 22px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .btn-retry-wrong:hover {
+      opacity: 0.95;
+    }
+
+    .result-box {
+      text-align: center;
+      display: none;
+    }
+
+    .score-circle {
+      width: 130px;
+      height: 130px;
+      margin: 14px auto 20px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(12, 133, 176, 0.16);
+      border: 3px solid var(--accent-teal-bright);
+    }
+
+    .score-num {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #67d4fc;
+    }
+
+    .score-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .result-msg {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .result-sub {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-secondary {
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+      background: var(--bg-option);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 11px 22px;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-option-hover);
+    }
+  </style>
+</head>
+<body>
+  <audio id="audio-correct" src="../correct.mp3" preload="auto"></audio>
+  <audio id="audio-wrong" src="../wrong.mp3" preload="auto"></audio>
+
+  <div class="container">
+    <div class="top-nav">
+      <a class="back-link" href="../index.html">← العودة إلى منصة الاختبارات التفاعلية</a>
+      <span class="lesson-badge">اللغة العربية • الوحدة الثانية • الدرس الثالث الكامل</span>
+    </div>
+
+    <div class="header-card">
+      <h1>اختبار الدرس الثالث: الرِّسَالَةُ عَبْرَ الزَّمَنِ (القراءة، النحو، الإملاء، اليوميات، وتقييم الدرس)</h1>
+      <p>اختبار شامل لتطور الرسائل عبر الزمن، والمفردات والجذور، والحقيقة والخيال، والمفعول به (المثنى وجمع المذكر السالم)، والهمزة المتطرفة على السطر، واليوميات، و«قيّم نفسك».</p>
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="q-counter">السؤال 1 من 36</span>
+          <span id="score-live">الدرجة: 0 / 36</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quiz-card" id="quiz-card">
+      <div id="question-view">
+        <span class="q-type" id="q-type">اختر الإجابة الصحيحة</span>
+        <h2 class="q-text" id="q-text"></h2>
+        <div class="options-list" id="options-list"></div>
+        <div class="feedback-box" id="feedback-box"></div>
+        <div class="actions-row">
+          <button type="button" class="btn-next" id="next-btn">السؤال التالي</button>
+        </div>
+      </div>
+
+      <div class="result-box" id="result-box">
+        <span class="q-type" id="result-tag">نتيجة الاختبار</span>
+        <div class="score-circle">
+          <div class="score-num" id="final-score">0/36</div>
+          <div class="score-label" id="final-percent">0%</div>
+        </div>
+        <div class="result-msg" id="result-msg"></div>
+        <div class="result-sub" id="result-sub"></div>
+        <div class="result-actions">
+          <button type="button" class="btn-retry-wrong" id="retry-wrong-btn">إعادة الأسئلة الخاطئة</button>
+          <button type="button" class="btn-next" style="display: inline-block;" id="restart-btn">إعادة الاختبار كاملاً</button>
+          <a class="btn-secondary" href="../index.html">العودة للقائمة الرئيسية</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ALL_QUESTIONS = [
+      {
+        id: 1,
+        type: "اختر الإجابة الصحيحة",
+        question: "الترتيب الصحيح لمراحل تطور الرسالة كما وردت في نص «الرِّسَالَةُ عَبْرَ الزَّمَنِ» هو:",
+        options: [
+          "الرسالة مربوطة بقدم حمامة زاجلة ← حقيبة ساعي البريد ← شاشة الحاسوب والبريد الإلكتروني",
+          "شاشة الحاسوب ← ساعي البريد ← الحمامة الزاجلة",
+          "ساعي البريد ← الحمامة الزاجلة ← البريد الإلكتروني",
+          "البريد الإلكتروني ← الحمامة الزاجلة ← ساعي البريد"
+        ],
+        answer: 0,
+        explain: "بدأت الرسالة مربوطة بقدم حمامة زاجلة، ثم انتقلت إلى حقيبة ساعي البريد، ثم إلى شاشة الحاسوب والبريد الإلكتروني."
+      },
+      {
+        id: 2,
+        type: "اختر الإجابة الصحيحة",
+        question: "معنى «نَطْرُقُ» في عبارة «نَطْرُقُ الأَبْوَابَ» ومعنى «تَخْشَى» في عبارة «تَخْشَى الْحَيَوَانَاتِ الْمُفْتَرِسَةَ» هما:",
+        options: ["نَدُقُّ / تَخَافُ", "نَمْسَحُ / تُطِيعُ", "نَصْنَعُ / تَتْبَعُ", "نَفْتَحُ / تُوَاجِهُ"],
+        answer: 0,
+        explain: "«نَطْرُقُ» تعني ندقّ، و«تَخْشَى» تعني تخاف."
+      },
+      {
+        id: 3,
+        type: "اختر الإجابة الصحيحة",
+        question: "معنى «بِلَهْفَةٍ» في عبارة «أَنْتَظِرُ عَوْدَةَ أَبِي مِنْ عَمَلِهِ بِلَهْفَةٍ» ومعنى «يَسْتَغْرِقُ» في «يَسْتَغْرِقُ سَاعَةً» هما:",
+        options: ["شَوْقٍ / يَأْخُذُ وَقْتاً", "هُدُوءٍ / يُضَيِّعُ", "اهتمامٍ / يُؤَخِّرُ", "فرحةٍ / يُوَفِّرُ"],
+        answer: 0,
+        explain: "«اللَّهْفَةُ» تعني الشَّوْقُ، و«تَسْتَغْرِقُ» تعني تأخذ وقتاً."
+      },
+      {
+        id: 4,
+        type: "اختر الإجابة الصحيحة",
+        question: "من النص نبحث عن: كلمة معناها «يخاف»، وكلمة مفردها «العاصفة»، وكلمة جمعها «وسائل» على الترتيب:",
+        options: ["يَخْشَى / الْعَوَاصِفُ / وَسِيلَةٌ", "تَسْتَغْرِقُ / الْجِبَالُ / رِسَالَةٌ", "يَطْرُقُ / الصَّحَارِي / حَقِيبَةٌ", "تَقْفِزُ / الْأَبْوَابُ / شَاشَةٌ"],
+        answer: 0,
+        explain: "في النص: «يَخْشَى» بمعنى يخاف، و«الْعَوَاصِفُ» مفردها العاصفة، و«وَسِيلَةٌ» جمعها وسائل."
+      },
+      {
+        id: 5,
+        type: "اختر الإجابة الصحيحة",
+        question: "الكلمة التي تدل على نوع من الحمام يُرسل إلى مسافات بعيدة بالرسائل هي:",
+        options: ["حَمَامَةٌ زَاجِلَةٌ", "حمامة بيضاء", "حمامة برية", "حمامة وديعة"],
+        answer: 0,
+        explain: "«حَمَامَةٌ زَاجِلَةٌ» نوع من الحمام يُرسل إلى مسافات بعيدة بالرسائل."
+      },
+      {
+        id: 6,
+        type: "اختر الإجابة الصحيحة",
+        question: "تصنيف الكلمات حسب جذرها في التدريب الثاني: الكلمات المنتمية إلى الجذور (ح م ل) و(ن ظ ر) و(غ ر ق) على الترتيب هي:",
+        options: [
+          "محمول، تحمّل، احتمال / نظّارة، منظار / غريق، أغرق، استغرق",
+          "غريق، نظّارة، محمول / تحمّل، منظار، أغرق / احتمال، استغرق",
+          "منظار، أغرق، احتمال / محمول، نظّارة، غريق / تحمّل، استغرق",
+          "أغرق، تحمّل، نظّارة / غريق، احتمال، منظار / محمول، استغرق"
+        ],
+        answer: 0,
+        explain: "من (ح م ل): محمول، تحمّل، احتمال؛ ومن (ن ظ ر): نظّارة، منظار؛ ومن (غ ر ق): غريق، أغرق، استغرق."
+      },
+      {
+        id: 7,
+        type: "اختر الإجابة الصحيحة",
+        question: "من جمل التدريب السابع، أيُّ عبارة تُعدّ حقيقة وأيُّ عبارة تُعدّ خيالاً؟",
+        options: [
+          "الحقيقة: «تَصِلُ الرِّسَالَةُ الإِلِكْتُرُونِيَّةُ إِلَى أَيِّ مَكَانٍ فِي الْعَالَمِ» — الخيال: «قَفَزَتِ الرِّسَالَةُ عَبْرَ آلَةِ الزَّمَنِ»",
+          "الحقيقة: «قَفَزَتِ الرِّسَالَةُ عَبْرَ آلَةِ الزَّمَنِ» — الخيال: «كَانَ السَّاعِي يَحْمِلُ حَقِيبَتَهُ»",
+          "الحقيقة: «فِي الْمُسْتَقْبَلِ سَتَنْتَقِلُ الْفِكْرَةُ دُونَ كَلَامٍ» — الخيال: «تَصِلُ الرِّسَالَةُ الإِلِكْتُرُونِيَّةُ»",
+          "جميع العبارات خيال"
+        ],
+        answer: 0,
+        explain: "وصول الرسالة الإلكترونية حقيقة، بينما قفز الرسالة عبر آلة الزمن أو انتقال الفكرة دون كلام من الخيال."
+      },
+      {
+        id: 8,
+        type: "اختر الإجابة الصحيحة",
+        question: "في فقرة «القراءة المتحررة» (الرسالة الورقية)، معنى كلمة «اللَّهْفَةِ» هو:",
+        options: ["الشَّوْقُ", "الْغَضَبُ", "النِّسْيَانُ", "الْخَوْفُ"],
+        answer: 0,
+        explain: "«اللَّهْفَةُ» تعني الشَّوْقُ، وقد كانت الرسالة الورقية تحمل مشاعر الحب والشوق وتفتقد دفء اليد التي تكتبها بعناية."
+      },
+      {
+        id: 9,
+        type: "اختر الإجابة الصحيحة",
+        question: "علامة نصب المفعول به إذا كان مثنى، وعلامة نصبه إذا كان جمع مذكر سالم هما:",
+        options: ["الياء في كليهما", "الفتحة في كليهما", "الضمة في كليهما", "الكسرة في كليهما"],
+        answer: 0,
+        explain: "يُنصب المفعول به بالياء إذا كان مثنى (مثل: الرِّسَالَتَيْنِ - الطَّالِبَتَيْنِ - الصَّدِيقَيْنِ) أو جمع مذكر سالم (مثل: الْعَامِلِينَ - الْمُعَلِّمِينَ - اللَّاعِبِينَ)."
+      },
+      {
+        id: 10,
+        type: "اختر الإجابة الصحيحة",
+        question: "في جملة «رَسَمَ صَدِيقِي لَوْحَتَيْنِ جَمِيلَتَيْنِ»، المفعول به هو «لَوْحَتَيْنِ» ونوعه:",
+        options: ["مثنى (منصوب وعلامة نصبه الياء)", "جمع مذكر سالم", "جمع مؤنث سالم", "مفرد"],
+        answer: 0,
+        explain: "«لَوْحَتَيْنِ» مثنى وقع مفعولاً به منصوباً وعلامة نصبه الياء."
+      },
+      {
+        id: 11,
+        type: "اختر الإجابة الصحيحة",
+        question: "في جملة «عَالَجَ الأَطِبَّاءُ الْمُصَابِينَ فِي الْمُسْتَشْفَى»، المفعول به هو «الْمُصَابِينَ» ونوعه:",
+        options: ["جمع مذكر سالم (منصوب وعلامة نصبه الياء)", "مثنى", "جمع مؤنث سالم", "فاعل"],
+        answer: 0,
+        explain: "«الْمُصَابِينَ» جمع مذكر سالم وقع مفعولاً به منصوباً وعلامة نصبه الياء."
+      },
+      {
+        id: 12,
+        type: "اختر الإجابة الصحيحة",
+        question: "الاختيار الصحيح في عبارات «أَعْجَبَ الْعَرْضُ الْمَسْرَحِيُّ ...» و«اسْتَعَارَ آدَمُ ... مِنْ مَكْتَبَةِ الْمَدْرَسَةِ» على الترتيب هو:",
+        options: ["الْمُتَفَرِّجِينَ / كِتَابَيْنِ", "الْمُتَفَرِّجُونَ / كِتَابَانِ", "الْمُتَفَرِّجُونَ / كِتَابَيْنِ", "الْمُتَفَرِّجِينَ / كِتَابَانِ"],
+        answer: 0,
+        explain: "«الْمُتَفَرِّجِينَ» مفعول به جمع مذكر سالم منصوب بالياء، و«كِتَابَيْنِ» مفعول به مثنى منصوب بالياء."
+      },
+      {
+        id: 13,
+        type: "اختر الإجابة الصحيحة",
+        question: "الاختيار الصحيح في عبارة «تَحْضُرُ ... فِي الْمَوْعِدِ الْمُحَدَّدِ دَائِماً» هو:",
+        options: ["الْمُوَظَّفَتَانِ (لأنها فاعل مثنى مرفوع وعلامة رفعه الألف)", "الْمُوَظَّفَتَيْنِ", "الْمُوَظَّفَاتِ", "الْمُوَظَّفَتَينَ"],
+        answer: 0,
+        explain: "«الْمُوَظَّفَتَانِ» هما من تحضران، فهما فاعل مثنى مرفوع وعلامة رفعه الألف."
+      },
+      {
+        id: 14,
+        type: "اختر الإجابة الصحيحة",
+        question: "الاختيار الصحيح في عبارتي «هَنَّأَ الْمُدِيرُ ... بِمُنَاسَبَةِ عِيدِ الْعُمَّالِ» و«رَسَمَ الْفَنَّانُ ... جَمِيلَتَيْنِ» على الترتيب هو:",
+        options: ["الْعَامِلِينَ / لَوْحَتَيْنِ", "الْعَامِلُونَ / لَوْحَتَانِ", "الْعَامِلِينَ / لَوْحَتَانِ", "الْعَامِلُونَ / لَوْحَتَيْنِ"],
+        answer: 0,
+        explain: "«الْعَامِلِينَ» مفعول به جمع مذكر سالم منصوب بالياء، و«لَوْحَتَيْنِ» مفعول به مثنى منصوب بالياء."
+      },
+      {
+        id: 15,
+        type: "اختر الإجابة الصحيحة",
+        question: "إعراب كلمة «قَلَمَيْنِ» في جملة «اسْتَخْدَمَتْ نَرْمِين قَلَمَيْنِ فِي التَّلْوِينِ» هو:",
+        options: ["مفعول به منصوب وعلامة نصبه الياء لأنه مثنى", "فاعل مرفوع بالألف", "مفعول به منصوب بالفتحة", "اسم مجرور بالياء"],
+        answer: 0,
+        explain: "«قَلَمَيْنِ» مفعول به منصوب وعلامة نصبه الياء لأنه مثنى."
+      },
+      {
+        id: 16,
+        type: "اختر الإجابة الصحيحة",
+        question: "تصويب الخطأ في جملة «قَرَأَ الطَّالِبُ الْكِتَابَانِ» وجملة «زَارَ الْمَسْئُولُ الْمُوَظَّفُونَ» على الترتيب هو:",
+        options: ["الْكِتَابَيْنِ / الْمُوَظَّفِينَ", "الْكِتَابَانِ / الْمُوَظَّفُونَ", "الْكِتَابَتَيْنِ / الْمُوَظَّفَاتِ", "الْكِتَابِينَ / الْمُوَظَّفِينَ"],
+        answer: 0,
+        explain: "المفعول به المثنى يُنصب بالياء «الْكِتَابَيْنِ»، والمفعول به جمع المذكر السالم يُنصب بالياء «الْمُوَظَّفِينَ»."
+      },
+      {
+        id: 17,
+        type: "اختر الإجابة الصحيحة",
+        question: "تصويب الخطأ في جملة «نَصَحَ الْمُدَرِّبُ اللَّاعِبَاتُ بِالنَّشَاطِ» وجملة «كَتَبَ الشَّاعِرُ بَيْتَانِ مِنَ الشِّعْرِ» على الترتيب هو:",
+        options: ["اللَّاعِبَاتِ / بَيْتَيْنِ", "اللَّاعِبَاتُ / بَيْتَانِ", "اللَّاعِبِينَ / بَيْتَينِ", "اللَّاعِبَاتَ / بَيْتَيْنِ"],
+        answer: 0,
+        explain: "«اللَّاعِبَاتِ» جمع مؤنث سالم منصوب بالكسرة، و«بَيْتَيْنِ» مثنى منصوب بالياء."
+      },
+      {
+        id: 18,
+        type: "اختر الإجابة الصحيحة",
+        question: "في جملة «تُحِبُّ الأُمُّ الابْنُ الْمُطِيعَ»، الخطأ هو كلمة «الابْنُ» وتصويبها:",
+        options: ["الابْنَ (مفعول به منصوب وعلامة نصبه الفتحة)", "الابْنِ", "الابْنَانِ", "الابْنِينَ"],
+        answer: 0,
+        explain: "الأُمُّ (فاعل مرفوع)، والابْنَ (مفعول به منصوب وعلامة نصبه الفتحة لأنه مفرد)."
+      },
+      {
+        id: 19,
+        type: "اختر الإجابة الصحيحة",
+        question: "إكمال الجمل بما هو مطلوب أمامها في التدريب الأول الإملائي: (مفرد الأجزاء) و(جمع عالِم) و(مضاد سرعة) و(كلمة جذرها قرأ) على الترتيب:",
+        options: ["الْجُزْءَ / عُلَمَاءُ / بُطْءٍ / قِرَاءَةً", "الْجُزْءُ / عَالِمُونَ / سُرْعَةٌ / قَارِئٌ", "الْأَجْزَاءُ / عُلَمَاءِ / بَطِيءٌ / مَقْرُوءٌ", "جُزْءاً / الْعُلَمَاءُ / الْبُطْءُ / يَقْرَأُ"],
+        answer: 0,
+        explain: "تُكتب الهمزة متطرفة على السطر في: الْجُزْءَ، عُلَمَاءُ، بُطْءٍ، قِرَاءَةً."
+      },
+      {
+        id: 20,
+        type: "اختر الإجابة الصحيحة",
+        question: "سبب كتابة الهمزة المتطرفة على السطر في كلمات «كُفْءٌ، مَمْلُوءٌ، ضَوْءُ، السَّمَاءِ» هو:",
+        options: [
+          "لأن ما قبلها حرف ساكن (سواء كان حرفاً صحيحاً أم حرف مد)",
+          "لأن الهمزة مفتوحة وما قبلها مضموم",
+          "لأن الهمزة مكسورة وما قبلها مفتوح",
+          "لأنها تأتي في أول الكلمة"
+        ],
+        answer: 0,
+        explain: "تُكتب الهمزة المتطرفة على السطر إذا سبقها حرف ساكن (صحيح ساكن مثل فاء الكلمة في كُفْء وضَوْء، أو حرف مد مثل مَمْلُوء والسَّمَاء)."
+      },
+      {
+        id: 21,
+        type: "اختر الإجابة الصحيحة",
+        question: "الاختيار الصحيح إملائياً في جملتي «تَنْخَفِضُ دَرَجَاتُ الْحَرَارَةِ فِي ...» و«... الْقَمَرُ السَّمَاءَ لَيْلاً» على الترتيب هو:",
+        options: ["الشِّتَاءِ / يُضِيءُ", "الشِّتَأِ / يُضِيؤُ", "الشِّتَاؤِ / يُضِيئُ", "الشِّتَاء / يُضِيء"],
+        answer: 0,
+        explain: "تُكتب الهمزة متطرفة على السطر بعد حرف المد «الشِّتَاءِ» و«يُضِيءُ»."
+      },
+      {
+        id: 22,
+        type: "اختر الإجابة الصحيحة",
+        question: "الاختيار الصحيح إملائياً في جملتي «يَجِبُ الْتِزَامُ ... عِنْدَ زِيَارَةِ الْمَرْضَى» و«ظَلَّتِ ... صَافِيَةً طَوَالَ النَّهَارِ» على الترتيب هو:",
+        options: ["الْهُدُوءِ / السَّمَاءُ", "الْهُدُوؤِ / السَّمَاؤُ", "الْهُدُوءَ / السَّمَاءِ", "الْهُدُوئِ / السَّمَاأُ"],
+        answer: 0,
+        explain: "تُكتب الهمزة متطرفة على السطر بعد حرف المد: «الْهُدُوءِ» و«السَّمَاءُ»."
+      },
+      {
+        id: 23,
+        type: "اختر الإجابة الصحيحة",
+        question: "في تطبيق «يوم المعرض» لكتابة اليوميات، يكون طول الكتابة في حدود:",
+        options: ["(١٠٠ - ١٢٠) كلمة", "(٢٠ - ٣٠) كلمة", "(٣٠٠ - ٤٠٠) كلمة", "(٥٠٠ - ٦٠٠) كلمة"],
+        answer: 0,
+        explain: "تُكتب اليوميات عن «يوم المعرض» في حدود (١٠٠ - ١٢٠) كلمة مستعيناً بأدوات الربط (عقب، عند المساء، بالإضافة إلى ذلك، في وقت لاحق) وعلامات الترقيم."
+      },
+      {
+        id: 24,
+        type: "اختر الإجابة الصحيحة",
+        question: "في فقرة «قيّم نفسك» (الروبوت الذكي مراسل)، استخرج من الفقرة: معنى «يستغرق» ومفرد «مجلّات» على الترتيب:",
+        options: ["يَأْخُذُ / مَجَلَّةِ", "يُرْسِلُ / رِسَالَةً", "يُقَابِلُ / أَفْعَالِ", "يَخْشَى / كَلِمَاتِهِ"],
+        answer: 0,
+        explain: "في الفقرة: «يَأْخُذُ» بمعنى يستغرق، و«مَجَلَّةِ» مفرد مجلّات."
+      },
+      {
+        id: 25,
+        type: "اختر الإجابة الصحيحة",
+        question: "بحسب فقرة «مراسل»، لماذا كان يستغرق وقتاً أطول في كتابة الرسالة؟",
+        options: [
+          "لأنه كان يخشى أن تكون رسائله غير مفهومة للبشر فكان يأخذ وقتاً أطول لتحسين كلماته",
+          "لأنه كان يكتب على الورق بالحبر فقط",
+          "لأنه كان يرسلها عبر الحمام الزاجل",
+          "لأنه كان يكتب لشخص واحد فقط"
+        ],
+        answer: 0,
+        explain: "كان مراسل يخشى أن تكون رسائله غير مفهومة للبشر، لذا كان يأخذ وقتاً أطول لتحسين كلماته، وكانت رسائله رسالة حب وسلام للبشر."
+      },
+      {
+        id: 26,
+        type: "اختر الإجابة الصحيحة",
+        question: "الاختيار الصحيح في عبارتي «زَرَعَ الطُّلاَبُ ... فِي الْمَدْرَسَةِ» و«شَاهَدَ الْجُمْهُورُ ... وَسَطَ الْمَلْعَبِ» على الترتيب هو:",
+        options: ["شَجَرَتَيْنِ / اللَّاعِبِينَ", "شَجَرَتَانِ / اللَّاعِبُونَ", "شَجَرَتَيْنِ / اللَّاعِبُونَ", "شَجَرَتَانِ / اللَّاعِبِينَ"],
+        answer: 0,
+        explain: "«شَجَرَتَيْنِ» مفعول به مثنى منصوب بالياء، و«اللَّاعِبِينَ» مفعول به جمع مذكر سالم منصوب بالياء."
+      },
+      {
+        id: 27,
+        type: "اختر الإجابة الصحيحة",
+        question: "إعراب كلمة «الزَّائِرِينَ» في جملة «وَدَّعَتِ الأُسْرَةُ الزَّائِرِينَ فِي مَحَطَّةِ الْقِطَارِ» هو:",
+        options: ["مفعول به منصوب وعلامة نصبه الياء لأنه جمع مذكر سالم", "فاعل مرفوع بالواو", "مفعول به منصوب بالفتحة", "اسم مجرور بالياء"],
+        answer: 0,
+        explain: "وَدَّعَتِ (فعل)، الأُسْرَةُ (فاعل)، الزَّائِرِينَ (مفعول به منصوب وعلامة نصبه الياء لأنه جمع مذكر سالم)."
+      },
+      {
+        id: 28,
+        type: "اختر الإجابة الصحيحة",
+        question: "إعراب كلمة «وَرْدَتَيْنِ» في جملة «زَرَعَتِ الْفَتَاةُ وَرْدَتَيْنِ جَمِيلَتَيْنِ» هو:",
+        options: ["مفعول به منصوب وعلامة نصبه الياء لأنه مثنى", "مفعول به منصوب بالكسرة", "فاعل مرفوع بالألف", "مفعول به منصوب بالفتحة"],
+        answer: 0,
+        explain: "زَرَعَتِ (فعل)، الْفَتَاةُ (فاعل)، وَرْدَتَيْنِ (مفعول به منصوب وعلامة نصبه الياء لأنه مثنى)."
+      },
+      {
+        id: 29,
+        type: "اختر الإجابة الصحيحة",
+        question: "في عبارة «يَرْحَمُ اللَّهُ الرَّاحِمُونَ؛ لِذَلِكَ عِنْدَمَا رَأَيْنَا حَمَامَتَانِ، فَقُمْنَا بِإِلْقَاءِ بَعْضِ الْحَبِّ لَهُمَا»، تصويب الخطأين في «الرَّاحِمُونَ» و«حَمَامَتَانِ» هو:",
+        options: ["الرَّاحِمِينَ / حَمَامَتَيْنِ", "الرَّاحِمُونَ / حَمَامَتَيْنِ", "الرَّاحِمِينَ / حَمَامَتَانِ", "الرَّاحِمِينَ / حَمَامَتَاتِ"],
+        answer: 0,
+        explain: "«الرَّاحِمِينَ» مفعول به جمع مذكر سالم منصوب بالياء، و«حَمَامَتَيْنِ» مفعول به مثنى منصوب بالياء."
+      },
+      {
+        id: 30,
+        type: "اختر الإجابة الصحيحة",
+        question: "الاختيار الصحيح إملائياً في جملة «... الشَّمْسِ يُنِيرُ كُلَّ ... عَلَى الأَرْضِ» هو:",
+        options: ["ضَوْءُ / شَيْءٍ", "ضَوْؤُ / شَيْئٍ", "ضَوْءَ / شَيْأً", "ضَوْءِ / شَيْؤٍ"],
+        answer: 0,
+        explain: "تُكتب الهمزة متطرفة على السطر بعد حرف ساكن: «ضَوْءُ» و«شَيْءٍ»."
+      },
+      {
+        id: 31,
+        type: "صواب أم خطأ",
+        question: "كانت الرسائل بالحمام الزاجل تصل في سرعة البرق.",
+        options: ["صواب", "خطأ"],
+        answer: 1,
+        explain: "العبارة خطأ؛ كانت الرسالة بالحمام الزاجل تستغرق أشهراً وتطير فوق الجبال والصحاري متحدية الرياح والعواصف."
+      },
+      {
+        id: 32,
+        type: "صواب أم خطأ",
+        question: "كان الناس ينتظرون ساعي البريد ويستقبلون رسائله بشوق.",
+        options: ["صواب", "خطأ"],
+        answer: 0,
+        explain: "العبارة صحيحة؛ كان الناس ينتظرونه في لهفة وشوق، وكان يحمل فرحة لا تُنسى."
+      },
+      {
+        id: 33,
+        type: "صواب أم خطأ",
+        question: "الرسائل بالبريد الإلكتروني تصل أبطأ من رسائل ساعي البريد.",
+        options: ["صواب", "خطأ"],
+        answer: 1,
+        explain: "العبارة خطأ؛ تصل الرسالة الإلكترونية إلى أي مكان في العالم خلال ثوانٍ معدودة، مما جعل العالم أصغر ووصول الرسائل أسرع."
+      },
+      {
+        id: 34,
+        type: "صواب أم خطأ",
+        question: "توقّف تطور الرسالة في هذا العصر ولن تتطوّر في العصور التالية.",
+        options: ["صواب", "خطأ"],
+        answer: 1,
+        explain: "العبارة خطأ؛ يبدو أن رحلة الرسالة لن تتوقف، فالمستقبل ما زال في انتظارها."
+      },
+      {
+        id: 35,
+        type: "صواب أم خطأ",
+        question: "في «قيّم نفسك»: «قِصَّةُ الرُّوبُوتِ (مُرَاسِل) قِصَّةٌ حَقِيقِيَّةٌ».",
+        options: ["صواب", "خطأ"],
+        answer: 1,
+        explain: "العبارة خطأ؛ وردت القصة في مجلة للخيال العلمي عن روبوت ذكي من المستقبل، فهي قصة خيالية."
+      },
+      {
+        id: 36,
+        type: "صواب أم خطأ",
+        question: "في «قيّم نفسك»: «كَانَ (مُرَاسِل) يَخَافُ أَنْ يَفْهَمَ الْبَشَرُ رَسَائِلَهُ».",
+        options: ["صواب", "خطأ"],
+        answer: 1,
+        explain: "العبارة خطأ؛ كان يخشى أن تكون رسائله غير مفهومة للبشر، بينما كانت رسائله رسالة حب وسلام لهم."
+      }
+    ];
+
+    let activeQuestions = [...ALL_QUESTIONS];
+    let missedQuestions = [];
+    let isRetryMode = false;
+    let currentIdx = 0;
+    let score = 0;
+    let answered = false;
+    let currentCorrectIdx = 0;
+
+    const qCounterEl = document.getElementById("q-counter");
+    const scoreLiveEl = document.getElementById("score-live");
+    const progressFillEl = document.getElementById("progress-fill");
+    const questionViewEl = document.getElementById("question-view");
+    const resultBoxEl = document.getElementById("result-box");
+    const resultTagEl = document.getElementById("result-tag");
+    const qTypeEl = document.getElementById("q-type");
+    const qTextEl = document.getElementById("q-text");
+    const optionsListEl = document.getElementById("options-list");
+    const feedbackBoxEl = document.getElementById("feedback-box");
+    const nextBtnEl = document.getElementById("next-btn");
+    const retryWrongBtnEl = document.getElementById("retry-wrong-btn");
+    const restartBtnEl = document.getElementById("restart-btn");
+
+    const audioCorrect = document.getElementById("audio-correct");
+    const audioWrong = document.getElementById("audio-wrong");
+
+    function shuffleOptions(item) {
+      const indexed = item.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === item.answer
+      }));
+
+      if (item.type === "صواب أم خطأ") {
+        currentCorrectIdx = item.answer;
+        return indexed;
+      }
+
+      for (let i = indexed.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
+      }
+
+      currentCorrectIdx = indexed.findIndex((opt) => opt.isCorrect);
+      return indexed;
+    }
+
+    function playFeedbackSound(isCorrect) {
+      try {
+        const sound = isCorrect ? audioCorrect : audioWrong;
+        if (!sound) return;
+        sound.currentTime = 0;
+        const promise = sound.play();
+        if (promise && typeof promise.catch === "function") {
+          promise.catch(() => {});
+        }
+      } catch (_) {}
+    }
+
+    function addMissedQuestion(item) {
+      if (!missedQuestions.some((q) => q.id === item.id)) {
+        missedQuestions.push(item);
+      }
+    }
+
+    function removeMissedQuestion(item) {
+      missedQuestions = missedQuestions.filter((q) => q.id !== item.id);
+    }
+
+    function renderQuestion() {
+      answered = false;
+      const item = activeQuestions[currentIdx];
+      const prefix = isRetryMode ? "مراجعة الأخطاء • " : "";
+      qCounterEl.textContent = `${prefix}السؤال ${currentIdx + 1} من ${activeQuestions.length}`;
+      scoreLiveEl.textContent = `الدرجة: ${score} / ${activeQuestions.length}`;
+      progressFillEl.style.width = `${(currentIdx / activeQuestions.length) * 100}%`;
+
+      qTypeEl.textContent = item.type;
+      qTextEl.textContent = item.question;
+      feedbackBoxEl.className = "feedback-box";
+      feedbackBoxEl.textContent = "";
+      nextBtnEl.style.display = "none";
+      nextBtnEl.textContent = currentIdx === activeQuestions.length - 1 ? "عرض النتيجة" : "السؤال التالي";
+
+      const preparedOptions = shuffleOptions(item);
+      optionsListEl.innerHTML = "";
+      preparedOptions.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.textContent = opt.text;
+        btn.addEventListener("click", () => handleSelectOption(idx, btn));
+        optionsListEl.appendChild(btn);
+      });
+    }
+
+    function handleSelectOption(selectedIdx, clickedBtn) {
+      if (answered) return;
+      answered = true;
+
+      const item = activeQuestions[currentIdx];
+      const allBtns = optionsListEl.querySelectorAll(".option-btn");
+      allBtns.forEach((b) => {
+        b.disabled = true;
+      });
+
+      const isRight = selectedIdx === currentCorrectIdx;
+      if (isRight) {
+        score += 1;
+        removeMissedQuestion(item);
+        scoreLiveEl.textContent = `الدرجة: ${score} / ${activeQuestions.length}`;
+        clickedBtn.classList.add("correct");
+        feedbackBoxEl.className = "feedback-box ok";
+        feedbackBoxEl.textContent = `إجابة صحيحة! ${item.explain}`;
+        playFeedbackSound(true);
+      } else {
+        addMissedQuestion(item);
+        clickedBtn.classList.add("wrong");
+        if (allBtns[currentCorrectIdx]) {
+          allBtns[currentCorrectIdx].classList.add("correct");
+        }
+        feedbackBoxEl.className = "feedback-box bad";
+        feedbackBoxEl.textContent = `إجابة غير صحيحة. ${item.explain}`;
+        playFeedbackSound(false);
+      }
+
+      progressFillEl.style.width = `${((currentIdx + 1) / activeQuestions.length) * 100}%`;
+      nextBtnEl.style.display = "inline-block";
+    }
+
+    function showResult() {
+      progressFillEl.style.width = "100%";
+      questionViewEl.style.display = "none";
+      resultBoxEl.style.display = "block";
+
+      const total = activeQuestions.length;
+      const pct = Math.round((score / total) * 100);
+      document.getElementById("final-score").textContent = `${score}/${total}`;
+      document.getElementById("final-percent").textContent = `${pct}%`;
+
+      const msgEl = document.getElementById("result-msg");
+      const subEl = document.getElementById("result-sub");
+
+      if (missedQuestions.length > 0) {
+        resultTagEl.textContent = isRetryMode ? "نتيجة مراجعة الأخطاء" : "نتيجة الاختبار";
+        retryWrongBtnEl.style.display = "inline-block";
+        retryWrongBtnEl.textContent = `إعادة الأسئلة الخاطئة (${missedQuestions.length})`;
+        msgEl.textContent = `أنهيت الجولة ولديك ${missedQuestions.length} ${missedQuestions.length === 1 ? "سؤال يحتاج لمراجعة" : "أسئلة تحتاج لمراجعة"}`;
+        subEl.textContent = "اضغط على «إعادة الأسئلة الخاطئة» للتدرب على الأسئلة التي أخطأت فيها فقط.";
+      } else {
+        resultTagEl.textContent = "نتيجة ممتازة";
+        retryWrongBtnEl.style.display = "none";
+        msgEl.textContent = "ممتاز جداً! أجبت على جميع الأسئلة بنجاح";
+        subEl.textContent = "لا توجد أسئلة متبقية للمراجعة في هذه الجولة.";
+      }
+    }
+
+    function startFullQuiz() {
+      isRetryMode = false;
+      activeQuestions = [...ALL_QUESTIONS];
+      missedQuestions = [];
+      currentIdx = 0;
+      score = 0;
+      resultBoxEl.style.display = "none";
+      questionViewEl.style.display = "block";
+      renderQuestion();
+    }
+
+    function startWrongOnlyQuiz() {
+      if (!missedQuestions.length) return;
+      isRetryMode = true;
+      activeQuestions = [...missedQuestions];
+      missedQuestions = [];
+      currentIdx = 0;
+      score = 0;
+      resultBoxEl.style.display = "none";
+      questionViewEl.style.display = "block";
+      renderQuestion();
+    }
+
+    nextBtnEl.addEventListener("click", () => {
+      currentIdx += 1;
+      if (currentIdx < activeQuestions.length) {
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    });
+
+    retryWrongBtnEl.addEventListener("click", startWrongOnlyQuiz);
+    restartBtnEl.addEventListener("click", startFullQuiz);
+
+    renderQuestion();
+  </script>
+</body>
+</html>
