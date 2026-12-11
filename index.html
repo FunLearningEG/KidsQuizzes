@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>منصة الاختبارات 2026-2027 - FunLearningEG</title>
+  <title>بوابة امتحانات الأولاد - FunLearningEG</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -329,8 +329,8 @@
   <!-- شاشة إدخال الرمز السري -->
   <section id="pin-screen">
     <div class="pin-box">
-      <div class="pin-badge">منصة الاختبارات 2026-2027</div>
-      <h1>أهلًا بالأبطال</h1>
+      <div class="pin-badge">بوابة خاصة للأولاد</div>
+      <h1>أهلاً بالأبطال</h1>
       <p>أدخل الرمز السري لفتح قائمة الامتحانات التفاعلية</p>
       <form id="pin-form">
         <div class="pin-input-wrap">
@@ -389,7 +389,7 @@
               {
                 title: "الدرس الأول: موقع مصر الفلكي",
                 description: "اختبار تفاعلي على خطوط الطول ودوائر العرض وموقع مصر الفلكي وحساب فروق التوقيت.",
-                file: "Social-U1-L1.html"
+                file: "01-Social-U1-L1.html"
               }
             ]
           }
@@ -397,13 +397,13 @@
       },
       {
         id: "science",
-        name: "Science",
+        name: "العلوم",
         description: "اختبارات تفاعلية في مادة العلوم.",
         units: []
       },
       {
         id: "math",
-        name: "Math",
+        name: "الرياضيات",
         description: "اختبارات وتمارين تفاعلية في الرياضيات.",
         units: []
       }
@@ -465,7 +465,6 @@
       const subj = getSelectedSubject();
       const unit = getSelectedUnit();
 
-      // المستوى 1: عرض المواد
       if (!subj) {
         sectionHeading.textContent = "اختر المادة الدراسية";
         CURRICULUM.forEach((s) => {
@@ -485,7 +484,6 @@
         return;
       }
 
-      // المستوى 2: عرض وحدات المادة المختارة
       if (!unit) {
         sectionHeading.textContent = `${subj.name} — اختر الوحدة`;
         if (!subj.units.length) {
@@ -508,7 +506,6 @@
         return;
       }
 
-      // المستوى 3: عرض دروس الوحدة المختارة
       sectionHeading.textContent = `${subj.name} ← ${unit.name} — اختر الدرس`;
       if (!unit.lessons.length) {
         contentGrid.innerHTML = `<p style="color: var(--text-muted);">لا توجد دروس مضافة في هذه الوحدة حالياً.</p>`;
