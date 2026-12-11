@@ -1,5 +1,38 @@
 window.QUIZ_LESSONS = [
   {
+    id: "01-arabic-u1-l1",
+    file: "arabic/01-Arabic-U1-L1.html",
+    title: "الدرس الأول (الاستماع): سِرُّ الحياة",
+    description: "اختبار شامل على الوحدة الأولى (نيلُنا أمانةٌ) والدرس الأول (الاستماع: سِرُّ الحياة) وتدريباته.",
+    subject: "اللغة العربية",
+    unit: "الوحدة الأولى",
+    lesson: "الدرس الأول",
+    questionsCount: 16,
+    badge: "الوحدة الأولى"
+  },
+  {
+    id: "02-arabic-u1-l2",
+    file: "arabic/02-Arabic-U1-L2.html",
+    title: "الدرس الثاني: اللغة العربية",
+    description: "اختبار تفاعلي على الدرس الثاني من الوحدة الأولى في مادة اللغة العربية.",
+    subject: "اللغة العربية",
+    unit: "الوحدة الأولى",
+    lesson: "الدرس الثاني",
+    questionsCount: 20,
+    badge: "الوحدة الأولى"
+  },
+  {
+    id: "03-arabic-u1-l3",
+    file: "arabic/03-Arabic-U1-L3.html",
+    title: "الدرس الثالث: اللغة العربية",
+    description: "اختبار تفاعلي على الدرس الثالث من الوحدة الأولى في مادة اللغة العربية.",
+    subject: "اللغة العربية",
+    unit: "الوحدة الأولى",
+    lesson: "الدرس الثالث",
+    questionsCount: 20,
+    badge: "الوحدة الأولى"
+  },
+  {
     id: "01-social-u1-l1",
     file: "social/01-Social-U1-L1.html",
     title: "الدرس الأول: موقع مصر الفلكي",
