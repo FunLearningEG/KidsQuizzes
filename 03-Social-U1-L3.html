@@ -577,6 +577,7 @@
     let currentIdx = 0;
     let score = 0;
     let answered = false;
+    let currentCorrectIdx = 0;
 
     const qCounterEl = document.getElementById("q-counter");
     const scoreLiveEl = document.getElementById("score-live");
@@ -592,6 +593,26 @@
 
     const audioCorrect = document.getElementById("audio-correct");
     const audioWrong = document.getElementById("audio-wrong");
+
+    function shuffleOptions(item) {
+      const indexed = item.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === item.answer
+      }));
+
+      if (item.type === "صواب أم خطأ") {
+        currentCorrectIdx = item.answer;
+        return indexed;
+      }
+
+      for (let i = indexed.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
+      }
+
+      currentCorrectIdx = indexed.findIndex((opt) => opt.isCorrect);
+      return indexed;
+    }
 
     function playFeedbackSound(isCorrect) {
       try {
@@ -619,12 +640,13 @@
       nextBtnEl.style.display = "none";
       nextBtnEl.textContent = currentIdx === QUESTIONS.length - 1 ? "عرض النتيجة" : "السؤال التالي";
 
+      const preparedOptions = shuffleOptions(item);
       optionsListEl.innerHTML = "";
-      item.options.forEach((optText, idx) => {
+      preparedOptions.forEach((opt, idx) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "option-btn";
-        btn.textContent = optText;
+        btn.textContent = opt.text;
         btn.addEventListener("click", () => handleSelectOption(idx, btn));
         optionsListEl.appendChild(btn);
       });
@@ -640,7 +662,7 @@
         b.disabled = true;
       });
 
-      const isRight = selectedIdx === item.answer;
+      const isRight = selectedIdx === currentCorrectIdx;
       if (isRight) {
         score += 1;
         scoreLiveEl.textContent = `الدرجة: ${score}`;
@@ -650,8 +672,8 @@
         playFeedbackSound(true);
       } else {
         clickedBtn.classList.add("wrong");
-        if (allBtns[item.answer]) {
-          allBtns[item.answer].classList.add("correct");
+        if (allBtns[currentCorrectIdx]) {
+          allBtns[currentCorrectIdx].classList.add("correct");
         }
         feedbackBoxEl.className = "feedback-box bad";
         feedbackBoxEl.textContent = `إجابة غير صحيحة. ${item.explain}`;
