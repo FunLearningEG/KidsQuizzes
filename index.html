@@ -36,108 +36,8 @@
       line-height: 1.6;
     }
 
-    /* شاشة الرمز السري PIN */
-    #pin-screen {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .pin-box {
-      width: 100%;
-      max-width: 400px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 20px;
-      padding: 32px 24px;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-    }
-
-    .pin-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(4, 93, 125, 0.25);
-      color: #67d4fc;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
-
-    .pin-box h1 {
-      font-size: 1.5rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .pin-box p {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      margin-bottom: 22px;
-    }
-
-    .pin-input-wrap {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      margin-bottom: 14px;
-    }
-
-    .pin-input {
-      width: 180px;
-      text-align: center;
-      letter-spacing: 10px;
-      font-size: 1.5rem;
-      font-weight: 800;
-      padding: 10px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: var(--bg-main);
-      color: var(--text-main);
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .pin-input:focus {
-      border-color: var(--accent-teal-bright);
-      box-shadow: 0 0 0 3px rgba(12, 133, 176, 0.25);
-    }
-
-    .btn-primary {
-      width: 100%;
-      padding: 12px 18px;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent-teal-bright), var(--accent-violet));
-      color: #fff;
-      font-family: inherit;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.15s, opacity 0.2s;
-    }
-
-    .btn-primary:hover {
-      opacity: 0.95;
-      transform: translateY(-1px);
-    }
-
-    .pin-error {
-      min-height: 24px;
-      color: #f87171;
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-top: 10px;
-    }
-
-    /* الصفحة الرئيسية بعد الدخول */
+    /* الصفحة الرئيسية */
     #portal-screen {
-      display: none;
       max-width: 1040px;
       margin: 0 auto;
       padding: 32px 20px 60px;
@@ -164,23 +64,6 @@
     .brand-sub {
       color: var(--text-muted);
       font-size: 0.9rem;
-    }
-
-    .btn-lock {
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-main);
-      border: 1px solid var(--border-soft);
-      padding: 9px 16px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .btn-lock:hover {
-      background: rgba(255, 255, 255, 0.12);
     }
 
     /* شريط التنقل الهرمي (المادة / الوحدة / الدرس) */
@@ -326,31 +209,6 @@
 </head>
 <body>
 
-  <!-- شاشة إدخال الرمز السري -->
-  <section id="pin-screen">
-    <div class="pin-box">
-      <div class="pin-badge">بوابة خاصة للأولاد</div>
-      <h1>أهلاً بالأبطال</h1>
-      <p>أدخل الرمز السري لفتح قائمة الامتحانات التفاعلية</p>
-      <form id="pin-form">
-        <div class="pin-input-wrap">
-          <input
-            type="password"
-            id="pin-input"
-            class="pin-input"
-            inputmode="numeric"
-            maxlength="6"
-            placeholder="••••"
-            autocomplete="off"
-            required
-          />
-        </div>
-        <button type="submit" class="btn-primary">دخول إلى الامتحانات</button>
-        <div id="pin-error" class="pin-error"></div>
-      </form>
-    </div>
-  </section>
-
   <!-- واجهة الامتحانات الهرمية: المادة -> الوحدة -> الدرس -->
   <main id="portal-screen">
     <header class="top-bar">
@@ -358,7 +216,6 @@
         <div class="brand-title">امتحاناتي التفاعلية</div>
         <div class="brand-sub">اختر المادة ثم الوحدة ثم الدرس لبدء الامتحان</div>
       </div>
-      <button type="button" id="lock-btn" class="btn-lock">قفل الشاشة</button>
     </header>
 
     <div class="nav-bar" id="nav-bar">
@@ -371,10 +228,7 @@
   </main>
 
   <script>
-    // 1. الرمز السري للبوابة
-    const SECRET_PIN = "1234";
-
-    // 2. الهيكل الهرمي: المادة -> الوحدات -> الدروس
+    // الهيكل الهرمي: المادة -> الوحدات -> الدروس
     const CURRICULUM = [
       {
         id: "social",
@@ -412,12 +266,6 @@
     let selectedSubjectId = null;
     let selectedUnitId = null;
 
-    const pinScreen = document.getElementById("pin-screen");
-    const portalScreen = document.getElementById("portal-screen");
-    const pinForm = document.getElementById("pin-form");
-    const pinInput = document.getElementById("pin-input");
-    const pinError = document.getElementById("pin-error");
-    const lockBtn = document.getElementById("lock-btn");
     const breadcrumbEl = document.getElementById("breadcrumb");
     const backBtn = document.getElementById("back-btn");
     const sectionHeading = document.getElementById("section-heading");
@@ -526,26 +374,6 @@
       });
     }
 
-    function unlockPortal() {
-      sessionStorage.setItem("kids_pin_ok", "1");
-      pinScreen.style.display = "none";
-      portalScreen.style.display = "block";
-      selectedSubjectId = null;
-      selectedUnitId = null;
-      renderView();
-    }
-
-    function lockPortal() {
-      sessionStorage.removeItem("kids_pin_ok");
-      pinInput.value = "";
-      pinError.textContent = "";
-      selectedSubjectId = null;
-      selectedUnitId = null;
-      portalScreen.style.display = "none";
-      pinScreen.style.display = "flex";
-      pinInput.focus();
-    }
-
     contentGrid.addEventListener("click", (e) => {
       const subjBtn = e.target.closest("[data-subject]");
       if (subjBtn) {
@@ -583,24 +411,7 @@
       renderView();
     });
 
-    pinForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (pinInput.value.trim() === SECRET_PIN) {
-        pinError.textContent = "";
-        unlockPortal();
-      } else {
-        pinError.textContent = "الرمز السري غير صحيح، حاول مرة أخرى.";
-        pinInput.select();
-      }
-    });
-
-    lockBtn.addEventListener("click", lockPortal);
-
-    if (sessionStorage.getItem("kids_pin_ok") === "1") {
-      unlockPortal();
-    } else {
-      pinInput.focus();
-    }
+    renderView();
   </script>
 </body>
 </html>
