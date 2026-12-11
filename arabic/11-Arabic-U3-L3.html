@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار اللغة العربية - الدرس الثالث: حائر أمام محل الزهور</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #0b111a;
+      --bg-card: #131d2b;
+      --bg-option: #182436;
+      --bg-option-hover: #1f2f46;
+      --accent-teal: #045d7d;
+      --accent-teal-bright: #0c85b0;
+      --accent-violet: #8a2be2;
+      --accent-amber: #d97706;
+      --accent-amber-bright: #f59e0b;
+      --success: #16a34a;
+      --success-bg: rgba(22, 163, 74, 0.16);
+      --danger: #dc2626;
+      --danger-bg: rgba(220, 38, 38, 0.16);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-soft: rgba(255, 255, 255, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top right, rgba(4, 93, 125, 0.25), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(138, 43, 226, 0.16), transparent 45%),
+                  var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 28px 18px 60px;
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #67d4fc;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      padding: 8px 16px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .back-link:hover {
+      background: var(--bg-option);
+    }
+
+    .lesson-badge {
+      background: rgba(138, 43, 226, 0.2);
+      color: #d8b4fe;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .header-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .header-card h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .header-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .progress-wrap {
+      margin-top: 16px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-teal-bright), var(--accent-violet));
+      transition: width 0.3s ease;
+    }
+
+    .quiz-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 26px 24px;
+    }
+
+    .q-type {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 8px;
+      background: rgba(12, 133, 176, 0.18);
+      color: #67d4fc;
+      margin-bottom: 12px;
+    }
+
+    .q-text {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      background: var(--bg-option);
+      border: 1px solid var(--border-soft);
+      border-radius: 13px;
+      padding: 14px 18px;
+      cursor: pointer;
+      transition: background 0.18s, border-color 0.18s, transform 0.12s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--bg-option-hover);
+      border-color: rgba(12, 133, 176, 0.5);
+      transform: translateX(-2px);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #86efac;
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #fca5a5;
+    }
+
+    .feedback-box {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 13px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback-box.ok {
+      display: block;
+      background: var(--success-bg);
+      border: 1px solid rgba(22, 163, 74, 0.45);
+      color: #bbf7d0;
+    }
+
+    .feedback-box.bad {
+      display: block;
+      background: var(--danger-bg);
+      border: 1px solid rgba(220, 38, 38, 0.45);
+      color: #fecaca;
+    }
+
+    .actions-row {
+      margin-top: 22px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-next {
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent-teal-bright), var(--accent-violet));
+      border: none;
+      border-radius: 12px;
+      padding: 11px 24px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .btn-next:hover {
+      opacity: 0.95;
+    }
+
+    .btn-retry-wrong {
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent-amber), var(--accent-amber-bright));
+      border: none;
+      border-radius: 12px;
+      padding: 11px 22px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .btn-retry-wrong:hover {
+      opacity: 0.95;
+    }
+
+    .result-box {
+      text-align: center;
+      display: none;
+    }
+
+    .score-circle {
+      width: 130px;
+      height: 130px;
+      margin: 14px auto 20px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(12, 133, 176, 0.16);
+      border: 3px solid var(--accent-teal-bright);
+    }
+
+    .score-num {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #67d4fc;
+    }
+
+    .score-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .result-msg {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .result-sub {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-secondary {
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+      background: var(--bg-option);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 11px 22px;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-option-hover);
+    }
+  </style>
+</head>
+<body>
+  <audio id="audio-correct" src="../correct.mp3" preload="auto"></audio>
+  <audio id="audio-wrong" src="../wrong.mp3" preload="auto"></audio>
+
+  <div class="container">
+    <div class="top-nav">
+      <a class="back-link" href="../index.html">← العودة إلى منصة الاختبارات التفاعلية</a>
+      <span class="lesson-badge">اللغة العربية • الوحدة الثالثة: جمال الاختلاف • الدرس الثالث</span>
+    </div>
+
+    <div class="header-card">
+      <h1>اختبار الدرس الثالث (القراءة): حَائِرٌ أَمَامَ مَحَلِّ الزُّهُورِ</h1>
+      <p>اختبار شامل لنص القراءة، والمفردات والجذور، والحقيقة والرأي، والقراءة المتحررة، وإعراب ظرفي الزمان والمكان، وتطبيقات الهمزة المتطرفة على الألف، وكتابة اليوميات، و«قيّم نفسك».</p>
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="q-counter">السؤال 1 من 44</span>
+          <span id="score-live">الدرجة: 0 / 44</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quiz-card" id="quiz-card">
+      <div id="question-view">
+        <span class="q-type" id="q-type">اختر الإجابة الصحيحة</span>
+        <h2 class="q-text" id="q-text"></h2>
+        <div class="options-list" id="options-list"></div>
+        <div class="feedback-box" id="feedback-box"></div>
+        <div class="actions-row">
+          <button type="button" class="btn-next" id="next-btn">السؤال التالي</button>
+        </div>
+      </div>
+
+      <div class="result-box" id="result-box">
+        <span class="q-type" id="result-tag">نتيجة الاختبار</span>
+        <div class="score-circle">
+          <div class="score-num" id="final-score">0/44</div>
+          <div class="score-label" id="final-percent">0%</div>
+        </div>
+        <div class="result-msg" id="result-msg"></div>
+        <div class="result-sub" id="result-sub"></div>
+        <div class="result-actions">
+          <button type="button" class="btn-retry-wrong" id="retry-wrong-btn">إعادة الأسئلة الخاطئة</button>
+          <button type="button" class="btn-next" style="display: inline-block;" id="restart-btn">إعادة الاختبار كاملاً</button>
+          <a class="btn-secondary" href="../index.html">العودة للقائمة الرئيسية</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ALL_QUESTIONS = [
+      {
+        id: 1,
+        type: "اختر الإجابة الصحيحة",
+        question: "معنى «يَرْعَى» ومعنى «مُتَطَابِقَان» في التدريب الأول هما:",
+        options: [
+          "يهتم بـ / متماثلان (ومضاد متطابق: مختلفاً)",
+          "يبني / سريعان",
+          "يقيس / وفيّان",
+          "يحصد / شجاعان"
+        ],
+        answer: 0,
+        explain: "«يرعى»: يهتم بـ (ومضاد نرعاها: نهملها)؛ و«متطابقان»: متماثلان ومضاد «متطابقاً»: مختلفاً."
+      },
+      {
+        id: 2,
+        type: "اختر الإجابة الصحيحة",
+        question: "معنى «بَرْهَنَ» ومعنى «بَهَاء» في النص هما:",
+        options: [
+          "دلّل أو أثبت / حُسن أو جمال (ومضادها قُبح)",
+          "حرّض / جوّ",
+          "اطّلع / زهور",
+          "اعتمد / ثمار"
+        ],
+        answer: 0,
+        explain: "«برهن» (تُبرهن): دلّل أو أثبت؛ و«بهاء»: حُسن أو جمال ومضادها قُبح."
+      },
+      {
+        id: 3,
+        type: "اختر الإجابة الصحيحة",
+        question: "معاني الكلمات «نَرْوِي»، «لَيْتَ»، و«تَتَعَارَكُ» على الترتيب هي:",
+        options: [
+          "نسقي / حرف يفيد التمنّي / تتشاجر (ومضادها تتصالح)",
+          "نقطف / أداة نفي / تتسابق",
+          "نزرع / حرف جر / تتعاون",
+          "نحصد / اسم استفهام / تتفاهم"
+        ],
+        answer: 0,
+        explain: "«نروي»: نسقي؛ «ليت»: حرف يفيد التمنّي؛ «تتعراك»: تتشاجر ومضادها تتصالح."
+      },
+      {
+        id: 4,
+        type: "اختر الإجابة الصحيحة",
+        question: "التصنيف الصحيح للكلمات وفق جذرها (طبق - شبه - جمع) في التدريب الثاني:",
+        options: [
+          "جذر (طبق): أطباق، طوابق — جذر (شبه): تشبيه، شَابَهَ، مُتشابه — جذر (جمع): مُجتمع، جوامع، مجموع",
+          "جذر (طبق): جوامع — جذر (شبه): أطباق — جذر (جمع): تشبيه",
+          "جذر (طبق): مجموع — جذر (شبه): طوابق — جذر (جمع): مُتشابه",
+          "جميع الكلمات ترجع إلى جذر (جمع)"
+        ],
+        answer: 0,
+        explain: "«أطباق، طوابق» من جذر (طبق)، و«تشبيه، شَابَهَ، مُتشابه» من جذر (شبه)، و«مُجتمع، جوامع، مجموع» من جذر (جمع)."
+      },
+      {
+        id: 5,
+        type: "اختر الإجابة الصحيحة",
+        question: "من النص: الكلمة التي معناها «نسقي»، ومفردها «لون»، وجمعها «أذواق»، والكلمة التي تدل على المشاجرة والخلاف هي:",
+        options: [
+          "نَرْوِي / لَوْن / أَذْوَاق / تَتَعَارَكُ",
+          "نَرْعَاهَا / شَكْل / زُهُور / تَتَنَافَسُ",
+          "تُبْرِهِنُ / بَصْمَة / أَشْكَال / تَتَشَابَهُ",
+          "تَزْدَهِرَ / وِعَاء / أَلْوَان / تَتَكَرَّرُ"
+        ],
+        answer: 0,
+        explain: "في النص: «نروي» بمعنى نسقي، ومفرد «ألوان» هو «لون»، وجمع «ذوق» هو «أذواق»، و«تتعراك» تدل على المشاجرة والخلاف."
+      },
+      {
+        id: 6,
+        type: "اختر الإجابة الصحيحة",
+        question: "يشعر الإنسان بالحيرة أمام محل الزهور لأن كل الزهور ...، ونفهم من الدرس أننا يجب أن ...، ومصدر جمال الكون هو ...:",
+        options: [
+          "جميلة — نتميّز — التنوّع",
+          "مفيدة — نتصارع — التطابُق",
+          "صغيرة — نتشابه — التشاجُر",
+          "منتشرة — نتطابق — المنافسة"
+        ],
+        answer: 0,
+        explain: "كل الزهور جميلة، ويجب أن نتميّز ونرعى الزهرة التي في داخلنا لتزدهر، والتنوّع مصدر جمال الكون."
+      },
+      {
+        id: 7,
+        type: "اختر الإجابة الصحيحة",
+        question: "الزهرة الوحيدة في العالم تشير إلى:",
+        options: ["التفرّد والتميّز وعدم التكرار", "التكرار التام", "التشابه الكامل", "التنظيم فقط"],
+        answer: 0,
+        explain: "كما أن البصمة لا تتكرر، فلكل إنسان ميزاته واختلافاته التي تجعله فريداً ومتميزاً."
+      },
+      {
+        id: 8,
+        type: "اختر الإجابة الصحيحة",
+        question: "التمييز الصحيح بين «الحقيقة» و«الرأي» في الجمل الأربع:",
+        options: [
+          "الحقيقة: «البصمة لا تتكرر بين البشر» و«الزهور تختلف في الشكل واللون» — الرأي: «الزهور هي أجمل ما في الحياة» و«هذه قصة ممتعة»",
+          "الحقيقة: «هذه قصة ممتعة» — الرأي: «البصمة لا تتكرر بين البشر»",
+          "الحقيقة: «الزهور هي أجمل ما في الحياة» — الرأي: «الزهور تختلف في الشكل واللون»",
+          "جميع العبارات الأربع حقائق علمية"
+        ],
+        answer: 0,
+        explain: "الحقيقة أمر ثابت لا يختلف عليه الناس، بينما الرأي وجهة نظر أو حكم شخصي قد يختلف فيه الناس."
+      },
+      {
+        id: 9,
+        type: "اختر الإجابة الصحيحة",
+        question: "ما الدرس المستفاد من الزهور كما ورد في النص؟",
+        options: [
+          "ألّا نتصارع أو نتعارك، ونؤمن بأن لكل منا اختلافاته ومميزاته، ونروي ونرعى الزهرة التي في داخلنا لتزدهر",
+          "أن نتنافس لنلغي اختلاف الآخرين",
+          "أن نهمل ما يميزنا عن غيرنا",
+          "أن نقلد الآخرين في كل شيء"
+        ],
+        answer: 0,
+        explain: "تعلّمنا الزهور قبول الاختلاف ورعاية مواهبنا وتميزنا دون صراع أو شجار."
+      },
+      {
+        id: 10,
+        type: "اختر الإجابة الصحيحة",
+        question: "في القراءة المتحررة عن مباراة كرة القدم (سامي، خالد، محمود، عمر): معنى «يُثبت ويُدلّل» في الفقرة، والدرس المستفاد هما:",
+        options: [
+          "يُبرهن — أن اختلاف مهاراتنا وتنوعها هو ما يجعلنا فريقاً قوياً يكمل بعضنا بعضاً لتحقيق النجاح معاً",
+          "يتأمل — أن يلعب الجميع بالطريقة نفسها تماماً",
+          "يبتسم — أن يعتمد لاعب واحد فقط على نفسه",
+          "يتخيل — أن التمرير غير مهم"
+        ],
+        answer: 0,
+        explain: "في الفقرة «يُبرهن» بمعنى يثبت ويدلل، وأدرك عمر أن تنوع مهارات اللاعبين يجعل الفريق قوياً ومتكاملاً."
+      },
+      {
+        id: 11,
+        type: "اختر الإجابة الصحيحة",
+        question: "ما تعريف «ظرف الزمان» و«ظرف المكان» وإعرابهما كما ورد في القواعد النحوية؟",
+        options: [
+          "ظرف الزمان: اسم منصوب يبيّن زمان حدوث الفعل (مثل: مساءً، صباحاً، صيفاً، شتاءً، يوماً، الآن) — ظرف المكان: اسم منصوب يبيّن مكان حدوث الفعل (مثل: أمام، جنوباً، بين، شرقاً، تحت، يمين، حول، غرب، داخل)",
+          "الظرف فعل ماضٍ مبني على الفتح دائماً",
+          "ظرف الزمان حرف جر، وظرف المكان اسم مجرور",
+          "الظرف يكون مرفوعاً بالضمة دائماً"
+        ],
+        answer: 0,
+        explain: "كل من ظرف الزمان وظرف المكان اسم منصوب وعلامة نصبه الفتحة، ويُعرف الزمان بالسؤال بـ (متى؟) والمكان بالسؤال بـ (أين؟)."
+      },
+      {
+        id: 12,
+        type: "اختر الإجابة الصحيحة",
+        question: "استخرج الظرف وحدّد نوعه في الجمل: «يعود الأب من عمله مساءً»، و«بنى العصفور عشه بين الأغصان»، و«يقع البحر الأحمر شرقاً»:",
+        options: [
+          "مساءً (ظرف زمان) — بين (ظرف مكان) — شرقاً (ظرف مكان)",
+          "مساءً (ظرف مكان) — بين (ظرف زمان) — شرقاً (ظرف زمان)",
+          "مساءً (ظرف زمان) — بين (ظرف زمان) — شرقاً (ظرف مكان)",
+          "مساءً (ظرف مكان) — بين (ظرف مكان) — شرقاً (ظرف زمان)"
+        ],
+        answer: 0,
+        explain: "«مساءً» يدل على زمن العودة فهو ظرف زمان، و«بين» و«شرقاً» يدلان على المكان فهما ظرفا مكان."
+      },
+      {
+        id: 13,
+        type: "اختر الإجابة الصحيحة",
+        question: "استخرج الظرف وحدّد نوعه في الجملتين: «محطة الحافلات أمام الميدان»، و«يسافر السياح إلى أسوان شتاءً»:",
+        options: [
+          "أمام (ظرف مكان) — شتاءً (ظرف زمان)",
+          "أمام (ظرف زمان) — شتاءً (ظرف مكان)",
+          "أمام (ظرف زمان) — شتاءً (ظرف زمان)",
+          "أمام (ظرف مكان) — شتاءً (ظرف مكان)"
+        ],
+        answer: 0,
+        explain: "«أمام» ظرف مكان منصوب بالفتحة، و«شتاءً» ظرف زمان منصوب بالفتحة."
+      },
+      {
+        id: 14,
+        type: "اختر الإجابة الصحيحة",
+        question: "إعراب الكلمات التي تحتها خط في: «محلّ الزهور أمامَ المكتبة»، و«بنى العمالُ سوراً حولَ الحديقة»، و«تقع دولة ليبيا غربَ مصر»:",
+        options: [
+          "أمامَ: ظرف مكان منصوب وعلامة نصبه الفتحة — حولَ: ظرف مكان منصوب وعلامة نصبه الفتحة — غربَ: ظرف مكان منصوب وعلامة نصبه الفتحة",
+          "جميعها فاعل مرفوع وعلامة رفعه الضمة",
+          "جميعها مفعول به منصوب وعلامة نصبه الفتحة",
+          "جميعها أسماء مجرورة بالكسرة"
+        ],
+        answer: 0,
+        explain: "«أمامَ» و«حولَ» و«غربَ» ظروف مكان منصوبة وعلامة نصبها الفتحة."
+      },
+      {
+        id: 15,
+        type: "اختر الإجابة الصحيحة",
+        question: "في فقرة التدريب الخامس («فكرتُ يوماً... ووقفتُ دقيقةً حائراً أمامَ اللوحةِ... الاختلافُ داخلَ نفوسنا كالزهور المتنوعة في البستانِ، وأنا الآنَ سعيدٌ...»)، استخراج الظروف الصحيحة هو:",
+        options: [
+          "ظروف الزمان: يوماً، الآن — ظروف المكان: أمامَ، داخلَ",
+          "ظروف الزمان: أمامَ، داخلَ — ظروف المكان: يوماً، الآن",
+          "ظروف الزمان: البستانِ، اللوحةِ — ظروف المكان: يوماً، الآن",
+          "لا توجد ظروف في الفقرة"
+        ],
+        answer: 0,
+        explain: "«يوماً» و«الآن» ظرفا زمان، و«أمامَ» و«داخلَ» ظرفا مكان."
+      },
+      {
+        id: 16,
+        type: "اختر الإجابة الصحيحة",
+        question: "في تطبيقات «الهمزة المتطرفة على الألف» (التدريب الأول): الاختيار الصحيح في الجمل الأربع هو:",
+        options: [
+          "«اقْرَأْ» — «يَتَبَاطَأُ» — «فَاجَأَ» — «الْخَطَأُ»",
+          "«اقرء» — «يتباطؤ» — «فاجؤ» — «الخطؤ»",
+          "«اقرئ» — «يتباطئ» — «فاجئ» — «الخطئ»",
+          "«اقرا» — «يتباطا» — «فاجا» — «الخطا»"
+        ],
+        answer: 0,
+        explain: "تُكتب الهمزة المتطرفة على الألف لأن الحرف الذي يسبقها مفتوح (الراء، الهمزة، الجيم، الطاء)."
+      },
+      {
+        id: 17,
+        type: "اختر الإجابة الصحيحة",
+        question: "في التدريب الثالث للهمزة المتطرفة على الألف، الإكمال الصحيح بما هو مطلوب بين القوسين هو:",
+        options: [
+          "مفرد أنباء: نَبَأَ — مضاد أسرع: تَبَاطَأَ — الماضي من يُنشئ: أَنْشَأَ — الأمر من بدأ: ابْدَأْ",
+          "مفرد أنباء: نبئ — مضاد أسرع: تباطؤ — الماضي من يُنشئ: أنشئ — الأمر من بدأ: ابدئ",
+          "مفرد أنباء: نبؤ — مضاد أسرع: تباطئ — الماضي من يُنشئ: أنشؤ — الأمر من بدأ: ابدؤ",
+          "مفرد أنباء: نبيء — مضاد أسرع: بطيء — الماضي من يُنشئ: ينشئ — الأمر من بدأ: يبدأ"
+        ],
+        answer: 0,
+        explain: "تُكتب الهمزة المتطرفة على الألف في هذه الكلمات لأن ما قبلها مفتوح."
+      },
+      {
+        id: 18,
+        type: "اختر الإجابة الصحيحة",
+        question: "في نشاط «أُحَسِّنُ خَطِّي» (عبارة «اختلافنا سر تميزنا»)، الحروف الرأسية التي تُرسم بشكل رأسي في خط النسخ وخط الرقعة هي:",
+        options: ["حرف الألف (ا) وحرف اللام (ل)", "حرف الميم (م) فقط", "حرف النون (ن) فقط", "حرف السين (س) فقط"],
+        answer: 0,
+        explain: "من قواعد تحسين الخط الموضحة في الدرس: الألف واللام من الحروف الرأسية التي تُرسم بشكل رأسي في خط النسخ وخط الرقعة."
+      },
+      {
+        id: 19,
+        type: "اختر الإجابة الصحيحة",
+        question: "تشتمل عناصر «كتابة اليوميات» على:",
+        options: [
+          "الزمان (يحدد اليوم أو التاريخ للحدث) — المكان (يحدد مكان الحدث) — الجملة الافتتاحية (مقدمة توضح نوع الحدث الذي سيسجل) — الموضوع (وصف الحدث بالتفصيل) — الجملة الختامية (تلخص الحدث وتعبر عن الشعور بعد انتهاء اليوم) — التوقيع (اسم الكاتب)",
+          "المرسل إليه والتحية الرسمية فقط",
+          "العنوان والأبيات الشعرية فقط",
+          "الزمان والتوقيع فقط دون موضوع أو خاتمة"
+        ],
+        answer: 0,
+        explain: "تتكوّن اليوميات من الزمان والمكان والجملة الافتتاحية والموضوع والجملة الختامية والتوقيع."
+      },
+      {
+        id: 20,
+        type: "اختر الإجابة الصحيحة",
+        question: "في «قيّم نفسك» (القراءة المتحررة عن حديقة المدرسة ومجموعة العمل): معنى «جمالاً»، ومضاد «مشابهاً»، ومفرد «الأماكن» من الفقرة هي:",
+        options: ["بهاءً / مختلفاً / المكان", "دَوْراً / ماهراً / التربة", "لوحةً / مهماً / الحديقة", "مهارةً / جيداً / المجموعة"],
+        answer: 0,
+        explain: "من الفقرة: «بهاءً» بمعنى جمالاً، و«مختلفاً» مضاد «مشابهاً»، و«المكان» مفرد «الأماكن»."
+      },
+      {
+        id: 21,
+        type: "اختر الإجابة الصحيحة",
+        question: "في «قيّم نفسك» (القراءة المتحررة): يوضّح النص السابق أهمية:",
+        options: ["التنوّع", "التقليد", "التنافُس", "التشابُه"],
+        answer: 0,
+        explain: "يبيّن النص أن اختلاف الأدوار والمهارات وتنوع النباتات يصنع جمالاً ونجاحاً يتكامل به الجميع."
+      },
+      {
+        id: 22,
+        type: "اختر الإجابة الصحيحة",
+        question: "في «قيّم نفسك» (القواعد النحوية): «جلسَ الرجلُ ... الشجرةِ؛ ليحتميَ بظلّها» و«نستيقظُ ... للذهابِ إلى المدرسةِ» — الظرف المناسب على الترتيب هو:",
+        options: ["تحتَ (ظرف مكان) / صباحاً (ظرف زمان)", "صباحاً (ظرف زمان) / تحتَ (ظرف مكان)", "ليلاً (ظرف زمان) / خلفَ (ظرف مكان)", "أمسِ (ظرف زمان) / غداً (ظرف زمان)"],
+        answer: 0,
+        explain: "«تحتَ» ظرف مكان منصوب بالفتحة، و«صباحاً» ظرف زمان منصوب بالفتحة."
+      },
+      {
+        id: 23,
+        type: "اختر الإجابة الصحيحة",
+        question: "في «قيّم نفسك» (النحو): في «يسبحُ السمكُ داخلَ الحوضِ» الظرف هو «داخلَ» ونوعه ظرف مكان، وفي «نسافرُ إلى الإسكندريةِ صيفاً» الظرف هو «صيفاً» ونوعه:",
+        options: ["ظرف زمان منصوب وعلامة نصبه الفتحة", "ظرف مكان منصوب وعلامة نصبه الفتحة", "فاعل مرفوع وعلامة رفعه الضمة", "اسم مجرور وعلامة جره الكسرة"],
+        answer: 0,
+        explain: "«صيفاً» اسم منصوب يدل على زمن السفر فهو ظرف زمان منصوب وعلامة نصبه الفتحة."
+      },
+      {
+        id: 24,
+        type: "اختر الإجابة الصحيحة",
+        question: "في «قيّم نفسك» (النحو): إعراب كلمة «ليلاً» في جملة «سنذهبُ للمهرجانِ ليلاً» هو:",
+        options: [
+          "ظرف زمان منصوب وعلامة نصبه الفتحة",
+          "ظرف مكان منصوب وعلامة نصبه الفتحة",
+          "مفعول به منصوب وعلامة نصبه الفتحة",
+          "مبتدأ مرفوع وعلامة رفعه الضمة"
+        ],
+        answer: 0,
+        explain: "«ليلاً» اسم منصوب يبيّن زمان الذهاب إلى المهرجان، فهو ظرف زمان منصوب وعلامة نصبه الفتحة."
+      },
+      {
+        id: 25,
+        type: "اختر الإجابة الصحيحة",
+        question: "في «قيّم نفسك» (القواعد الإملائية): الاختيار الصحيح إملائياً في «... التلاميذُ للمسابقةِ» و«... المكانُ بعدَ نهايةِ المهرجانِ» هو:",
+        options: ["تَهَيَّأَ / هَدَأَ", "تهيئ / هدئ", "تهيؤ / هدؤ", "تهيأء / هدأء"],
+        answer: 0,
+        explain: "تُكتب الهمزة المتطرفة على الألف في «تَهَيَّأَ» و«هَدَأَ» لأن الحرف الذي يسبقها مفتوح (الهمزة والدال)."
+      },
+      {
+        id: 26,
+        type: "صواب أم خطأ",
+        question: "البصمة لا تتكرر بين البشر، وحتى التوأم المتطابق لكل منهما بصمة مختلفة عن الآخر.",
+        options: ["صواب", "خطأ"],
+        answer: 0,
+        explain: "العبارة صحيحة؛ يذكر النص أن التوأم المتطابق يتشابه كثيراً لكن لكل منهما بصمة مختلفة لا تتشابه ولا تتكرر."
+      },
+      {
+        id: 27,
+        type: "صواب أم خطأ",
+        question: "الناس جميعاً متشابهون في الفكر والأسلوب والذوق والهوايات.",
+        options: ["صواب", "خطأ"],
+        answer: 1,
+        explain: "العبارة خطأ؛ لكل واحد منا فكره وأسلوبه وذوقه وهواياته التي يختلف بها عن الآخرين، والجميع بشر ولكل واحد مختلف وكل واحد جميل."
+      },
+      {
+        id: 28,
+        type: "صواب أم خطأ",
+        question: "الزهور التي تتميز ببهائها تتنافس أو تتعارك داخل وعائها لتبرهن أنها أفضل من الزهرة التي بجانبها.",
+        options: ["صواب", "خطأ"],
+        answer: 1,
+        explain: "العبارة خطأ؛ يؤكد النص أن الزهور لا تتنافس أو تتعارك داخل وعائها، ويدعونا لنتعلم منها عدم التصارع أو الشجار."
+      },
+      {
+        id: 29,
+        type: "صواب أم خطأ",
+        question: "في القراءة المتحررة: تنوّع مهارات اللاعبين في الفريق يجعل المباراة أقلّ متعةً.",
+        options: ["صواب", "خطأ"],
+        answer: 1,
+        explain: "العبارة خطأ؛ قال خالد إن اللعب بالطريقة نفسها سيكون مملّاً، بينما تنوّع المهارات يجعل الفريق قوياً وممتعاً."
+      },
+      {
+        id: 30,
+        type: "صواب أم خطأ",
+        question: "في القراءة المتحررة: أدرك عُمَر أنَّ الاختلافَ بين أصدقائه ساهمَ في تحسينِ أداءِ الفريق.",
+        options: ["صواب", "خطأ"],
+        answer: 0,
+        explain: "العبارة صحيحة؛ يبرهن الاختلاف على أن كل لاعب يكمل الآخر لتحقيق النجاح معاً."
+      },
+      {
+        id: 31,
+        type: "صواب أم خطأ",
+        question: "ظرف الزمان يدل على زمان حدوث الفعل، وظرف المكان يدل على مكان حدوث الفعل.",
+        options: ["صواب", "خطأ"],
+        answer: 0,
+        explain: "العبارة صحيحة؛ ظرف الزمان يوضح متى حدث الفعل، وظرف المكان يوضح أين حدث الفعل."
+      },
+      {
+        id: 32,
+        type: "صواب أم خطأ",
+        question: "في جملة «أغسلُ أسناني صباحاً بالفرشاة والمعجون»، كلمة «صباحاً» ظرف زمان منصوب وعلامة نصبه الفتحة.",
+        options: ["صواب", "خطأ"],
+        answer: 0,
+        explain: "العبارة صحيحة؛ «صباحاً» اسم منصوب يدل على وقت غسل الأسنان فهو ظرف زمان منصوب بالفتحة."
+      },
+      {
+        id: 33,
+        type: "صواب أم خطأ",
+        question: "في تطبيقات الهمزة المتطرفة على الألف: «تبدأُ السنةُ الدراسيةُ في شهر سبتمبر» صحيحة إملائياً.",
+        options: ["صواب", "خطأ"],
+        answer: 0,
+        explain: "العبارة صحيحة؛ «تبدأُ» همزتها متطرفة على الألف لأن الدال مفتوحة."
+      },
+      {
+        id: 34,
+        type: "صواب أم خطأ",
+        question: "في تطبيقات الهمزة المتطرفة على الألف: «المسرحُ امتلأَ بالجمهور لمشاهدة المسرحية» صحيحة إملائياً.",
+        options: ["صواب", "خطأ"],
+        answer: 0,
+        explain: "العبارة صحيحة؛ «امتلأَ» همزتها متطرفة على الألف لأن اللام مفتوحة."
+      },
+      {
+        id: 35,
+        type: "صواب أم خطأ",
+        question: "في تطبيقات الهمزة المتطرفة على الألف: «عبّأ البائعُ الفاكهةَ في أكياس ورقية» صحيحة إملائياً.",
+        options: ["صواب", "خطأ"],
+        answer: 0,
+        explain: "العبارة صحيحة؛ «عبّأ» همزتها متطرفة على الألف لأن الهمزة التي قبلها مفتوحة."
+      },
+      {
+        id: 36,
+        type: "صواب أم خطأ",
+        question: "في تطبيقات الهمزة المتطرفة على الألف: «الطيورُ تلجؤُ إلى الهجرة؛ لتهربَ من البرودة» صحيحة إملائياً.",
+        options: ["صواب", "خطأ"],
+        answer: 1,
+        explain: "العبارة خطأ؛ الصواب إملائياً «تَلْجَأُ» بهمزة متطرفة على الألف لأن الجيم مفتوحة."
+      },
+      {
+        id: 37,
+        type: "صواب أم خطأ",
+        question: "في تطبيقات الهمزة المتطرفة على الألف: «أطفأَ أحمدُ مصباحَ غرفته قبل النوم» صحيحة إملائياً.",
+        options: ["صواب", "خطأ"],
+        answer: 0,
+        explain: "العبارة صحيحة؛ «أطفأَ» همزتها متطرفة على الألف لأن الفاء مفتوحة."
+      },
+      {
+        id: 38,
+        type: "صواب أم خطأ",
+        question: "في «قيّم نفسك» (القراءة المتحررة): شبّه الكاتبُ تنوّعَ الناسِ بتنوّعِ النباتاتِ في الحديقة.",
+        options: ["صواب", "خطأ"],
+        answer: 0,
+        explain: "العبارة صحيحة؛ يربط الكاتب بين تنوع النباتات وتنوع أدوار ومهارات الناس لصنع الجمال والنجاح."
+      },
+      {
+        id: 39,
+        type: "صواب أم خطأ",
+        question: "في «قيّم نفسك» (القراءة المتحررة): وجودُ نبتةٍ واحدةٍ في الحديقةِ يكفي لجعلها جميلةً.",
+        options: ["صواب", "خطأ"],
+        answer: 1,
+        explain: "العبارة خطأ؛ يوضح النص أن الحديقة تضم شجرةً وزهوراً وأعشاباً متنوعة، وأن الاختلاف والتعاون يصنعان جمالاً يستمتع به الجميع."
+      },
+      {
+        id: 40,
+        type: "اختر الإجابة الصحيحة",
+        question: "الإجابة المناسبة باستخدام الظرف الصحيح لـ: «أين وجدتَ الحقيبة؟» و«متى تذاكرين دروسَكِ؟»:",
+        options: [
+          "وجدتُ الحقيبةَ فوقَ المكتبِ (أو تحتَ الطاولةِ) — أذاكرُ دروسي مساءً",
+          "وجدتُ الحقيبةَ صباحاً — أذاكرُ دروسي أمامَ البابِ",
+          "وجدتُ الحقيبةَ أمسِ — أذاكرُ دروسي داخلَ الحقيبةِ",
+          "وجدتُ الحقيبةَ غداً — أذاكرُ دروسي خلفَ النافذةِ"
+        ],
+        answer: 0,
+        explain: "«فوقَ / تحتَ» ظرفا مكان يجيبان عن «أين؟»، و«مساءً» ظرف زمان يجيب عن «متى؟»."
+      },
+      {
+        id: 41,
+        type: "اختر الإجابة الصحيحة",
+        question: "الإجابة المناسبة باستخدام الظرف الصحيح لـ: «أين يقعُ البحرُ المتوسّطُ؟» و«متى تذهبُ إلى الفراشِ؟»:",
+        options: [
+          "يقعُ البحرُ المتوسّطُ شمالَ مصرَ — أذهبُ إلى الفراشِ ليلاً",
+          "يقعُ البحرُ المتوسّطُ ليلاً — أذهبُ إلى الفراشِ شمالَ الغرفةِ",
+          "يقعُ البحرُ المتوسّطُ أمسِ — أذهبُ إلى الفراشِ فوقَ السقفِ",
+          "يقعُ البحرُ المتوسّطُ غداً — أذهبُ إلى الفراشِ تحتَ السريرِ"
+        ],
+        answer: 0,
+        explain: "«شمالَ» ظرف مكان يبين موقع البحر المتوسط شمال مصر، و«ليلاً» ظرف زمان يبين وقت النوم."
+      },
+      {
+        id: 42,
+        type: "اختر الإجابة الصحيحة",
+        question: "توظيف الظروف «تحتَ»، «نهاراً»، «يمينَ»، و«دقيقةً» في جمل صحيحة:",
+        options: [
+          "يجلسُ الطفلُ تحتَ الشجرةِ — تشرقُ الشمسُ نهاراً — يجلسُ أخي يمينَ أبي — وقفتُ دقيقةً أتأملُ اللوحةَ",
+          "تُكتب جميع هذه الكلمات بحرف جر دائماً",
+          "تُعدّ جميعها أفعالاً ماضية",
+          "لا يمكن استخدامها في جمل مفيدة"
+        ],
+        answer: 0,
+        explain: "«تحتَ» و«يمينَ» ظرفا مكان منصوبان بالفتحة، و«نهاراً» و«دقيقةً» ظرفا زمان منصوبان بالفتحة."
+      },
+      {
+        id: 43,
+        type: "اختر الإجابة الصحيحة",
+        question: "من العبارات التي تدل على «الرأي» في الدرس:",
+        options: [
+          "«الزهرة الحمراء أجمل الزهور» أو «في رأيي / أظنّ / أرى»",
+          "«الشمس تشرق من الشرق»",
+          "«البصمة لا تتكرر بين البشر»",
+          "«الماء يغلي عند درجة الغليان المعتادة»"
+        ],
+        answer: 0,
+        explain: "التعبيرات الدالة على الرأي تعبّر عن رأي صاحبها أو تقديره الشخصي."
+      },
+      {
+        id: 44,
+        type: "اختر الإجابة الصحيحة",
+        question: "من الفِكَر المساعدة في كتابة اليوميات عن حفل «قادرون باختلاف»:",
+        options: [
+          "الحرص على حضور الحفل، وذكر إحدى القصص المؤثرة، ووصف المشاعر ولحظة لا تُنسى، واللقاء مع أحد المشاركين، ودرس عن قيمة الاختلاف",
+          "كتابة رسالة رسمية إلى رئيس مهرجان فقط",
+          "الحديث عن محل الزهور فقط",
+          "تجاهل الجملة الختامية والتوقيع"
+        ],
+        answer: 0,
+        explain: "تساعد هذه الفكر على وصف الحدث بالتفصيل مع توظيف أدوات الربط وعلامات الترقيم وعناصر اليوميات."
+      }
+    ];
+
+    let activeQuestions = [...ALL_QUESTIONS];
+    let missedQuestions = [];
+    let isRetryMode = false;
+    let currentIdx = 0;
+    let score = 0;
+    let answered = false;
+    let currentCorrectIdx = 0;
+
+    const qCounterEl = document.getElementById("q-counter");
+    const scoreLiveEl = document.getElementById("score-live");
+    const progressFillEl = document.getElementById("progress-fill");
+    const questionViewEl = document.getElementById("question-view");
+    const resultBoxEl = document.getElementById("result-box");
+    const resultTagEl = document.getElementById("result-tag");
+    const qTypeEl = document.getElementById("q-type");
+    const qTextEl = document.getElementById("q-text");
+    const optionsListEl = document.getElementById("options-list");
+    const feedbackBoxEl = document.getElementById("feedback-box");
+    const nextBtnEl = document.getElementById("next-btn");
+    const retryWrongBtnEl = document.getElementById("retry-wrong-btn");
+    const restartBtnEl = document.getElementById("restart-btn");
+
+    const audioCorrect = document.getElementById("audio-correct");
+    const audioWrong = document.getElementById("audio-wrong");
+
+    function shuffleOptions(item) {
+      const indexed = item.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === item.answer
+      }));
+
+      if (item.type === "صواب أم خطأ") {
+        currentCorrectIdx = item.answer;
+        return indexed;
+      }
+
+      for (let i = indexed.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
+      }
+
+      currentCorrectIdx = indexed.findIndex((opt) => opt.isCorrect);
+      return indexed;
+    }
+
+    function playFeedbackSound(isCorrect) {
+      try {
+        const sound = isCorrect ? audioCorrect : audioWrong;
+        if (!sound) return;
+        sound.currentTime = 0;
+        const promise = sound.play();
+        if (promise && typeof promise.catch === "function") {
+          promise.catch(() => {});
+        }
+      } catch (_) {}
+    }
+
+    function addMissedQuestion(item) {
+      if (!missedQuestions.some((q) => q.id === item.id)) {
+        missedQuestions.push(item);
+      }
+    }
+
+    function removeMissedQuestion(item) {
+      missedQuestions = missedQuestions.filter((q) => q.id !== item.id);
+    }
+
+    function renderQuestion() {
+      answered = false;
+      const item = activeQuestions[currentIdx];
+      const prefix = isRetryMode ? "مراجعة الأخطاء • " : "";
+      qCounterEl.textContent = `${prefix}السؤال ${currentIdx + 1} من ${activeQuestions.length}`;
+      scoreLiveEl.textContent = `الدرجة: ${score} / ${activeQuestions.length}`;
+      progressFillEl.style.width = `${(currentIdx / activeQuestions.length) * 100}%`;
+
+      qTypeEl.textContent = item.type;
+      qTextEl.textContent = item.question;
+      feedbackBoxEl.className = "feedback-box";
+      feedbackBoxEl.textContent = "";
+      nextBtnEl.style.display = "none";
+      nextBtnEl.textContent = currentIdx === activeQuestions.length - 1 ? "عرض النتيجة" : "السؤال التالي";
+
+      const preparedOptions = shuffleOptions(item);
+      optionsListEl.innerHTML = "";
+      preparedOptions.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.textContent = opt.text;
+        btn.addEventListener("click", () => handleSelectOption(idx, btn));
+        optionsListEl.appendChild(btn);
+      });
+    }
+
+    function handleSelectOption(selectedIdx, clickedBtn) {
+      if (answered) return;
+      answered = true;
+
+      const item = activeQuestions[currentIdx];
+      const allBtns = optionsListEl.querySelectorAll(".option-btn");
+      allBtns.forEach((b) => {
+        b.disabled = true;
+      });
+
+      const isRight = selectedIdx === currentCorrectIdx;
+      if (isRight) {
+        score += 1;
+        removeMissedQuestion(item);
+        scoreLiveEl.textContent = `الدرجة: ${score} / ${activeQuestions.length}`;
+        clickedBtn.classList.add("correct");
+        feedbackBoxEl.className = "feedback-box ok";
+        feedbackBoxEl.textContent = `إجابة صحيحة! ${item.explain}`;
+        playFeedbackSound(true);
+      } else {
+        addMissedQuestion(item);
+        clickedBtn.classList.add("wrong");
+        if (allBtns[currentCorrectIdx]) {
+          allBtns[currentCorrectIdx].classList.add("correct");
+        }
+        feedbackBoxEl.className = "feedback-box bad";
+        feedbackBoxEl.textContent = `إجابة غير صحيحة. ${item.explain}`;
+        playFeedbackSound(false);
+      }
+
+      progressFillEl.style.width = `${((currentIdx + 1) / activeQuestions.length) * 100}%`;
+      nextBtnEl.style.display = "inline-block";
+    }
+
+    function showResult() {
+      progressFillEl.style.width = "100%";
+      questionViewEl.style.display = "none";
+      resultBoxEl.style.display = "block";
+
+      const total = activeQuestions.length;
+      const pct = Math.round((score / total) * 100);
+      document.getElementById("final-score").textContent = `${score}/${total}`;
+      document.getElementById("final-percent").textContent = `${pct}%`;
+
+      const msgEl = document.getElementById("result-msg");
+      const subEl = document.getElementById("result-sub");
+
+      if (missedQuestions.length > 0) {
+        resultTagEl.textContent = isRetryMode ? "نتيجة مراجعة الأخطاء" : "نتيجة الاختبار";
+        retryWrongBtnEl.style.display = "inline-block";
+        retryWrongBtnEl.textContent = `إعادة الأسئلة الخاطئة (${missedQuestions.length})`;
+        msgEl.textContent = `أنهيت الجولة ولديك ${missedQuestions.length} ${missedQuestions.length === 1 ? "سؤال يحتاج لمراجعة" : "أسئلة تحتاج لمراجعة"}`;
+        subEl.textContent = "اضغط على «إعادة الأسئلة الخاطئة» للتدرب على الأسئلة التي أخطأت فيها فقط.";
+      } else {
+        resultTagEl.textContent = "نتيجة ممتازة";
+        retryWrongBtnEl.style.display = "none";
+        msgEl.textContent = "ممتاز جداً! أجبت على جميع الأسئلة بنجاح";
+        subEl.textContent = "لا توجد أسئلة متبقية للمراجعة في هذه الجولة.";
+      }
+    }
+
+    function startFullQuiz() {
+      isRetryMode = false;
+      activeQuestions = [...ALL_QUESTIONS];
+      missedQuestions = [];
+      currentIdx = 0;
+      score = 0;
+      resultBoxEl.style.display = "none";
+      questionViewEl.style.display = "block";
+      renderQuestion();
+    }
+
+    function startWrongOnlyQuiz() {
+      if (!missedQuestions.length) return;
+      isRetryMode = true;
+      activeQuestions = [...missedQuestions];
+      missedQuestions = [];
+      currentIdx = 0;
+      score = 0;
+      resultBoxEl.style.display = "none";
+      questionViewEl.style.display = "block";
+      renderQuestion();
+    }
+
+    nextBtnEl.addEventListener("click", () => {
+      currentIdx += 1;
+      if (currentIdx < activeQuestions.length) {
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    });
+
+    retryWrongBtnEl.addEventListener("click", startWrongOnlyQuiz);
+    restartBtnEl.addEventListener("click", startFullQuiz);
+
+    renderQuestion();
+  </script>
+</body>
+</html>
