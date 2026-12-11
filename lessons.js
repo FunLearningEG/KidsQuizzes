@@ -1,7 +1,7 @@
 window.QUIZ_LESSONS = [
   {
     id: "01-social-u1-l1",
-    file: "01-Social-U1-L1.html",
+    file: "social/01-Social-U1-L1.html",
     title: "الدرس الأول: موقع مصر الفلكي",
     description: "شبكة الإحداثيات، خطوط الطول وفروق التوقيت، دوائر العرض، وموقع مصر الفلكي.",
     subject: "الدراسات الاجتماعية",
@@ -12,7 +12,7 @@ window.QUIZ_LESSONS = [
   },
   {
     id: "02-social-u1-l2",
-    file: "02-Social-U1-L2.html",
+    file: "social/02-Social-U1-L2.html",
     title: "الدرس الثاني: مظاهر سطح مصر",
     description: "وادي النيل والدلتا ومنخفض الفيوم، الصحراء الغربية والشرقية، سيناء، وعوامل تشكيل السطح.",
     subject: "الدراسات الاجتماعية",
@@ -23,7 +23,7 @@ window.QUIZ_LESSONS = [
   },
   {
     id: "03-social-u1-l3",
-    file: "03-Social-U1-L3.html",
+    file: "social/03-Social-U1-L3.html",
     title: "الدرس الثالث: مناخ مصر",
     description: "الطقس والمناخ، العوامل المؤثرة، الفصول المناخية الأربعة، والأقاليم المناخية.",
     subject: "الدراسات الاجتماعية",
@@ -34,7 +34,7 @@ window.QUIZ_LESSONS = [
   },
   {
     id: "04-social-u1-l4",
-    file: "04-Social-U1-L4.html",
+    file: "social/04-Social-U1-L4.html",
     title: "الدرس الرابع: النباتات الطبيعية والحيوانات البرية",
     description: "الحياة النباتية والحيوانية في بيئات مصر، أهميتها، الأخطار المهددة، وجهود الدولة.",
     subject: "الدراسات الاجتماعية",
@@ -45,7 +45,7 @@ window.QUIZ_LESSONS = [
   },
   {
     id: "05-social-u1-assessment",
-    file: "05-Unit1-Assessment.html",
+    file: "social/05-Unit1-Assessment.html",
     title: "تقييم الوحدة الأولى: مصر موقع متميز وطبيعة متنوعة",
     description: "تقييم شامل لكل دروس الوحدة الأولى الأربعة مع أسئلة اختيار متعدد وصواب وخطأ.",
     subject: "الدراسات الاجتماعية",
@@ -56,7 +56,7 @@ window.QUIZ_LESSONS = [
   },
   {
     id: "06-social-u2-l1",
-    file: "06-Social-U2-L1.html",
+    file: "social/06-Social-U2-L1.html",
     title: "الدرس الأول: عوامل قيام الحضارة المصرية القديمة",
     description: "العوامل الطبيعية والبشرية لقيام الحضارة المصرية القديمة، مجالاتها، ومقياس النيل.",
     subject: "الدراسات الاجتماعية",
@@ -67,7 +67,7 @@ window.QUIZ_LESSONS = [
   },
   {
     id: "07-social-u2-l2",
-    file: "07-Social-U2-L2.html",
+    file: "social/07-Social-U2-L2.html",
     title: "الدرس الثاني: حياة المصري القديم «عصور ما قبل التاريخ»",
     description: "عصور ما قبل التاريخ، العصور الحجرية وعصر المعادن، عصر ما قبل الأسرات، ومملكتا الشمال والجنوب.",
     subject: "الدراسات الاجتماعية",
@@ -78,7 +78,7 @@ window.QUIZ_LESSONS = [
   },
   {
     id: "08-social-u2-l3",
-    file: "08-Social-U2-L3.html",
+    file: "social/08-Social-U2-L3.html",
     title: "الدرس الثالث: حياة المصري القديم «العصور التاريخية»",
     description: "العصر العتيق، عصر الدولة القديمة، عصر الدولة الوسطى والهكسوس، وعصر الدولة الحديثة.",
     subject: "الدراسات الاجتماعية",
@@ -89,7 +89,7 @@ window.QUIZ_LESSONS = [
   },
   {
     id: "09-social-u2-l4",
-    file: "09-Social-U2-L4.html",
+    file: "social/09-Social-U2-L4.html",
     title: "الدرس الرابع: مصر في عصري البطالمة والرومان",
     description: "الإسكندر الأكبر، دولة البطالمة، دولة الرومان، أسباب سقوطهما، والفتح الإسلامي.",
     subject: "الدراسات الاجتماعية",
@@ -100,7 +100,7 @@ window.QUIZ_LESSONS = [
   },
   {
     id: "10-social-u2-assessment",
-    file: "10-Unit2-Assessment.html",
+    file: "social/10-Unit2-Assessment.html",
     title: "تقييم الوحدة الثانية: الحضارة المصرية القديمة",
     description: "تقييم شامل لكل دروس الوحدة الثانية الأربعة مع أسئلة اختيار متعدد وصواب وخطأ.",
     subject: "الدراسات الاجتماعية",
@@ -111,7 +111,7 @@ window.QUIZ_LESSONS = [
   },
   {
     id: "11-social-u3-l1",
-    file: "11-Social-U3-L1.html",
+    file: "social/11-Social-U3-L1.html",
     title: "الدرس الأول: الثروة المعدنية ومصادر الطاقة",
     description: "مناطق استخراج المعادن واستخداماتها، ومصادر الطاقة المتجددة وغير المتجددة، ودور الدولة والمواطنين.",
     subject: "الدراسات الاجتماعية",
@@ -122,7 +122,7 @@ window.QUIZ_LESSONS = [
   },
   {
     id: "12-social-u3-l2",
-    file: "12-Social-U3-L2.html",
+    file: "social/12-Social-U3-L2.html",
     title: "الدرس الثاني: موارد المياه",
     description: "موارد المياه العذبة والمالحة، استخداماتها، مشكلات المياه، ودور الدولة والمواطنين.",
     subject: "الدراسات الاجتماعية",
@@ -133,7 +133,7 @@ window.QUIZ_LESSONS = [
   },
   {
     id: "13-social-u3-l3",
-    file: "13-Social-U3-L3.html",
+    file: "social/13-Social-U3-L3.html",
     title: "الدرس الثالث: المشروعات القومية (رؤية مصر للمستقبل)",
     description: "رؤية مصر 2030 والتنمية المستدامة، المشروعات الزراعية والسمكية والمدن الجديدة، النقل وقناة السويس الجديدة، ومشروعات الطاقة والمبادرات.",
     subject: "الدراسات الاجتماعية",
@@ -144,7 +144,7 @@ window.QUIZ_LESSONS = [
   },
   {
     id: "14-social-u3-assessment",
-    file: "14-Unit3-Assessment.html",
+    file: "social/14-Unit3-Assessment.html",
     title: "تقييم الوحدة الثالثة: كنوز مصر",
     description: "تقييم شامل لكل دروس الوحدة الثالثة الثلاثة مع أسئلة اختيار متعدد وصواب وخطأ.",
     subject: "الدراسات الاجتماعية",
@@ -155,7 +155,7 @@ window.QUIZ_LESSONS = [
   },
   {
     id: "15-social-first-term-review",
-    file: "15-First-Term-General-Review.html",
+    file: "social/15-First-Term-General-Review.html",
     title: "مراجعة عامة على الفصل الدراسي الأول",
     description: "مراجعة شاملة لكل وحدات الفصل الدراسي الأول مع أسئلة اختيار متعدد وصواب وخطأ.",
     subject: "الدراسات الاجتماعية",
