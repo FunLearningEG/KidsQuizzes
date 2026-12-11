@@ -309,7 +309,6 @@
   </style>
 </head>
 <body>
-  <!-- ملفات الصوت للتغذية الراجعة -->
   <audio id="audio-correct" src="correct.mp3" preload="auto"></audio>
   <audio id="audio-wrong" src="wrong.mp3" preload="auto"></audio>
 
@@ -325,7 +324,7 @@
       <div class="progress-wrap">
         <div class="progress-meta">
           <span id="q-counter">السؤال 1 من 20</span>
-          <span id="score-live">الدرجة: 0</span>
+          <span id="score-live">الدرجة: 0 / 20</span>
         </div>
         <div class="progress-track">
           <div class="progress-fill" id="progress-fill"></div>
@@ -650,7 +649,7 @@
       answered = false;
       const item = QUESTIONS[currentIdx];
       qCounterEl.textContent = `السؤال ${currentIdx + 1} من ${QUESTIONS.length}`;
-      scoreLiveEl.textContent = `الدرجة: ${score}`;
+      scoreLiveEl.textContent = `الدرجة: ${score} / ${QUESTIONS.length}`;
       progressFillEl.style.width = `${(currentIdx / QUESTIONS.length) * 100}%`;
 
       qTypeEl.textContent = item.type;
@@ -685,7 +684,7 @@
       const isRight = selectedIdx === currentCorrectIdx;
       if (isRight) {
         score += 1;
-        scoreLiveEl.textContent = `الدرجة: ${score}`;
+        scoreLiveEl.textContent = `الدرجة: ${score} / ${QUESTIONS.length}`;
         clickedBtn.classList.add("correct");
         feedbackBoxEl.className = "feedback-box ok";
         feedbackBoxEl.textContent = `إجابة صحيحة! ${item.explain}`;
@@ -700,6 +699,7 @@
         playFeedbackSound(false);
       }
 
+      progressFillEl.style.width = `${((currentIdx + 1) / QUESTIONS.length) * 100}%`;
       nextBtnEl.style.display = "inline-block";
     }
 
