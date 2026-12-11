@@ -161,19 +161,6 @@
       border-color: rgba(12, 133, 176, 0.45);
     }
 
-    .subject-only-card {
-      justify-content: center;
-      text-align: center;
-      min-height: 120px;
-      cursor: pointer;
-    }
-
-    .subject-only-card h3 {
-      font-size: 1.25rem;
-      font-weight: 800;
-      margin: 0;
-    }
-
     .tag {
       display: inline-block;
       font-size: 0.78rem;
@@ -366,10 +353,16 @@
       if (!subj) {
         sectionHeading.textContent = "اختر المادة الدراسية";
         CURRICULUM.forEach((s) => {
+          const totalLessons = s.units.reduce((acc, u) => acc + u.lessons.length, 0);
           const card = document.createElement("article");
-          card.className = "card-item subject-only-card";
-          card.dataset.subject = s.id;
-          card.innerHTML = `<h3>${s.name}</h3>`;
+          card.className = "card-item";
+          card.innerHTML = `
+            <div>
+              <span class="tag">${s.units.length} وحدة • ${totalLessons} درس</span>
+              <h3>${s.name}</h3>
+            </div>
+            <button type="button" class="action-btn" data-subject="${s.id}">فتح المادة</button>
+          `;
           contentGrid.appendChild(card);
         });
         return;
@@ -418,9 +411,9 @@
     }
 
     contentGrid.addEventListener("click", (e) => {
-      const subjCard = e.target.closest("[data-subject]");
-      if (subjCard) {
-        selectedSubjectId = subjCard.dataset.subject;
+      const subjBtn = e.target.closest("[data-subject]");
+      if (subjBtn) {
+        selectedSubjectId = subjBtn.dataset.subject;
         selectedUnitId = null;
         renderView();
         return;
