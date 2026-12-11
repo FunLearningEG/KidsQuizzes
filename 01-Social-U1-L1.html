@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>اختبار الدرس الأول: موقع مصر الفلكي - الدراسات الاجتماعية</title>
+  <title>اختبار الدرس الأول: موقع مصر الفلكي</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -11,15 +11,20 @@
     :root {
       --bg-main: #0b111a;
       --bg-card: #131d2b;
-      --bg-option: #182538;
+      --bg-option: #182436;
+      --bg-option-hover: #1f2f46;
       --accent-teal: #045d7d;
       --accent-teal-bright: #0c85b0;
       --accent-violet: #8a2be2;
+      --accent-amber: #d97706;
+      --accent-amber-bright: #f59e0b;
+      --success: #16a34a;
+      --success-bg: rgba(22, 163, 74, 0.16);
+      --danger: #dc2626;
+      --danger-bg: rgba(220, 38, 38, 0.16);
       --text-main: #f1f5f9;
       --text-muted: #94a3b8;
       --border-soft: rgba(255, 255, 255, 0.09);
-      --ok: #10b981;
-      --bad: #ef4444;
     }
 
     * {
@@ -31,12 +36,12 @@
     body {
       font-family: 'Cairo', sans-serif;
       background: radial-gradient(circle at top right, rgba(4, 93, 125, 0.25), transparent 45%),
-                  radial-gradient(circle at bottom left, rgba(138, 43, 226, 0.15), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(138, 43, 226, 0.16), transparent 45%),
                   var(--bg-main);
       color: var(--text-main);
       min-height: 100vh;
-      padding: 24px 16px 60px;
-      line-height: 1.65;
+      padding: 28px 18px 60px;
+      line-height: 1.7;
     }
 
     .container {
@@ -44,84 +49,63 @@
       margin: 0 auto;
     }
 
-    .header {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 20px;
-      padding: 20px 24px;
-      margin-bottom: 20px;
+    .top-nav {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
+      margin-bottom: 18px;
     }
 
-    .badge {
-      display: inline-block;
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #67d4fc;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      padding: 8px 16px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .back-link:hover {
+      background: var(--bg-option);
+    }
+
+    .lesson-badge {
       background: rgba(138, 43, 226, 0.2);
       color: #d8b4fe;
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 4px 12px;
+      padding: 6px 14px;
       border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .header-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .header-card h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
       margin-bottom: 6px;
     }
 
-    h1 {
-      font-size: 1.45rem;
-      font-weight: 800;
-    }
-
-    .subtitle {
+    .header-card p {
       color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-
-    .header-actions {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      border: none;
-      border-radius: 11px;
-      padding: 10px 16px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      transition: transform 0.15s, opacity 0.2s, background 0.2s;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
-    }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.07);
-      color: var(--text-main);
-      border: 1px solid var(--border-soft);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent-teal-bright), var(--accent-violet));
-      color: #fff;
+      font-size: 0.95rem;
     }
 
     .progress-wrap {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 14px 18px;
-      margin-bottom: 20px;
+      margin-top: 16px;
     }
 
     .progress-meta {
@@ -129,12 +113,13 @@
       justify-content: space-between;
       font-size: 0.88rem;
       color: var(--text-muted);
-      font-weight: 700;
       margin-bottom: 8px;
+      font-weight: 700;
     }
 
     .progress-track {
-      height: 9px;
+      width: 100%;
+      height: 10px;
       background: rgba(255, 255, 255, 0.08);
       border-radius: 999px;
       overflow: hidden;
@@ -147,98 +132,75 @@
       transition: width 0.3s ease;
     }
 
-    .card {
+    .quiz-card {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
       border-radius: 20px;
-      padding: 26px 22px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      padding: 26px 24px;
     }
 
     .q-type {
       display: inline-block;
-      background: rgba(4, 93, 125, 0.28);
-      color: #67d4fc;
+      font-size: 0.8rem;
+      font-weight: 700;
       padding: 4px 12px;
       border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      margin-bottom: 10px;
+      background: rgba(12, 133, 176, 0.18);
+      color: #67d4fc;
+      margin-bottom: 12px;
     }
 
     .q-text {
-      font-size: 1.18rem;
+      font-size: 1.2rem;
       font-weight: 800;
       margin-bottom: 18px;
     }
 
-    .options {
-      display: grid;
-      gap: 11px;
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    .opt-btn {
+    .option-btn {
       width: 100%;
       text-align: right;
-      background: var(--bg-option);
-      color: var(--text-main);
-      border: 1px solid var(--border-soft);
-      border-radius: 13px;
-      padding: 13px 16px;
       font-family: inherit;
       font-size: 1rem;
       font-weight: 700;
+      color: var(--text-main);
+      background: var(--bg-option);
+      border: 1px solid var(--border-soft);
+      border-radius: 13px;
+      padding: 14px 18px;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: background 0.18s, border-color 0.18s, transform 0.12s;
     }
 
-    .opt-btn:hover:not(:disabled) {
-      border-color: var(--accent-teal-bright);
-      background: #1f3048;
+    .option-btn:hover:not(:disabled) {
+      background: var(--bg-option-hover);
+      border-color: rgba(12, 133, 176, 0.5);
+      transform: translateX(-2px);
     }
 
-    .opt-btn:disabled {
+    .option-btn:disabled {
       cursor: default;
     }
 
-    .opt-btn.correct {
-      background: rgba(16, 185, 129, 0.2);
-      border-color: var(--ok);
-      color: #6ee7b7;
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #86efac;
     }
 
-    .opt-btn.wrong {
-      background: rgba(239, 68, 68, 0.2);
-      border-color: var(--bad);
+    .option-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
       color: #fca5a5;
     }
 
-    .input-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .answer-input {
-      flex: 1;
-      min-width: 210px;
-      background: var(--bg-main);
-      color: var(--text-main);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-family: inherit;
-      font-size: 1rem;
-      font-weight: 700;
-      outline: none;
-    }
-
-    .answer-input:focus {
-      border-color: var(--accent-teal-bright);
-    }
-
-    .feedback {
-      margin-top: 16px;
+    .feedback-box {
+      margin-top: 18px;
       padding: 14px 16px;
       border-radius: 13px;
       font-size: 0.95rem;
@@ -246,357 +208,615 @@
       display: none;
     }
 
-    .feedback.show.ok {
+    .feedback-box.ok {
       display: block;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      color: #a7f3d0;
+      background: var(--success-bg);
+      border: 1px solid rgba(22, 163, 74, 0.45);
+      color: #bbf7d0;
     }
 
-    .feedback.show.bad {
+    .feedback-box.bad {
       display: block;
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(239, 68, 68, 0.45);
+      background: var(--danger-bg);
+      border: 1px solid rgba(220, 38, 38, 0.45);
       color: #fecaca;
     }
 
-    .card-footer {
+    .actions-row {
       margin-top: 22px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+      justify-content: flex-end;
     }
 
-    .score-pill {
-      font-weight: 800;
-      color: #67d4fc;
-      font-size: 0.95rem;
+    .btn-next {
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent-teal-bright), var(--accent-violet));
+      border: none;
+      border-radius: 12px;
+      padding: 11px 24px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .btn-next:hover {
+      opacity: 0.95;
+    }
+
+    .btn-retry-wrong {
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent-amber), var(--accent-amber-bright));
+      border: none;
+      border-radius: 12px;
+      padding: 11px 22px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .btn-retry-wrong:hover {
+      opacity: 0.95;
     }
 
     .result-box {
       text-align: center;
-      padding: 14px 8px;
+      display: none;
     }
 
-    .result-score {
-      font-size: 2.3rem;
+    .score-circle {
+      width: 130px;
+      height: 130px;
+      margin: 14px auto 20px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(12, 133, 176, 0.16);
+      border: 3px solid var(--accent-teal-bright);
+    }
+
+    .score-num {
+      font-size: 2rem;
       font-weight: 800;
-      color: #6ee7b7;
-      margin: 10px 0;
+      color: #67d4fc;
+    }
+
+    .score-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
     }
 
     .result-msg {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .result-sub {
       color: var(--text-muted);
-      margin-bottom: 22px;
-      font-size: 1rem;
+      margin-bottom: 24px;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-secondary {
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+      background: var(--bg-option);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 11px 22px;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-option-hover);
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="header">
-      <div>
-        <div class="badge">الدراسات الاجتماعية • الوحدة الأولى</div>
-        <h1>الدرس الأول: موقع مصر الفلكي</h1>
-        <div class="subtitle">اختبار تفاعلي على خطوط الطول ودوائر العرض وموقع مصر</div>
-      </div>
-      <div class="header-actions">
-        <button type="button" id="sound-btn" class="btn btn-ghost">الصوت: يعمل</button>
-        <a href="index.html" class="btn btn-ghost">العودة للبوابة</a>
-      </div>
-    </header>
+  <audio id="audio-correct" src="correct.mp3" preload="auto"></audio>
+  <audio id="audio-wrong" src="wrong.mp3" preload="auto"></audio>
 
-    <div class="progress-wrap">
-      <div class="progress-meta">
-        <span id="q-counter">السؤال 1 من 14</span>
-        <span id="score-top">الدرجة: 0</span>
-      </div>
-      <div class="progress-track">
-        <div class="progress-fill" id="progress-fill"></div>
+  <div class="container">
+    <div class="top-nav">
+      <a class="back-link" href="index.html">← العودة إلى منصة الاختبارات التفاعلية</a>
+      <span class="lesson-badge">الدراسات الاجتماعية • الوحدة الأولى • الدرس الأول</span>
+    </div>
+
+    <div class="header-card">
+      <h1>اختبار الدرس الأول: موقع مصر الفلكي</h1>
+      <p>اختبار شامل لكل أجزاء الدرس: شبكة الإحداثيات، خطوط الطول وفروق التوقيت، دوائر العرض، وموقع مصر الفلكي.</p>
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="q-counter">السؤال 1 من 20</span>
+          <span id="score-live">الدرجة: 0 / 20</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
       </div>
     </div>
 
-    <main class="card" id="quiz-card"></main>
+    <div class="quiz-card" id="quiz-card">
+      <div id="question-view">
+        <span class="q-type" id="q-type">اختر الإجابة الصحيحة</span>
+        <h2 class="q-text" id="q-text"></h2>
+        <div class="options-list" id="options-list"></div>
+        <div class="feedback-box" id="feedback-box"></div>
+        <div class="actions-row">
+          <button type="button" class="btn-next" id="next-btn">السؤال التالي</button>
+        </div>
+      </div>
+
+      <div class="result-box" id="result-box">
+        <span class="q-type" id="result-tag">نتيجة الاختبار</span>
+        <div class="score-circle">
+          <div class="score-num" id="final-score">0/20</div>
+          <div class="score-label" id="final-percent">0%</div>
+        </div>
+        <div class="result-msg" id="result-msg"></div>
+        <div class="result-sub" id="result-sub"></div>
+        <div class="result-actions">
+          <button type="button" class="btn-retry-wrong" id="retry-wrong-btn">إعادة الأسئلة الخاطئة</button>
+          <button type="button" class="btn-next" style="display: inline-block;" id="restart-btn">إعادة الاختبار كاملاً</button>
+          <a class="btn-secondary" href="index.html">العودة للقائمة الرئيسية</a>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script>
-    const QUESTIONS = [
+    const ALL_QUESTIONS = [
       {
-        type: "صواب أم خطأ",
-        q: "تقع مصر في النصف الشرقي للكرة الأرضية.",
-        options: ["صواب", "خطأ"],
-        correct: 0,
-        explain: "تقع مصر بين خطي طول 25° و37° شرق خط جرينتش، لذا فهي في النصف الشرقي."
-      },
-      {
-        type: "صواب أم خطأ",
-        q: "تدور الأرض حول نفسها مرة كل عام.",
-        options: ["صواب", "خطأ"],
-        correct: 1,
-        explain: "خطأ؛ تدور الأرض حول نفسها مرة كل 24 ساعة من الغرب إلى الشرق."
-      },
-      {
-        type: "صواب أم خطأ",
-        q: "عدد خطوط الطول أقل من عدد دوائر العرض.",
-        options: ["صواب", "خطأ"],
-        correct: 1,
-        explain: "خطأ؛ عدد خطوط الطول 360 خطاً، بينما عدد دوائر العرض 180 دائرة."
-      },
-      {
-        type: "صواب أم خطأ",
-        q: "تقع مصر جنوب دائرة الاستواء.",
-        options: ["صواب", "خطأ"],
-        correct: 1,
-        explain: "خطأ؛ تقع مصر شمال دائرة الاستواء بين دائرتي عرض 22° و31°36' شمالاً."
-      },
-      {
-        type: "صواب أم خطأ",
-        q: "تساعدنا خطوط الطول في تحديد الموقع شرقاً وغرباً.",
-        options: ["صواب", "خطأ"],
-        correct: 0,
-        explain: "صواب؛ خطوط الطول تحدد المواقع شرقاً وغرباً وتساعد في معرفة فروق التوقيت."
-      },
-      {
-        type: "صواب أم خطأ",
-        q: "تتشابه الدائرة القطبية الشمالية والدائرة القطبية الجنوبية في نفس الدرجة (66.5°).",
-        options: ["صواب", "خطأ"],
-        correct: 0,
-        explain: "صواب؛ كلاهما درجته 66.5° (الأولى شمالاً والثانية جنوباً)."
-      },
-      {
+        id: 1,
         type: "اختر الإجابة الصحيحة",
-        q: "يبلغ الفرق الزمني بين كل خط طول والخط الذي يليه...",
-        options: ["دقيقة واحدة", "أربع دقائق", "سبع دقائق", "عشر دقائق"],
-        correct: 1,
-        explain: "يوجد فرق زمني يبلغ 4 دقائق بين كل خط طول والخط الذي يليه."
+        question: "يُقصد بشبكة الإحداثيات التي تساعدنا في تحديد موقع مصر على خريطة العالم:",
+        options: [
+          "خطوط الطول ودوائر العرض",
+          "الحدود السياسية والطبيعية",
+          "مقياس الرسم وعنوان الخريطة",
+          "البحار والمحيطات"
+        ],
+        answer: 0,
+        explain: "تُقصد بشبكة الإحداثيات خطوط الطول ودوائر العرض، ومن خلالها نحدد المواقع بدقة على الخريطة."
       },
       {
+        id: 2,
         type: "اختر الإجابة الصحيحة",
-        q: "يُعرف خط الطول الرئيسي ودرجته (صفر) باسم...",
-        options: ["مدار السرطان", "مدار الجدي", "دائرة الاستواء", "خط جرينتش"],
-        correct: 3,
-        explain: "خط جرينتش هو خط الطول الرئيسي ودرجته صفر."
+        question: "أنصاف دوائر رأسية تصل بين القطب الشمالي والقطب الجنوبي وعددها 360 خطاً هي:",
+        options: [
+          "خطوط الطول",
+          "دوائر العرض",
+          "مدار السرطان",
+          "دائرة الاستواء"
+        ],
+        answer: 0,
+        explain: "خطوط الطول هي أنصاف دوائر رأسية تصل بين القطبين الشمالي والجنوبي وعددها 360 خطاً."
       },
       {
-        type: "أكمل العبارة",
-        q: "يمر مدار السرطان في جنوب مصر جهة (الجنوب / الشمال)؟",
-        options: ["الجنوب", "الشمال"],
-        correct: 0,
-        explain: "يمر مدار السرطان (23.5° شمالاً) في جنوب مصر."
+        id: 3,
+        type: "اختر الإجابة الصحيحة",
+        question: "يُعرف خط الطول الرئيسي ودرجته (صفر) باسم:",
+        options: [
+          "خط جرينتش",
+          "دائرة الاستواء",
+          "مدار الجدي",
+          "الدائرة القطبية الشمالية"
+        ],
+        answer: 0,
+        explain: "خط الطول الرئيسي هو خط جرينتش ودرجته صفر."
       },
       {
-        type: "أكمل العبارة",
-        q: "دائرة العرض الرئيسية التي تقسم الكرة الأرضية إلى نصفين متساويين (شمالي وجنوبي) هي...",
-        options: ["دائرة الاستواء", "مدار السرطان", "مدار الجدي"],
-        correct: 0,
-        explain: "دائرة الاستواء درجتها صفر وتقسم الكرة الأرضية لنصفين متساويين."
+        id: 4,
+        type: "اختر الإجابة الصحيحة",
+        question: "تساعدنا خطوط الطول في تحديد المواقع على سطح الأرض شرقاً وغرباً، ومعرفة:",
+        options: [
+          "فروق التوقيت بين الدول",
+          "فصول السنة الأربعة",
+          "كميات المطر في كل إقليم",
+          "ارتفاع الجبال عن مستوى البحر"
+        ],
+        answer: 0,
+        explain: "تساعد خطوط الطول في تحديد المواقع شرقاً وغرباً ومعرفة فروق التوقيت بين الدول."
       },
       {
-        type: "الموقع الفلكي لمصر",
-        q: "تمتد مصر فلكياً بين دائرتي عرض 22° و31°36' شمالاً، وبين خطي طول...",
-        options: ["25° و37° شرقاً", "15° و25° غرباً", "10° و22° شرقاً"],
-        correct: 0,
-        explain: "تقع مصر بين خطي طول 25° و37° شرق خط جرينتش."
+        id: 5,
+        type: "اختر الإجابة الصحيحة",
+        question: "تدور الأرض حول نفسها مرة كل 24 ساعة من الغرب إلى الشرق، ويوجد فرق زمني يبلغ:",
+        options: [
+          "4 دقائق بين كل خط طول والخط الذي يليه",
+          "ساعة كاملة بين كل خط طول والذي يليه",
+          "دقيقة واحدة بين كل خط طول والذي يليه",
+          "15 دقيقة بين كل خط طول والذي يليه"
+        ],
+        answer: 0,
+        explain: "تدور الأرض حول نفسها مرة كل 24 ساعة من الغرب إلى الشرق، ويوجد فرق زمني يبلغ 4 دقائق بين كل خط طول والخط الذي يليه (وكل 15 خط طول تمثل فرق ساعة واحدة)."
       },
       {
-        type: "أهمية دوائر العرض",
-        q: "تساعد دوائر العرض في تحديد المواقع شمالاً وجنوباً ودراسة...",
-        options: ["المناخ وفروق التوقيت", "المناخ من حيث الحرارة والرياح والمطر", "فروق التوقيت فقط"],
-        correct: 1,
-        explain: "تساعد دوائر العرض في تحديد الموقع شمالاً وجنوباً ودراسة المناخ (الحرارة والرياح والمطر)."
+        id: 6,
+        type: "اختر الإجابة الصحيحة",
+        question: "تسبق المدن الواقعة شرق خط جرينتش في التوقيت المدن الواقعة غربه لأن الأرض تدور حول نفسها من:",
+        options: [
+          "الغرب إلى الشرق",
+          "الشرق إلى الغرب",
+          "الشمال إلى الجنوب",
+          "الجنوب إلى الشمال"
+        ],
+        answer: 0,
+        explain: "تدور الأرض حول نفسها من الغرب إلى الشرق، فتشرق الشمس على المناطق الشرقية قبل الغربية وتسبقها في التوقيت."
       },
       {
-        type: "فكر واحسب (التوقيت)",
-        q: "إذا كانت مباراة في لندن (خط 0°) الساعة 6 مساءً، والقاهرة على خط 30° شرقاً (كل 15° = ساعة)، فكم تكون الساعة في القاهرة؟ اكتب الرقم أو الوقت (مثال: 8 مساءً).",
-        acceptedAnswers: ["8", "8 مساء", "8 مساءً", "الثامنة", "الثامنة مساء", "الثامنة مساءً", "8 pm", "8pm"],
-        explain: "الفرق 30° ÷ 15° = ساعتان شرقاً، فتكون الساعة 8 مساءً في القاهرة."
+        id: 7,
+        type: "اختر الإجابة الصحيحة",
+        question: "إذا كانت المباراة الساعة 6 مساءً بتوقيت لندن (خط طول صفر)، فبكم تُعرض في القاهرة الواقعة على خط طول 30° شرقاً (بفارق ساعتين)؟",
+        options: [
+          "8 مساءً",
+          "4 مساءً",
+          "6 مساءً",
+          "7 مساءً"
+        ],
+        answer: 0,
+        explain: "الفرق بين خط طول 0 و30° شرقاً هو 30 خطاً، وكل 15 خطاً تساوي ساعة واحدة؛ إذن الفرق ساعتان وتسبق القاهرة لندن بساعتين فتكون الساعة 8 مساءً."
       },
       {
-        type: "مفاهيم أتعلمها",
-        q: "ما المفهوم الذي يُقصد به الموقع بالنسبة لخطوط الطول ودوائر العرض؟",
-        options: ["الموقع الفلكي", "الموقع الجغرافي", "شبكة الإحداثيات"],
-        correct: 0,
+        id: 8,
+        type: "اختر الإجابة الصحيحة",
+        question: "دوائر أفقية غير متساوية الطول تُرسم حول الكرة الأرضية وعددها 180 دائرة هي:",
+        options: [
+          "دوائر العرض",
+          "خطوط الطول",
+          "محاور الدوران",
+          "خطوط الكنتور"
+        ],
+        answer: 0,
+        explain: "دوائر العرض هي دوائر أفقية غير متساوية الطول تُرسم حول الكرة الأرضية وعددها 180 دائرة."
+      },
+      {
+        id: 9,
+        type: "اختر الإجابة الصحيحة",
+        question: "تساعد دوائر العرض في تحديد المواقع شمالاً وجنوباً، وفي دراسة:",
+        options: [
+          "المناخ من حيث الحرارة والرياح والمطر",
+          "فروق التوقيت بين العواصم",
+          "أطوال الأنهار فقط",
+          "حدود المحافظات"
+        ],
+        answer: 0,
+        explain: "تساعد دوائر العرض في تحديد المواقع شمالاً وجنوباً، وفي دراسة المناخ من حيث الحرارة والرياح والمطر."
+      },
+      {
+        id: 10,
+        type: "اختر الإجابة الصحيحة",
+        question: "دائرة العرض الرئيسية التي درجتها صفر وتقسم الكرة الأرضية لنصفين متساويين (شمالي وجنوبي) هي:",
+        options: [
+          "دائرة الاستواء",
+          "مدار السرطان",
+          "مدار الجدي",
+          "الدائرة القطبية الجنوبية"
+        ],
+        answer: 0,
+        explain: "دائرة الاستواء هي دائرة العرض الرئيسية ودرجتها صفر وتقسم الكرة الأرضية لنصفين متساويين شمالي وجنوبي."
+      },
+      {
+        id: 11,
+        type: "اختر الإجابة الصحيحة",
+        question: "تقع دائرة عرض مدار السرطان ودرجتها 23.5°:",
+        options: [
+          "شمال دائرة الاستواء",
+          "جنوب دائرة الاستواء",
+          "على خط جرينتش",
+          "عند القطب الجنوبي"
+        ],
+        answer: 0,
+        explain: "مدار السرطان درجته 23.5° شمال دائرة الاستواء، بينما مدار الجدي درجته 23.5° جنوب دائرة الاستواء."
+      },
+      {
+        id: 12,
+        type: "اختر الإجابة الصحيحة",
+        question: "تبلغ درجة الدائرة القطبية الشمالية والدائرة القطبية الجنوبية:",
+        options: [
+          "66.5° شمالاً وجنوباً",
+          "23.5° شمالاً وجنوباً",
+          "0° شمالاً وجنوباً",
+          "90° شمالاً وجنوباً"
+        ],
+        answer: 0,
+        explain: "الدائرة القطبية الشمالية درجتها 66.5° شمال دائرة الاستواء، والدائرة القطبية الجنوبية درجتها 66.5° جنوب دائرة الاستواء."
+      },
+      {
+        id: 13,
+        type: "اختر الإجابة الصحيحة",
+        question: "تتشابه خطوط الطول ودوائر العرض في أن كليهما عبارة عن:",
+        options: [
+          "خطوط وهمية رسمها العلماء لتحديد المواقع بدقة",
+          "دوائر كاملة متساوية الطول",
+          "خطوط رأسية تصل بين القطبين",
+          "ظواهر طبيعية مرئية في السماء"
+        ],
+        answer: 0,
+        explain: "تتشابه خطوط الطول ودوائر العرض في أن كليهما خطوط وهمية رسمها العلماء على الخرائط ومجسمات الكرة الأرضية لتحديد المواقع بدقة."
+      },
+      {
+        id: 14,
+        type: "اختر الإجابة الصحيحة",
+        question: "الموقع بالنسبة لخطوط الطول ودوائر العرض يُعرف باسم:",
+        options: [
+          "الموقع الفلكي",
+          "الموقع الجغرافي",
+          "الموقع الإقليمي",
+          "الموقع الساحلي"
+        ],
+        answer: 0,
         explain: "الموقع الفلكي هو الموقع بالنسبة لخطوط الطول ودوائر العرض."
+      },
+      {
+        id: 15,
+        type: "اختر الإجابة الصحيحة",
+        question: "تقع مصر فلكياً بين دائرتي عرض 22° و31°36' شمال دائرة الاستواء، وبين خطي طول:",
+        options: [
+          "25° و37° شرق خط جرينتش",
+          "25° و37° غرب خط جرينتش",
+          "10° و22° شرق خط جرينتش",
+          "30° و45° غرب خط جرينتش"
+        ],
+        answer: 0,
+        explain: "تقع مصر بين دائرتي عرض 22° و31°36' شمال دائرة الاستواء، وبين خطي طول 25° و37° شرق خط جرينتش."
+      },
+      {
+        id: 16,
+        type: "اختر الإجابة الصحيحة",
+        question: "تمر دائرة العرض الرئيسية (مدار السرطان) في مصر جهة:",
+        options: [
+          "الجنوب",
+          "الشمال",
+          "الشمال الغربي",
+          "الشمال الشرقي"
+        ],
+        answer: 0,
+        explain: "يمر مدار السرطان في جنوب مصر."
+      },
+      {
+        id: 17,
+        type: "اختر الإجابة الصحيحة",
+        question: "من المجالات التي استخدم فيها المصريون القدماء الفلك:",
+        options: [
+          "تحديد المواقع وتوقيت الزراعة وتنظيم الأعياد الدينية وبناء الأهرامات",
+          "صناعة القطارات الكهربائية",
+          "رسم خرائط الأقمار الصناعية الحديثة",
+          "تحديد حدود المحافظات الإدارية"
+        ],
+        answer: 0,
+        explain: "اهتم المصريون القدماء بالفلك واستخدموه في تحديد المواقع وتوقيت الزراعة وتنظيم الأعياد الدينية وبناء الأهرامات."
+      },
+      {
+        id: 18,
+        type: "صواب أم خطأ",
+        question: "تقع مصر في النصف الشرقي والشمالي للكرة الأرضية.",
+        options: ["صواب", "خطأ"],
+        answer: 0,
+        explain: "العبارة صحيحة؛ تقع مصر شرق خط جرينتش وشمال دائرة الاستواء."
+      },
+      {
+        id: 19,
+        type: "صواب أم خطأ",
+        question: "عدد خطوط الطول أقل من عدد دوائر العرض.",
+        options: ["صواب", "خطأ"],
+        answer: 1,
+        explain: "العبارة خطأ؛ عدد خطوط الطول 360 خطاً، بينما عدد دوائر العرض 180 دائرة، فخطوط الطول أكثر من دوائر العرض."
+      },
+      {
+        id: 20,
+        type: "صواب أم خطأ",
+        question: "تساعدنا خطوط الطول في تحديد الموقع شرقاً وغرباً.",
+        options: ["صواب", "خطأ"],
+        answer: 0,
+        explain: "العبارة صحيحة؛ تساعدنا خطوط الطول في تحديد الموقع شرقاً وغرباً ومعرفة فروق التوقيت."
       }
     ];
 
-    let currentIndex = 0;
+    let activeQuestions = [...ALL_QUESTIONS];
+    let missedQuestions = [];
+    let isRetryMode = false;
+    let currentIdx = 0;
     let score = 0;
     let answered = false;
-    let soundEnabled = true;
+    let currentCorrectIdx = 0;
 
-    const quizCard = document.getElementById("quiz-card");
-    const qCounter = document.getElementById("q-counter");
-    const scoreTop = document.getElementById("score-top");
-    const progressFill = document.getElementById("progress-fill");
-    const soundBtn = document.getElementById("sound-btn");
+    const qCounterEl = document.getElementById("q-counter");
+    const scoreLiveEl = document.getElementById("score-live");
+    const progressFillEl = document.getElementById("progress-fill");
+    const questionViewEl = document.getElementById("question-view");
+    const resultBoxEl = document.getElementById("result-box");
+    const resultTagEl = document.getElementById("result-tag");
+    const qTypeEl = document.getElementById("q-type");
+    const qTextEl = document.getElementById("q-text");
+    const optionsListEl = document.getElementById("options-list");
+    const feedbackBoxEl = document.getElementById("feedback-box");
+    const nextBtnEl = document.getElementById("next-btn");
+    const retryWrongBtnEl = document.getElementById("retry-wrong-btn");
+    const restartBtnEl = document.getElementById("restart-btn");
 
-    function playTone(type) {
-      if (!soundEnabled) return;
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AudioCtx();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.connect(gain);
-        gain.connect(ctx.destination);
+    const audioCorrect = document.getElementById("audio-correct");
+    const audioWrong = document.getElementById("audio-wrong");
 
-        if (type === "ok") {
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(587.33, ctx.currentTime);
-          osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.1);
-          gain.gain.setValueAtTime(0.12, ctx.currentTime);
-          osc.stop(ctx.currentTime + 0.25);
-        } else {
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(240, ctx.currentTime);
-          gain.gain.setValueAtTime(0.12, ctx.currentTime);
-          osc.stop(ctx.currentTime + 0.22);
-        }
-      } catch (e) {}
-    }
+    function shuffleOptions(item) {
+      const indexed = item.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === item.answer
+      }));
 
-    function updateHeader() {
-      qCounter.textContent = `السؤال ${Math.min(currentIndex + 1, QUESTIONS.length)} من ${QUESTIONS.length}`;
-      scoreTop.textContent = `الدرجة: ${score} / ${QUESTIONS.length}`;
-      const pct = ((currentIndex + (answered ? 1 : 0)) / QUESTIONS.length) * 100;
-      progressFill.style.width = `${pct}%`;
-    }
-
-    function finishAnswer(isCorrect, explainText, correctChoiceIndex = null, chosenIdx = null) {
-      if (answered) return;
-      answered = true;
-
-      if (isCorrect) {
-        score++;
-        playTone("ok");
-      } else {
-        playTone("bad");
+      if (item.type === "صواب أم خطأ") {
+        currentCorrectIdx = item.answer;
+        return indexed;
       }
 
-      updateHeader();
+      for (let i = indexed.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
+      }
 
-      const optionButtons = document.querySelectorAll(".opt-btn");
-      optionButtons.forEach((btn, idx) => {
-        btn.disabled = true;
-        if (correctChoiceIndex !== null && idx === correctChoiceIndex) {
-          btn.classList.add("correct");
+      currentCorrectIdx = indexed.findIndex((opt) => opt.isCorrect);
+      return indexed;
+    }
+
+    function playFeedbackSound(isCorrect) {
+      try {
+        const sound = isCorrect ? audioCorrect : audioWrong;
+        if (!sound) return;
+        sound.currentTime = 0;
+        const promise = sound.play();
+        if (promise && typeof promise.catch === "function") {
+          promise.catch(() => {});
         }
-        if (!isCorrect && chosenIdx !== null && idx === chosenIdx) {
-          btn.classList.add("wrong");
-        }
-      });
+      } catch (_) {}
+    }
 
-      const fb = document.getElementById("feedback");
-      fb.className = `feedback show ${isCorrect ? "ok" : "bad"}`;
-      fb.innerHTML = `<strong>${isCorrect ? "إجابة صحيحة! أحسنت" : "إجابة غير صحيحة"}:</strong> ${explainText}`;
+    function addMissedQuestion(item) {
+      if (!missedQuestions.some((q) => q.id === item.id)) {
+        missedQuestions.push(item);
+      }
+    }
 
-      const nextBtn = document.getElementById("next-btn");
-      nextBtn.disabled = false;
-      nextBtn.textContent = currentIndex === QUESTIONS.length - 1 ? "عرض النتيجة النهائية" : "السؤال التالي";
+    function removeMissedQuestion(item) {
+      missedQuestions = missedQuestions.filter((q) => q.id !== item.id);
     }
 
     function renderQuestion() {
       answered = false;
-      updateHeader();
-      const item = QUESTIONS[currentIndex];
+      const item = activeQuestions[currentIdx];
+      const prefix = isRetryMode ? "مراجعة الأخطاء • " : "";
+      qCounterEl.textContent = `${prefix}السؤال ${currentIdx + 1} من ${activeQuestions.length}`;
+      scoreLiveEl.textContent = `الدرجة: ${score} / ${activeQuestions.length}`;
+      progressFillEl.style.width = `${(currentIdx / activeQuestions.length) * 100}%`;
 
-      let bodyHtml = "";
-      if (item.options) {
-        bodyHtml = `<div class="options">` +
-          item.options.map((opt, idx) =>
-            `<button type="button" class="opt-btn" data-idx="${idx}">${opt}</button>`
-          ).join("") +
-          `</div>`;
+      qTypeEl.textContent = item.type;
+      qTextEl.textContent = item.question;
+      feedbackBoxEl.className = "feedback-box";
+      feedbackBoxEl.textContent = "";
+      nextBtnEl.style.display = "none";
+      nextBtnEl.textContent = currentIdx === activeQuestions.length - 1 ? "عرض النتيجة" : "السؤال التالي";
+
+      const preparedOptions = shuffleOptions(item);
+      optionsListEl.innerHTML = "";
+      preparedOptions.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.textContent = opt.text;
+        btn.addEventListener("click", () => handleSelectOption(idx, btn));
+        optionsListEl.appendChild(btn);
+      });
+    }
+
+    function handleSelectOption(selectedIdx, clickedBtn) {
+      if (answered) return;
+      answered = true;
+
+      const item = activeQuestions[currentIdx];
+      const allBtns = optionsListEl.querySelectorAll(".option-btn");
+      allBtns.forEach((b) => {
+        b.disabled = true;
+      });
+
+      const isRight = selectedIdx === currentCorrectIdx;
+      if (isRight) {
+        score += 1;
+        removeMissedQuestion(item);
+        scoreLiveEl.textContent = `الدرجة: ${score} / ${activeQuestions.length}`;
+        clickedBtn.classList.add("correct");
+        feedbackBoxEl.className = "feedback-box ok";
+        feedbackBoxEl.textContent = `إجابة صحيحة! ${item.explain}`;
+        playFeedbackSound(true);
       } else {
-        bodyHtml = `
-          <div class="input-row">
-            <input type="text" id="text-answer" class="answer-input" placeholder="اكتب إجابتك هنا..." autocomplete="off" />
-            <button type="button" id="check-text-btn" class="btn btn-primary">تحقق من الإجابة</button>
-          </div>
-        `;
-      }
-
-      quizCard.innerHTML = `
-        <div class="q-type">${item.type}</div>
-        <div class="q-text">${item.q}</div>
-        ${bodyHtml}
-        <div id="feedback" class="feedback"></div>
-        <div class="card-footer">
-          <span class="score-pill">نقاطك الحالية: ${score}</span>
-          <button type="button" id="next-btn" class="btn btn-primary" disabled>السؤال التالي</button>
-        </div>
-      `;
-
-      if (item.options) {
-        document.querySelectorAll(".opt-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const idx = Number(btn.dataset.idx);
-            finishAnswer(idx === item.correct, item.explain, item.correct, idx);
-          });
-        });
-      } else {
-        const inputEl = document.getElementById("text-answer");
-        const checkBtn = document.getElementById("check-text-btn");
-        const submitText = () => {
-          const val = inputEl.value.trim().toLowerCase();
-          if (!val) return;
-          inputEl.disabled = true;
-          checkBtn.disabled = true;
-          const ok = item.acceptedAnswers.some((ans) => val === ans.toLowerCase());
-          finishAnswer(ok, item.explain);
-        };
-        checkBtn.addEventListener("click", submitText);
-        inputEl.addEventListener("keydown", (e) => {
-          if (e.key === "Enter") submitText();
-        });
-        inputEl.focus();
-      }
-
-      document.getElementById("next-btn").addEventListener("click", () => {
-        if (!answered) return;
-        currentIndex++;
-        if (currentIndex < QUESTIONS.length) {
-          renderQuestion();
-        } else {
-          renderResult();
+        addMissedQuestion(item);
+        clickedBtn.classList.add("wrong");
+        if (allBtns[currentCorrectIdx]) {
+          allBtns[currentCorrectIdx].classList.add("correct");
         }
-      });
+        feedbackBoxEl.className = "feedback-box bad";
+        feedbackBoxEl.textContent = `إجابة غير صحيحة. ${item.explain}`;
+        playFeedbackSound(false);
+      }
+
+      progressFillEl.style.width = `${((currentIdx + 1) / activeQuestions.length) * 100}%`;
+      nextBtnEl.style.display = "inline-block";
     }
 
-    function renderResult() {
-      progressFill.style.width = "100%";
-      const ratio = score / QUESTIONS.length;
-      let message = "مجهود جيد! راجع الدرس وحاول مرة أخرى لتحقيق درجة أعلى.";
-      if (ratio >= 0.85) message = "ممتاز يا بطل! إتقان رائع لموقع مصر الفلكي وخطوط الطول ودوائر العرض.";
-      else if (ratio >= 0.6) message = "جيد جداً! أصبحت قريباً من الدرجة النهائية.";
+    function showResult() {
+      progressFillEl.style.width = "100%";
+      questionViewEl.style.display = "none";
+      resultBoxEl.style.display = "block";
 
-      quizCard.innerHTML = `
-        <div class="result-box">
-          <div class="q-type">انتهى الاختبار</div>
-          <h2>نتيجتك النهائية</h2>
-          <div class="result-score">${score} / ${QUESTIONS.length}</div>
-          <p class="result-msg">${message}</p>
-          <div class="header-actions" style="justify-content: center;">
-            <button type="button" id="retry-btn" class="btn btn-primary">إعادة الاختبار</button>
-            <a href="index.html" class="btn btn-ghost">العودة للبوابة الرئيسية</a>
-          </div>
-        </div>
-      `;
+      const total = activeQuestions.length;
+      const pct = Math.round((score / total) * 100);
+      document.getElementById("final-score").textContent = `${score}/${total}`;
+      document.getElementById("final-percent").textContent = `${pct}%`;
 
-      document.getElementById("retry-btn").addEventListener("click", () => {
-        currentIndex = 0;
-        score = 0;
+      const msgEl = document.getElementById("result-msg");
+      const subEl = document.getElementById("result-sub");
+
+      if (missedQuestions.length > 0) {
+        resultTagEl.textContent = isRetryMode ? "نتيجة مراجعة الأخطاء" : "نتيجة الاختبار";
+        retryWrongBtnEl.style.display = "inline-block";
+        retryWrongBtnEl.textContent = `إعادة الأسئلة الخاطئة (${missedQuestions.length})`;
+        msgEl.textContent = `أنهيت الجولة ولديك ${missedQuestions.length} ${missedQuestions.length === 1 ? "سؤال يحتاج لمراجعة" : "أسئلة تحتاج لمراجعة"}`;
+        subEl.textContent = "اضغط على «إعادة الأسئلة الخاطئة» للتدرب على الأسئلة التي أخطأت فيها فقط.";
+      } else {
+        resultTagEl.textContent = "نتيجة ممتازة";
+        retryWrongBtnEl.style.display = "none";
+        msgEl.textContent = "ممتاز جداً! أجبت على جميع الأسئلة بنجاح";
+        subEl.textContent = "لا توجد أسئلة متبقية للمراجعة في هذه الجولة.";
+      }
+    }
+
+    function startFullQuiz() {
+      isRetryMode = false;
+      activeQuestions = [...ALL_QUESTIONS];
+      missedQuestions = [];
+      currentIdx = 0;
+      score = 0;
+      resultBoxEl.style.display = "none";
+      questionViewEl.style.display = "block";
+      renderQuestion();
+    }
+
+    function startWrongOnlyQuiz() {
+      if (!missedQuestions.length) return;
+      isRetryMode = true;
+      activeQuestions = [...missedQuestions];
+      missedQuestions = [];
+      currentIdx = 0;
+      score = 0;
+      resultBoxEl.style.display = "none";
+      questionViewEl.style.display = "block";
+      renderQuestion();
+    }
+
+    nextBtnEl.addEventListener("click", () => {
+      currentIdx += 1;
+      if (currentIdx < activeQuestions.length) {
         renderQuestion();
-      });
-    }
-
-    soundBtn.addEventListener("click", () => {
-      soundEnabled = !soundEnabled;
-      soundBtn.textContent = soundEnabled ? "الصوت: يعمل" : "الصوت: مكتوم";
+      } else {
+        showResult();
+      }
     });
+
+    retryWrongBtnEl.addEventListener("click", startWrongOnlyQuiz);
+    restartBtnEl.addEventListener("click", startFullQuiz);
 
     renderQuestion();
   </script>
