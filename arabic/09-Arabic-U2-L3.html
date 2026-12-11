@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار اللغة العربية - الوحدة الثانية - الدرس الثالث: الرسالة عبر الزمن</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #0b111a;
+      --bg-card: #131d2b;
+      --bg-option: #182436;
+      --bg-option-hover: #1f2f46;
+      --accent-teal: #045d7d;
+      --accent-teal-bright: #0c85b0;
+      --accent-violet: #8a2be2;
+      --accent-amber: #d97706;
+      --accent-amber-bright: #f59e0b;
+      --success: #16a34a;
+      --success-bg: rgba(22, 163, 74, 0.16);
+      --danger: #dc2626;
+      --danger-bg: rgba(220, 38, 38, 0.16);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-soft: rgba(255, 255, 255, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top right, rgba(4, 93, 125, 0.25), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(138, 43, 226, 0.16), transparent 45%),
+                  var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 28px 18px 60px;
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #67d4fc;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      padding: 8px 16px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .back-link:hover {
+      background: var(--bg-option);
+    }
+
+    .lesson-badge {
+      background: rgba(138, 43, 226, 0.2);
+      color: #d8b4fe;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .header-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .header-card h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .header-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .progress-wrap {
+      margin-top: 16px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-teal-bright), var(--accent-violet));
+      transition: width 0.3s ease;
+    }
+
+    .quiz-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 26px 24px;
+    }
+
+    .q-type {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 8px;
+      background: rgba(12, 133, 176, 0.18);
+      color: #67d4fc;
+      margin-bottom: 12px;
+    }
+
+    .q-text {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      background: var(--bg-option);
+      border: 1px solid var(--border-soft);
+      border-radius: 13px;
+      padding: 14px 18px;
+      cursor: pointer;
+      transition: background 0.18s, border-color 0.18s, transform 0.12s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--bg-option-hover);
+      border-color: rgba(12, 133, 176, 0.5);
+      transform: translateX(-2px);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #86efac;
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #fca5a5;
+    }
+
+    .feedback-box {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 13px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback-box.ok {
+      display: block;
+      background: var(--success-bg);
+      border: 1px solid rgba(22, 163, 74, 0.45);
+      color: #bbf7d0;
+    }
+
+    .feedback-box.bad {
+      display: block;
+      background: var(--danger-bg);
+      border: 1px solid rgba(220, 38, 38, 0.45);
+      color: #fecaca;
+    }
+
+    .actions-row {
+      margin-top: 22px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-next {
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent-teal-bright), var(--accent-violet));
+      border: none;
+      border-radius: 12px;
+      padding: 11px 24px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .btn-next:hover {
+      opacity: 0.95;
+    }
+
+    .btn-retry-wrong {
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent-amber), var(--accent-amber-bright));
+      border: none;
+      border-radius: 12px;
+      padding: 11px 22px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .btn-retry-wrong:hover {
+      opacity: 0.95;
+    }
+
+    .result-box {
+      text-align: center;
+      display: none;
+    }
+
+    .score-circle {
+      width: 130px;
+      height: 130px;
+      margin: 14px auto 20px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(12, 133, 176, 0.16);
+      border: 3px solid var(--accent-teal-bright);
+    }
+
+    .score-num {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #67d4fc;
+    }
+
+    .score-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .result-msg {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .result-sub {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-secondary {
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+      background: var(--bg-option);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 11px 22px;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-option-hover);
+    }
+  </style>
+</head>
+<body>
+  <audio id="audio-correct" src="../correct.mp3" preload="auto"></audio>
+  <audio id="audio-wrong" src="../wrong.mp3" preload="auto"></audio>
+
+  <div class="container">
+    <div class="top-nav">
+      <a class="back-link" href="../index.html">← العودة إلى منصة الاختبارات التفاعلية</a>
+      <span class="lesson-badge">اللغة العربية • الوحدة الثانية: فن التواصل • الدرس الثالث</span>
+    </div>
+
+    <div class="header-card">
+      <h1>اختبار الدرس الثالث (القراءة): الرِّسَالَةُ عَبْرَ الزَّمَنِ</h1>
+      <p>اختبار شامل لمراحل تطور الرسالة، والمفردات والجذور، والحقيقة والخيال، والقراءة المتحررة، والمفعول به المثنى وجمع المذكر السالم، والهمزة المتطرفة على السطر، و«قيّم نفسك».</p>
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="q-counter">السؤال 1 من 26</span>
+          <span id="score-live">الدرجة: 0 / 26</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quiz-card" id="quiz-card">
+      <div id="question-view">
+        <span class="q-type" id="q-type">اختر الإجابة الصحيحة</span>
+        <h2 class="q-text" id="q-text"></h2>
+        <div class="options-list" id="options-list"></div>
+        <div class="feedback-box" id="feedback-box"></div>
+        <div class="actions-row">
+          <button type="button" class="btn-next" id="next-btn">السؤال التالي</button>
+        </div>
+      </div>
+
+      <div class="result-box" id="result-box">
+        <span class="q-type" id="result-tag">نتيجة الاختبار</span>
+        <div class="score-circle">
+          <div class="score-num" id="final-score">0/26</div>
+          <div class="score-label" id="final-percent">0%</div>
+        </div>
+        <div class="result-msg" id="result-msg"></div>
+        <div class="result-sub" id="result-sub"></div>
+        <div class="result-actions">
+          <button type="button" class="btn-retry-wrong" id="retry-wrong-btn">إعادة الأسئلة الخاطئة</button>
+          <button type="button" class="btn-next" style="display: inline-block;" id="restart-btn">إعادة الاختبار كاملاً</button>
+          <a class="btn-secondary" href="../index.html">العودة للقائمة الرئيسية</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ALL_QUESTIONS = [
+      {
+        id: 1,
+        type: "اختر الإجابة الصحيحة",
+        question: "معنى «حمامة زاجلة»، و«يطرق»، و«تستغرق»، و«يخشى»، و«لهفة» على الترتيب هي:",
+        options: [
+          "نوع من الحمام يُرسل إلى مسافات بعيدة بالرسائل / يدق / تأخذ وقتاً / يخاف / شوق",
+          "طائر بحري / يفتح / توفر وقتاً / يطمئن / ملل",
+          "حمامة بيضاء صغيرة / يغلق / تسرع / يتحدى / غضب",
+          "طائر مهاجر / يكتب / تتأخر / ينسى / حزن"
+        ],
+        answer: 0,
+        explain: "«حمامة زاجلة» لقطع المسافات البعيدة بالرسائل، و«يطرق» يدق، و«تستغرق» تأخذ وقتاً، و«يخشى» يخاف، و«لهفة» شوق."
+      },
+      {
+        id: 2,
+        type: "اختر الإجابة الصحيحة",
+        question: "من النص: الكلمة التي معناها «يخاف»، ومفردها «العاصفة»، وجمعها «وسائل»، وتدل على نوع من الحمام يرسل بالرسائل هي:",
+        options: [
+          "يخشى / العاصفة / وسيلة / حمامة زاجلة",
+          "تستغرق / الرحلة / رسالة / حمامة",
+          "تطير / القرية / شاشة / ساعي",
+          "ترسل / المدينة / فكرة / برقية"
+        ],
+        answer: 0,
+        explain: "في النص: «يخشى» بمعنى يخاف، و«العاصفة» مفردها العاصفة، و«وسيلة» جمعها وسائل، و«حمامة زاجلة»."
+      },
+      {
+        id: 3,
+        type: "اختر الإجابة الصحيحة",
+        question: "التصنيف الصحيح للكلمات وفق جذرها (حمل - نظر - غرق) في التدريب الثاني:",
+        options: [
+          "جذر (حمل): محمول، تحمّل، احتمال — جذر (نظر): نظارة، منظار — جذر (غرق): غريق، أغرَقَ، استغْرَقَ",
+          "جذر (حمل): نظارة، منظار — جذر (نظر): غريق، أغرَقَ — جذر (غرق): محمول، تحمّل",
+          "جذر (حمل): غريق — جذر (نظر): احتمال — جذر (غرق): منظار",
+          "جميعها ترجع إلى جذر (حمل)"
+        ],
+        answer: 0,
+        explain: "«محمول، تحمّل، احتمال» من (حمل)، و«نظارة، منظار» من (نظر)، و«غريق، أغرَقَ، استغْرَقَ» من (غرق)."
+      },
+      {
+        id: 4,
+        type: "اختر الإجابة الصحيحة",
+        question: "ما مراحل تطور الرسالة حسب ورودها في النص؟",
+        options: [
+          "١- رسالة مربوطة بقدم حمامة زاجلة وتستغرق أشهراً — ٢- رسالة في حقيبة ساعي بريد شجاع يطرق الأبواب — ٣- رسالة عبر شاشة الحاسوب والبريد الإلكتروني تصل في ثوانٍ — ٤- تساؤلات المستقبل حول تطور وسائل التواصل",
+          "١- البريد الإلكتروني — ٢- الحمام الزاجل — ٣- ساعي البريد",
+          "١- ساعي البريد — ٢- البريد الإلكتروني — ٣- الحمام الزاجل",
+          "لم تتطور الرسالة عبر الزمن"
+        ],
+        answer: 0,
+        explain: "يستعرض النص رحلة الرسالة من الحمام الزاجل فساعي البريد فالبريد الإلكتروني وتطلعات المستقبل."
+      },
+      {
+        id: 5,
+        type: "اختر الإجابة الصحيحة",
+        question: "قارن بين الرسالة بالحمام الزاجل والرسالة بالبريد الإلكتروني كما ورد في النص:",
+        options: [
+          "الحمام الزاجل كان يطير فوق الجبال والصحاري وتستغرق الرسالة أشهراً — البريد الإلكتروني تصل رسائله إلى أي مكان في العالم في ثوانٍ معدودة بضغطة زر",
+          "كلاهما يستغرق أشهراً طويلة جداً",
+          "البريد الإلكتروني أبطأ من الحمام الزاجل",
+          "الحمام الزاجل كان يصل في ثوانٍ معدودة"
+        ],
+        answer: 0,
+        explain: "أحدثت التكنولوجيا الحديثة سرعة فائقة في نقل الرسائل مقارنة بالوسائل القديمة."
+      },
+      {
+        id: 6,
+        type: "اختر الإجابة الصحيحة",
+        question: "حدّد «الحقيقة» و«الخيال» في الجمل: (أ) قفزت الرسالة عبر آلة الزمن — (ب) كان الساعي يحمل حقيبته الممتلئة بالرسائل — (جـ) تصل الرسالة الإلكترونية إلى أي مكان في العالم — (د) في المستقبل ستنتقل الفكرة من رأس صاحبها إلى الآخر دون كلام:",
+        options: [
+          "حقيقة: (ب) و(جـ) — خيال: (أ) و(د)",
+          "حقيقة: (أ) و(د) — خيال: (ب) و(جـ)",
+          "جميعها حقائق",
+          "جميعها خيال"
+        ],
+        answer: 0,
+        explain: "حمل الساعي للحقيبة ووصول الرسالة الإلكترونية واقع، بينما قفز الرسالة عبر آلة الزمن وانتقال الفكرة دون كلام خيال."
+      },
+      {
+        id: 7,
+        type: "اختر الإجابة الصحيحة",
+        question: "في القراءة المتحررة على لسان الرسالة الورقية: معنى «اللهفة» من الفقرة، ومميزات الرسالة الورقية كما عبرت عنها الفقرة هما:",
+        options: [
+          "الشوق — تحمل مشاعر الحب والشوق، وتُكتب بعناية بيد كاتبها، وتمنح القارئ فرحة خاصة",
+          "الحزن — لا تحمل أي مشاعر",
+          "السرعة — تصل في ثوانٍ عبر الإنترنت",
+          "الإهمال — ليس لها أي قيمة"
+        ],
+        answer: 0,
+        explain: "«اللهفة» بمعنى الشوق، وتعبّر الفقرة عن المشاعر النبيلة والاهتمام في كتابة الرسالة الورقية."
+      },
+      {
+        id: 8,
+        type: "اختر الإجابة الصحيحة",
+        question: "في القواعد النحوية: ما علامة نصب «المفعول به» إذا كان «مثنى» أو «جمع مذكر سالم»؟",
+        options: [
+          "الياء (مثل المثنى: الرسالتين، الطالبتين، الصديقين — ومثل جمع المذكر السالم: العاملين، المعلمين، اللاعبين)",
+          "الفتحة دائماً",
+          "الضمة دائماً",
+          "الكسرة دائماً"
+        ],
+        answer: 0,
+        explain: "يُنصب المثنى وجمع المذكر السالم وعلامة نصبهما الياء."
+      },
+      {
+        id: 9,
+        type: "اختر الإجابة الصحيحة",
+        question: "حدّد المفعول به ونوعه في الجمل: (أ) روى الأبُ زهرتين — (ب) يُكافئ المعلمُ المجتهدين — (جـ) رسم صديقي لوحتين — (د) عالج الأطباءُ المصابين — (هـ) قدّم الأبُ نصيحتين:",
+        options: [
+          "مثنى: زهرتين، لوحتين، نصيحتين — جمع مذكر سالم: المجتهدين، المصابين",
+          "مثنى: المجتهدين، المصابين — جمع مذكر سالم: زهرتين، لوحتين",
+          "جميعها مثنى",
+          "جميعها جمع مذكر سالم"
+        ],
+        answer: 0,
+        explain: "«زهرتين، لوحتين، نصيحتين» مثنى منصوب بالياء، و«المجتهدين، المصابين» جمع مذكر سالم منصوب بالياء."
+      },
+      {
+        id: 10,
+        type: "اختر الإجابة الصحيحة",
+        question: "الاختيار الصحيح في الجمل: «أعجب العرضُ المسرحيُّ ...»، و«استعار آدمُ ... من المكتبة»، و«تحضر ... في الموعد»، و«هنّأ المديرُ ...»، و«رسم الفنانُ ... جميلتين»:",
+        options: [
+          "المتفرِّجينَ / كتابَيْنِ / الموظفتانِ / العاملِينَ / لوحتَيْنِ",
+          "المتفرِّجونَ / كتابانِ / الموظفتَيْنِ / العاملُونَ / لوحتانِ",
+          "المتفرِّجينَ / كتابانِ / الموظفتانِ / العاملُونَ / لوحتانِ",
+          "المتفرِّجونَ / كتابَيْنِ / الموظفتَيْنِ / العاملِينَ / لوحتَيْنِ"
+        ],
+        answer: 0,
+        explain: "المفعول به المثنى وجمع المذكر السالم يُنصب بالياء، بينما «الموظفتانِ» فاعل مرفوع بالألف."
+      },
+      {
+        id: 11,
+        type: "اختر الإجابة الصحيحة",
+        question: "إعراب الكلمات الملونة في: «يُحبّ اللهُ الشاكرينَ»، و«استخدمتْ نرمينُ قلمَيْنِ»، و«يُمارس أخي رياضةَ السباحةِ»، و«صافح المدربُ الفائزينَ»:",
+        options: [
+          "الشاكرينَ: مفعول به منصوب بالياء (جمع مذكر سالم) — قلمَيْنِ: مفعول به منصوب بالياء (مثنى) — رياضةَ: مفعول به منصوب بالفتحة (مفرد) — الفائزينَ: مفعول به منصوب بالياء (جمع مذكر سالم)",
+          "جميعها مفعول به منصوب بالياء",
+          "جميعها مفعول به منصوب بالفتحة",
+          "الشاكرينَ فاعل مرفوع بالواو"
+        ],
+        answer: 0,
+        explain: "تختلف علامة نصب المفعول به باختلاف نوعه: الفتحة للمفرد، والياء للمثنى وجمع المذكر السالم."
+      },
+      {
+        id: 12,
+        type: "اختر الإجابة الصحيحة",
+        question: "صوّب الخطأ في الجمل: (أ) قرأ الطالبُ الكتابانِ — (ب) زار المسؤولُ الموظفونَ — (جـ) نصح المدربُ اللاعباتُ — (د) كتب الشاعرُ بيتانِ:",
+        options: [
+          "الكتابَيْنِ / الموظفِينَ / اللاعباتِ / بيتَيْنِ",
+          "الكتابونَ / الموظفاتِ / اللاعباتُ / بيتانِ",
+          "الكتابينِ / الموظفونَ / اللاعباتُ / بيتانِ",
+          "لا يوجد خطأ في أي جملة"
+        ],
+        answer: 0,
+        explain: "المفعول به منصوب: «الكتابَيْنِ» و«بيتَيْنِ» مثنى منصوب بالياء، و«الموظفِينَ» جمع مذكر سالم منصوب بالياء، و«اللاعباتِ» جمع مؤنث سالم منصوب بالكسرة."
+      },
+      {
+        id: 13,
+        type: "اختر الإجابة الصحيحة",
+        question: "في تطبيقات الهمزة المتطرفة على السطر: أكمل بما هو مطلوب: «لم أقرأ ... الأخير من المقالة (مفرد: الأجزاء)»، و«... بلادي لهم فضل كبير (جمع: عالم)»، و«تمشي السلحفاة بـ ... شديد (مضاد: سرعة)»، و«اكتب إجابة السؤال بخط ... (كلمة جذرها: قرأ)»:",
+        options: [
+          "الجزءَ / علماءُ / بطءٍ / قارئٍ (أو مقروءٍ)",
+          "الجزءُ / علماءَ / بطءُ / قارئُ",
+          "الجزءِ / علمائِ / بطءِ / قارئِ",
+          "الجزءَ / علماؤُ / بطءٌ / قارئٌ"
+        ],
+        answer: 0,
+        explain: "تُكتب الهمزة المتطرفة على السطر بعد الحرف الساكن: الجزءَ، علماءُ، بطءٍ، قارئٍ."
+      },
+      {
+        id: 14,
+        type: "اختر الإجابة الصحيحة",
+        question: "الاختيار الإملائي الصحيح في الجمل: «تنخفض درجات الحرارة في ...»، و«... القمرُ السماءَ ليلاً»، و«يجب التزام ... عند زيارة المرضى»، و«ظلت ... صافية طوال النهار»:",
+        options: [
+          "الشتاءِ / يُضيءُ / الهدوءِ / السماءُ",
+          "الشتأِ / يُضِيؤُ / الهدوأِ / السماؤُ",
+          "الشتاءُ / يُضِيؤُ / الهدوأُ / السمائُ",
+          "الشتأُ / يُضيءُ / الهدوءُ / السمائُ"
+        ],
+        answer: 0,
+        explain: "تُكتب الهمزة المتطرفة على السطر بعد حرف المد الساكن في: الشتاءِ، يُضيءُ، الهدوءِ، السماءُ."
+      },
+      {
+        id: 15,
+        type: "اختر الإجابة الصحيحة",
+        question: "في «قيّم نفسك» (الدرس الثالث - القراءة المتحررة عن الروبوت «مراسل»): معنى «يستغرق» ومفرد «مجلات» من الفقرة هما:",
+        options: ["يأخذ وقتاً / مجلة", "يرسل / رسالة", "يخاف / قصة", "يحب / كوكب"],
+        answer: 0,
+        explain: "من الفقرة: «يأخذ وقتاً» بمعنى يستغرق، و«مجلة» مفرد «مجلات»."
+      },
+      {
+        id: 16,
+        type: "اختر الإجابة الصحيحة",
+        question: "في «قيّم نفسك» (الدرس الثالث - القراءة المتحررة): لماذا يستغرق «مراسل» وقتاً أطول في كتابة الرسالة؟",
+        options: [
+          "لأنه كان أحياناً يخشى أن تكون رسائله غير مفهومة للبشر؛ لذلك كان يأخذ وقتاً أطول لتحسين كلماته",
+          "لأنه لا يعرف الكتابة أبداً",
+          "لأن الإنترنت كان مقطوعاً",
+          "لأنه يكتب باللغة النوبية فقط"
+        ],
+        answer: 0,
+        explain: "حرص «مراسل» على وضوح كلماته وتحسينها لتكون مفهومة ومحبوبة لدى الجميع."
+      },
+      {
+        id: 17,
+        type: "اختر الإجابة الصحيحة",
+        question: "في «قيّم نفسك» (الدرس الثالث - النحو): «زرع الطلابُ ... في المدرسة»، و«شاهد الجمهورُ ... وسط الملعب»:",
+        options: ["شجرتَيْنِ / اللاعبِينَ", "شجرتانِ / اللاعبُونَ", "شجرتَيْنِ / اللاعبُونَ", "شجرتانِ / اللاعبِينَ"],
+        answer: 0,
+        explain: "«شجرتَيْنِ» مفعول به مثنى منصوب بالياء، و«اللاعبِينَ» مفعول به جمع مذكر سالم منصوب بالياء."
+      },
+      {
+        id: 18,
+        type: "اختر الإجابة الصحيحة",
+        question: "في «قيّم نفسك» (الدرس الثالث - النحو): إعراب «الزائرينَ» في «ودّعتِ الأسرةُ الزائرينَ»، وإعراب «وردتَيْنِ» في «زرعتِ الفتاةُ وردتَيْنِ» هما:",
+        options: [
+          "الزائرينَ: مفعول به منصوب وعلامة نصبه الياء (جمع مذكر سالم) — وردتَيْنِ: مفعول به منصوب وعلامة نصبه الياء (مثنى)",
+          "كلاهما فاعل مرفوع",
+          "الزائرينَ مفعول به منصوب بالفتحة — وردتَيْنِ مفعول به منصوب بالكسرة",
+          "كلاهما اسم مجرور"
+        ],
+        answer: 0,
+        explain: "علامة نصب المفعول به المثنى وجمع المذكر السالم هي الياء."
+      },
+      {
+        id: 19,
+        type: "اختر الإجابة الصحيحة",
+        question: "في «قيّم نفسك» (الدرس الثالث - النحو والإملاء): تصويب «يرحم اللهُ الراحمونَ؛ لذلك عندما رأينا حمامتانِ...» واختيار «... الشمسِ يُنيرُ كلَّ ... على الأرض» هما:",
+        options: [
+          "الراحمِينَ / حمامتَيْنِ — ضوءُ / شَيْءٍ",
+          "الراحمونَ / حمامتانِ — ضوؤُ / شيئٍ",
+          "الراحمِينَ / حمامتانِ — ضوؤُ / شَيْأٍ",
+          "الراحمونَ / حمامتَيْنِ — ضوءُ / شَيْأٍ"
+        ],
+        answer: 0,
+        explain: "«الراحمِينَ» و«حمامتَيْنِ» مفعول به منصوب بالياء، و«ضوءُ» و«شَيْءٍ» همزة متطرفة على السطر بعد حرف ساكن."
+      },
+      {
+        id: 20,
+        type: "صواب أم خطأ",
+        question: "يتحدثُ النصُ عن تطورِ وسائلِ المواصلاتِ وليس الرسائل.",
+        options: ["صواب", "خطأ"],
+        answer: 1,
+        explain: "العبارة خطأ؛ يتحدث النص عن رحلة الرسالة وتطور وسائل نقلها عبر الزمن."
+      },
+      {
+        id: 21,
+        type: "صواب أم خطأ",
+        question: "كانتِ الرسائلُ بالحمامِ الزاجلِ تصلُ في سرعةِ البرقِ.",
+        options: ["صواب", "خطأ"],
+        answer: 1,
+        explain: "العبارة خطأ؛ كانت الرسالة بالحمام الزاجل تستغرق أشهراً."
+      },
+      {
+        id: 22,
+        type: "صواب أم خطأ",
+        question: "كان الناسُ ينتظرون ساعي البريد ويستقبلون رسائله بشوقٍ.",
+        options: ["صواب", "خطأ"],
+        answer: 0,
+        explain: "العبارة صحيحة؛ كان الناس ينتظرون ساعي البريد في لهفة وشوق لما يحمله من أخبار وفرحة."
+      },
+      {
+        id: 23,
+        type: "صواب أم خطأ",
+        question: "توقّفَ تطورُ الرسالةِ في هذا العصرِ ولن تتطورَ في العصورِ التاليةِ.",
+        options: ["صواب", "خطأ"],
+        answer: 1,
+        explain: "العبارة خطأ؛ رحلة الرسالة مستمرة والمستقبل يحمل تطورات جديدة."
+      },
+      {
+        id: 24,
+        type: "صواب أم خطأ",
+        question: "في «قيّم نفسك» (الدرس الثالث): قصةُ الروبوت (مراسل) قصةٌ حقيقيةٌ، وكان يخافُ أن يفهمَ البشرُ رسائله.",
+        options: ["صواب", "خطأ"],
+        answer: 1,
+        explain: "العبارة خطأ؛ القصة من مجلة للخيال العلمي، وكان أحياناً يخشى أن تكون رسائله غير مفهومة للبشر."
+      },
+      {
+        id: 25,
+        type: "اختر الإجابة الصحيحة",
+        question: "كيف يمكننا استخدام وسائل الاتصال الحديثة بشكل أفضل في حياتنا اليومية، وما الحل لتقليل أثرها على الزيارات العائلية؟",
+        options: [
+          "نستخدمها في التعلم والتواصل المفيد والاعتدال في وقتها، ونحافظ على مواعيد الزيارات واللقاءات العائلية المباشرة لتعزيز الروابط الأسرية",
+          "نستغني تماماً عن الزيارات العائلية ونكتفي بالرسائل",
+          "نقضي ساعات طويلة بلا فائدة ونهمل واجباتنا",
+          "نستخدمها دون مراعاة آداب الحوار"
+        ],
+        answer: 0,
+        explain: "التوازن بين التواصل الرقمي واللقاءات العائلية الواقعية يحفظ الدفء الأسري ويستثمر التقنية بوعي."
+      },
+      {
+        id: 26,
+        type: "اختر الإجابة الصحيحة",
+        question: "في تدريب الخط في الدرس: الجملة الواردة لكتابتها بخطي النسخ والرقعة هي:",
+        options: [
+          "«مع التطور أصبح العالم أصغر»",
+          "«نحن محظوظون ببلادنا»",
+          "«الخطأ طريق التعلم حاول من جديد»",
+          "«أغلق الماء أثناء تنظيف أسنانك»"
+        ],
+        answer: 0,
+        explain: "وردت في صفحة الخط عبارة: «مع التطور أصبح العالم أصغر»."
+      }
+    ];
+
+    let activeQuestions = [...ALL_QUESTIONS];
+    let missedQuestions = [];
+    let isRetryMode = false;
+    let currentIdx = 0;
+    let score = 0;
+    let answered = false;
+    let currentCorrectIdx = 0;
+
+    const qCounterEl = document.getElementById("q-counter");
+    const scoreLiveEl = document.getElementById("score-live");
+    const progressFillEl = document.getElementById("progress-fill");
+    const questionViewEl = document.getElementById("question-view");
+    const resultBoxEl = document.getElementById("result-box");
+    const resultTagEl = document.getElementById("result-tag");
+    const qTypeEl = document.getElementById("q-type");
+    const qTextEl = document.getElementById("q-text");
+    const optionsListEl = document.getElementById("options-list");
+    const feedbackBoxEl = document.getElementById("feedback-box");
+    const nextBtnEl = document.getElementById("next-btn");
+    const retryWrongBtnEl = document.getElementById("retry-wrong-btn");
+    const restartBtnEl = document.getElementById("restart-btn");
+
+    const audioCorrect = document.getElementById("audio-correct");
+    const audioWrong = document.getElementById("audio-wrong");
+
+    function shuffleOptions(item) {
+      const indexed = item.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === item.answer
+      }));
+
+      if (item.type === "صواب أم خطأ") {
+        currentCorrectIdx = item.answer;
+        return indexed;
+      }
+
+      for (let i = indexed.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
+      }
+
+      currentCorrectIdx = indexed.findIndex((opt) => opt.isCorrect);
+      return indexed;
+    }
+
+    function playFeedbackSound(isCorrect) {
+      try {
+        const sound = isCorrect ? audioCorrect : audioWrong;
+        if (!sound) return;
+        sound.currentTime = 0;
+        const promise = sound.play();
+        if (promise && typeof promise.catch === "function") {
+          promise.catch(() => {});
+        }
+      } catch (_) {}
+    }
+
+    function addMissedQuestion(item) {
+      if (!missedQuestions.some((q) => q.id === item.id)) {
+        missedQuestions.push(item);
+      }
+    }
+
+    function removeMissedQuestion(item) {
+      missedQuestions = missedQuestions.filter((q) => q.id !== item.id);
+    }
+
+    function renderQuestion() {
+      answered = false;
+      const item = activeQuestions[currentIdx];
+      const prefix = isRetryMode ? "مراجعة الأخطاء • " : "";
+      qCounterEl.textContent = `${prefix}السؤال ${currentIdx + 1} من ${activeQuestions.length}`;
+      scoreLiveEl.textContent = `الدرجة: ${score} / ${activeQuestions.length}`;
+      progressFillEl.style.width = `${(currentIdx / activeQuestions.length) * 100}%`;
+
+      qTypeEl.textContent = item.type;
+      qTextEl.textContent = item.question;
+      feedbackBoxEl.className = "feedback-box";
+      feedbackBoxEl.textContent = "";
+      nextBtnEl.style.display = "none";
+      nextBtnEl.textContent = currentIdx === activeQuestions.length - 1 ? "عرض النتيجة" : "السؤال التالي";
+
+      const preparedOptions = shuffleOptions(item);
+      optionsListEl.innerHTML = "";
+      preparedOptions.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.textContent = opt.text;
+        btn.addEventListener("click", () => handleSelectOption(idx, btn));
+        optionsListEl.appendChild(btn);
+      });
+    }
+
+    function handleSelectOption(selectedIdx, clickedBtn) {
+      if (answered) return;
+      answered = true;
+
+      const item = activeQuestions[currentIdx];
+      const allBtns = optionsListEl.querySelectorAll(".option-btn");
+      allBtns.forEach((b) => {
+        b.disabled = true;
+      });
+
+      const isRight = selectedIdx === currentCorrectIdx;
+      if (isRight) {
+        score += 1;
+        removeMissedQuestion(item);
+        scoreLiveEl.textContent = `الدرجة: ${score} / ${activeQuestions.length}`;
+        clickedBtn.classList.add("correct");
+        feedbackBoxEl.className = "feedback-box ok";
+        feedbackBoxEl.textContent = `إجابة صحيحة! ${item.explain}`;
+        playFeedbackSound(true);
+      } else {
+        addMissedQuestion(item);
+        clickedBtn.classList.add("wrong");
+        if (allBtns[currentCorrectIdx]) {
+          allBtns[currentCorrectIdx].classList.add("correct");
+        }
+        feedbackBoxEl.className = "feedback-box bad";
+        feedbackBoxEl.textContent = `إجابة غير صحيحة. ${item.explain}`;
+        playFeedbackSound(false);
+      }
+
+      progressFillEl.style.width = `${((currentIdx + 1) / activeQuestions.length) * 100}%`;
+      nextBtnEl.style.display = "inline-block";
+    }
+
+    function showResult() {
+      progressFillEl.style.width = "100%";
+      questionViewEl.style.display = "none";
+      resultBoxEl.style.display = "block";
+
+      const total = activeQuestions.length;
+      const pct = Math.round((score / total) * 100);
+      document.getElementById("final-score").textContent = `${score}/${total}`;
+      document.getElementById("final-percent").textContent = `${pct}%`;
+
+      const msgEl = document.getElementById("result-msg");
+      const subEl = document.getElementById("result-sub");
+
+      if (missedQuestions.length > 0) {
+        resultTagEl.textContent = isRetryMode ? "نتيجة مراجعة الأخطاء" : "نتيجة الاختبار";
+        retryWrongBtnEl.style.display = "inline-block";
+        retryWrongBtnEl.textContent = `إعادة الأسئلة الخاطئة (${missedQuestions.length})`;
+        msgEl.textContent = `أنهيت الجولة ولديك ${missedQuestions.length} ${missedQuestions.length === 1 ? "سؤال يحتاج لمراجعة" : "أسئلة تحتاج لمراجعة"}`;
+        subEl.textContent = "اضغط على «إعادة الأسئلة الخاطئة» للتدرب على الأسئلة التي أخطأت فيها فقط.";
+      } else {
+        resultTagEl.textContent = "نتيجة ممتازة";
+        retryWrongBtnEl.style.display = "none";
+        msgEl.textContent = "ممتاز جداً! أجبت على جميع الأسئلة بنجاح";
+        subEl.textContent = "لا توجد أسئلة متبقية للمراجعة في هذه الجولة.";
+      }
+    }
+
+    function startFullQuiz() {
+      isRetryMode = false;
+      activeQuestions = [...ALL_QUESTIONS];
+      missedQuestions = [];
+      currentIdx = 0;
+      score = 0;
+      resultBoxEl.style.display = "none";
+      questionViewEl.style.display = "block";
+      renderQuestion();
+    }
+
+    function startWrongOnlyQuiz() {
+      if (!missedQuestions.length) return;
+      isRetryMode = true;
+      activeQuestions = [...missedQuestions];
+      missedQuestions = [];
+      currentIdx = 0;
+      score = 0;
+      resultBoxEl.style.display = "none";
+      questionViewEl.style.display = "block";
+      renderQuestion();
+    }
+
+    nextBtnEl.addEventListener("click", () => {
+      currentIdx += 1;
+      if (currentIdx < activeQuestions.length) {
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    });
+
+    retryWrongBtnEl.addEventListener("click", startWrongOnlyQuiz);
+    restartBtnEl.addEventListener("click", startFullQuiz);
+
+    renderQuestion();
+  </script>
+</body>
+</html>
