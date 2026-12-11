@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مراجعة عامة على الفصل الدراسي الأول</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #0b111a;
+      --bg-card: #131d2b;
+      --bg-option: #182436;
+      --bg-option-hover: #1f2f46;
+      --accent-teal: #045d7d;
+      --accent-teal-bright: #0c85b0;
+      --accent-violet: #8a2be2;
+      --accent-amber: #d97706;
+      --accent-amber-bright: #f59e0b;
+      --success: #16a34a;
+      --success-bg: rgba(22, 163, 74, 0.16);
+      --danger: #dc2626;
+      --danger-bg: rgba(220, 38, 38, 0.16);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-soft: rgba(255, 255, 255, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top right, rgba(4, 93, 125, 0.25), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(138, 43, 226, 0.16), transparent 45%),
+                  var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 28px 18px 60px;
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #67d4fc;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      padding: 8px 16px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .back-link:hover {
+      background: var(--bg-option);
+    }
+
+    .lesson-badge {
+      background: rgba(138, 43, 226, 0.2);
+      color: #d8b4fe;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .header-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .header-card h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .header-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .progress-wrap {
+      margin-top: 16px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-teal-bright), var(--accent-violet));
+      transition: width 0.3s ease;
+    }
+
+    .quiz-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 26px 24px;
+    }
+
+    .q-type {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 8px;
+      background: rgba(12, 133, 176, 0.18);
+      color: #67d4fc;
+      margin-bottom: 12px;
+    }
+
+    .q-text {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      background: var(--bg-option);
+      border: 1px solid var(--border-soft);
+      border-radius: 13px;
+      padding: 14px 18px;
+      cursor: pointer;
+      transition: background 0.18s, border-color 0.18s, transform 0.12s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--bg-option-hover);
+      border-color: rgba(12, 133, 176, 0.5);
+      transform: translateX(-2px);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #86efac;
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #fca5a5;
+    }
+
+    .feedback-box {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 13px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback-box.ok {
+      display: block;
+      background: var(--success-bg);
+      border: 1px solid rgba(22, 163, 74, 0.45);
+      color: #bbf7d0;
+    }
+
+    .feedback-box.bad {
+      display: block;
+      background: var(--danger-bg);
+      border: 1px solid rgba(220, 38, 38, 0.45);
+      color: #fecaca;
+    }
+
+    .actions-row {
+      margin-top: 22px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-next {
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent-teal-bright), var(--accent-violet));
+      border: none;
+      border-radius: 12px;
+      padding: 11px 24px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .btn-next:hover {
+      opacity: 0.95;
+    }
+
+    .btn-retry-wrong {
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent-amber), var(--accent-amber-bright));
+      border: none;
+      border-radius: 12px;
+      padding: 11px 22px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .btn-retry-wrong:hover {
+      opacity: 0.95;
+    }
+
+    .result-box {
+      text-align: center;
+      display: none;
+    }
+
+    .score-circle {
+      width: 130px;
+      height: 130px;
+      margin: 14px auto 20px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(12, 133, 176, 0.16);
+      border: 3px solid var(--accent-teal-bright);
+    }
+
+    .score-num {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #67d4fc;
+    }
+
+    .score-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .result-msg {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .result-sub {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-secondary {
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+      background: var(--bg-option);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 11px 22px;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-option-hover);
+    }
+  </style>
+</head>
+<body>
+  <audio id="audio-correct" src="correct.mp3" preload="auto"></audio>
+  <audio id="audio-wrong" src="wrong.mp3" preload="auto"></audio>
+
+  <div class="container">
+    <div class="top-nav">
+      <a class="back-link" href="index.html">← العودة إلى منصة الاختبارات التفاعلية</a>
+      <span class="lesson-badge">الدراسات الاجتماعية • مراجعة عامة • الفصل الدراسي الأول</span>
+    </div>
+
+    <div class="header-card">
+      <h1>مراجعة عامة على الفصل الدراسي الأول</h1>
+      <p>اختبار شامل لكل وحدات الفصل الدراسي الأول: الموقع والطبيعة، الحضارة المصرية القديمة، وكنوز مصر.</p>
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="q-counter">السؤال 1 من 30</span>
+          <span id="score-live">الدرجة: 0 / 30</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quiz-card" id="quiz-card">
+      <div id="question-view">
+        <span class="q-type" id="q-type">اختر الإجابة الصحيحة</span>
+        <h2 class="q-text" id="q-text"></h2>
+        <div class="options-list" id="options-list"></div>
+        <div class="feedback-box" id="feedback-box"></div>
+        <div class="actions-row">
+          <button type="button" class="btn-next" id="next-btn">السؤال التالي</button>
+        </div>
+      </div>
+
+      <div class="result-box" id="result-box">
+        <span class="q-type" id="result-tag">نتيجة المراجعة</span>
+        <div class="score-circle">
+          <div class="score-num" id="final-score">0/30</div>
+          <div class="score-label" id="final-percent">0%</div>
+        </div>
+        <div class="result-msg" id="result-msg"></div>
+        <div class="result-sub" id="result-sub"></div>
+        <div class="result-actions">
+          <button type="button" class="btn-retry-wrong" id="retry-wrong-btn">إعادة الأسئلة الخاطئة</button>
+          <button type="button" class="btn-next" style="display: inline-block;" id="restart-btn">إعادة المراجعة كاملة</button>
+          <a class="btn-secondary" href="index.html">العودة للقائمة الرئيسية</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ALL_QUESTIONS = [
+      {
+        id: 1,
+        type: "اختر الإجابة الصحيحة",
+        question: "أكبر أقسام سطح مصر التضاريسية من حيث المساحة:",
+        options: ["الصحراء الغربية", "وادي النيل", "الصحراء الشرقية", "منخفض الفيوم"],
+        answer: 0,
+        explain: "تُعد الصحراء الغربية أكبر أقسام سطح مصر التضاريسية من حيث المساحة."
+      },
+      {
+        id: 2,
+        type: "اختر الإجابة الصحيحة",
+        question: "مؤسس الأسرة الأولى في مصر وموحد القطرين عام 3200 ق.م هو الملك:",
+        options: ["نعرمر (مينا)", "تحتمس الثالث", "أحمس", "رمسيس الثاني"],
+        answer: 0,
+        explain: "وحّد الملك نعرمر (مينا) مصر وأسس الأسرة الأولى في بداية عصر الأسرات."
+      },
+      {
+        id: 3,
+        type: "اختر الإجابة الصحيحة",
+        question: "يبدأ فصل الشتاء في مصر حينما تتعامد أشعة الشمس على مدار:",
+        options: ["الجدي", "السرطان", "الاستواء", "خط جرينتش"],
+        answer: 0,
+        explain: "تتعامد الشمس على مدار الجدي في فصل الشتاء في نصف الكرة الشمالي حيث تقع مصر."
+      },
+      {
+        id: 4,
+        type: "اختر الإجابة الصحيحة",
+        question: "سُمي عصر الدولة الوسطى بـ «عصر ...» بسبب النهضة الاقتصادية في الزراعة والصناعة والتجارة والعمارة:",
+        options: ["الرخاء الاقتصادي", "المجد الحربي", "بناة الأهرامات", "العصر العتيق"],
+        answer: 0,
+        explain: "عُرف عصر الدولة الوسطى بعصر الرخاء الاقتصادي لما حققه ملوكه من مشروعات ونهضة اقتصادية."
+      },
+      {
+        id: 5,
+        type: "اختر الإجابة الصحيحة",
+        question: "أصبحت حياة المصري القديم أكثر استقراراً، وبنى مسكنه من الطوب اللبن في:",
+        options: ["العصر الحجري الحديث", "العصر الحجري القديم", "عصر الدولة القديمة", "عصر ما قبل الأسرات"],
+        answer: 0,
+        explain: "في العصر الحجري الحديث نزل المصري القديم إلى وادي النيل وعرف الزراعة واستقر وبنى منازل من الطوب اللبن."
+      },
+      {
+        id: 6,
+        type: "اختر الإجابة الصحيحة",
+        question: "من مصادر الطاقة غير المتجددة:",
+        options: ["الغاز الطبيعي", "الطاقة الشمسية", "الطاقة الكهرومائية", "طاقة الرياح"],
+        answer: 0,
+        explain: "الغاز الطبيعي والبترول والفحم من مصادر الطاقة غير المتجددة، بينما الشمس والرياح والمياه متجددة."
+      },
+      {
+        id: 7,
+        type: "اختر الإجابة الصحيحة",
+        question: "عرف المصري القديم في العصر الحجري الحديث:",
+        options: ["الزراعة (وتربية الحيوانات وبناء المساكن من الطوب اللبن)", "استخراج المعادن", "اكتشاف النار لأول مرة", "الكتابة الهيروغليفية"],
+        answer: 0,
+        explain: "من أبرز خصائص العصر الحجري الحديث معرفة الزراعة وتربية الحيوانات والاستقرار."
+      },
+      {
+        id: 8,
+        type: "اختر الإجابة الصحيحة",
+        question: "بُنيت الأهرامات بكثرة في عصر الدولة:",
+        options: ["القديمة", "الوسطى", "الحديثة", "المتأخرة"],
+        answer: 0,
+        explain: "عُرف عصر الدولة القديمة بعصر بناة الأهرامات لكثرة ما شُيّد فيه من أهرامات."
+      },
+      {
+        id: 9,
+        type: "اختر الإجابة الصحيحة",
+        question: "من المعادن النادرة ويُستخدم في صناعة الحلي ويدخل في علاج بعض الأمراض:",
+        options: ["الذهب", "النحاس", "الحديد", "المنجنيز"],
+        answer: 0,
+        explain: "الذهب من المعادن النادرة، ويُستخدم في صناعة الحلي ويدخل في علاج بعض الأمراض، ويُستخرج من منجم السكري."
+      },
+      {
+        id: 10,
+        type: "اختر الإجابة الصحيحة",
+        question: "من النباتات المائية التي تنمو في المستنقعات وعلى ضفاف نهر النيل:",
+        options: ["البردي", "التين الشوكي", "الصبار", "المانجروف"],
+        answer: 0,
+        explain: "ينمو نبات البردي في المستنقعات وعلى ضفاف نهر النيل، بينما الصبار والتين الشوكي من نباتات الصحراء والمانجروف من المناطق الساحلية."
+      },
+      {
+        id: 11,
+        type: "اختر الإجابة الصحيحة",
+        question: "الفرق الأساسي بين خطوط الطول ودوائر العرض هو أن:",
+        options: [
+          "خطوط الطول أنصاف دوائر تمتد من القطب الشمالي للجنوبي وتفيد في فروق التوقيت، بينما دوائر العرض دوائر أفقية تفيد في معرفة المناخ",
+          "خطوط الطول دوائر أفقية ودوائر العرض أنصاف دوائر رأسية",
+          "كلاهما يفيد في معرفة التوقيت فقط",
+          "كلاهما دوائر كاملة متساوية في الطول"
+        ],
+        answer: 0,
+        explain: "خطوط الطول أنصاف دوائر وهمية متساوية في الطول تصل بين القطبين وتساعد في تحديد فروق التوقيت، ودوائر العرض دوائر موازية للاستواء تفيد في معرفة أحوال المناخ."
+      },
+      {
+        id: 12,
+        type: "اختر الإجابة الصحيحة",
+        question: "تُعد العصور التاريخية مختلفة عن عصور ما قبل التاريخ بأنها تبدأ بـ:",
+        options: [
+          "معرفة المصري القديم للكتابة واستخدامها في تسجيل أحداث حياته وإنجازاته",
+          "سكن الكهوف فوق الهضاب",
+          "الاعتماد على جمع الثمار والصيد فقط",
+          "عدم وجود أي تدوين تاريخي"
+        ],
+        answer: 0,
+        explain: "بدأت العصور التاريخية بمعرفة الإنسان للكتابة واستخدامها في تسجيل الأحداث والإنجازات."
+      },
+      {
+        id: 13,
+        type: "اختر الإجابة الصحيحة",
+        question: "المنطقة التي تتشابه في خصائصها المناخية من حيث الحرارة والرياح والأمطار تُسمى:",
+        options: ["الإقليم المناخي", "المحمية الطبيعية", "الأودية الجافة", "الدلتا"],
+        answer: 0,
+        explain: "الإقليم المناخي هو منطقة تتشابه في خصائصها المناخية من حيث الحرارة والرياح والأمطار."
+      },
+      {
+        id: 14,
+        type: "اختر الإجابة الصحيحة",
+        question: "دوران الأرض حول الشمس مرة كل 365 يوماً وربع يؤدي إلى:",
+        options: ["تعاقب الفصول المناخية الأربعة", "تعاقب الليل والنهار كل 24 ساعة", "فروق التوقيت بين خطوط الطول", "تكوين منخفضات الصحراء الغربية"],
+        answer: 0,
+        explain: "تدور الأرض حول الشمس مرة كل 365 يوماً وربع فينتج عن ذلك تعاقب الفصول المناخية الأربعة."
+      },
+      {
+        id: 15,
+        type: "اختر الإجابة الصحيحة",
+        question: "أراضٍ خصبة كونها نهر النيل نتيجة ترسيب الطمي عند المصب وتأخذ شكل مثلث هي:",
+        options: ["الدلتا", "الأودية الجافة", "منخفض الفيوم", "الواحات"],
+        answer: 0,
+        explain: "تكونت الدلتا نتيجة ترسيب الطمي عند مصب نهر النيل وتأخذ شكل مثلث."
+      },
+      {
+        id: 16,
+        type: "اختر الإجابة الصحيحة",
+        question: "من أقدم المعادن التي عرفها المصري القديم ويُستخدم في صناعة أسلاك الكهرباء والسبائك:",
+        options: ["النحاس", "الفوسفات", "المنجنيز", "الفحم"],
+        answer: 0,
+        explain: "يُعد النحاس من أقدم المعادن التي عرفها المصري القديم ويُستخدم في صناعة أسلاك الكهرباء والسبائك."
+      },
+      {
+        id: 17,
+        type: "اختر الإجابة الصحيحة",
+        question: "أحد مصادر الطاقة غير المتجددة ويُستخدم في الأغراض المنزلية وتوليد الكهرباء وكوقود لبعض وسائل النقل:",
+        options: ["الغاز الطبيعي", "الطاقة الشمسية", "طاقة الرياح", "الطاقة الكهرومائية"],
+        answer: 0,
+        explain: "يُستخدم الغاز الطبيعي في الأغراض المنزلية وتوليد الكهرباء وكوقود لبعض وسائل النقل، ومن أشهر حقوله حقل ظهر."
+      },
+      {
+        id: 18,
+        type: "اختر الإجابة الصحيحة",
+        question: "تُقام المحميات الطبيعية وتُنشأ مشروعات مثل محطة بحر البقر والعاصمة الإدارية الجديدة بهدف:",
+        options: [
+          "حماية النباتات والحيوانات والتنوع البيولوجي ومعالجة مياه الصرف الزراعي وتخفيف الضغط السكاني وتحسين جودة الحياة",
+          "استنزاف الموارد الطبيعية دون تخطيط",
+          "زيادة التلوث والازدحام السكاني",
+          "إهمال التوازن البيئي"
+        ],
+        answer: 0,
+        explain: "تُقام المحميات الطبيعية لحماية التنوع البيولوجي والتوازن البيئي، وتُنشأ محطة بحر البقر لتدوير مياه الصرف الزراعي، والعاصمة الإدارية الجديدة لتخفيف الضغط عن القاهرة وتحسين جودة الحياة."
+      },
+      {
+        id: 19,
+        type: "اختر الإجابة الصحيحة",
+        question: "الموقع بالنسبة لخطوط الطول ودوائر العرض يُعرف باسم:",
+        options: ["الموقع الفلكي", "الموقع الجغرافي", "الإقليم المناخي", "الحدود الطبيعية"],
+        answer: 0,
+        explain: "الموقع الفلكي هو الموقع بالنسبة لخطوط الطول ودوائر العرض."
+      },
+      {
+        id: 20,
+        type: "صواب أم خطأ",
+        question: "يتميز الإقليم الصحراوي بكثرة نباتاته الطبيعية.",
+        options: ["صواب", "خطأ"],
+        answer: 1,
+        explain: "العبارة خطأ؛ يقل النبات الطبيعي في الإقليم الصحراوي بسبب ندرة الأمطار وارتفاع الحرارة."
+      },
+      {
+        id: 21,
+        type: "صواب أم خطأ",
+        question: "خطط الإسكندر الأكبر لبناء مدينة الإسكندرية لتكون عاصمة جديدة لمصر.",
+        options: ["صواب", "خطأ"],
+        answer: 1,
+        explain: "العبارة خطأ في نص السؤال؛ الإسكندر الأكبر هو الذي خطط لبناء الإسكندرية، بينما بطلميوس الأول أسس دولة البطالمة واستكمل بناءها."
+      },
+      {
+        id: 22,
+        type: "صواب أم خطأ",
+        question: "تساعدنا خطوط الطول في معرفة فروق التوقيت بين الدول.",
+        options: ["صواب", "خطأ"],
+        answer: 0,
+        explain: "العبارة صحيحة؛ تفيد خطوط الطول في تحديد فروق التوقيت بين الأماكن على سطح الأرض."
+      },
+      {
+        id: 23,
+        type: "صواب أم خطأ",
+        question: "من العوامل البشرية التي ساعدت على قيام الحضارة المصرية القديمة الحكومة المركزية.",
+        options: ["صواب", "خطأ"],
+        answer: 0,
+        explain: "العبارة صحيحة؛ الحكومة المركزية والجيش وكفاح الإنسان من العوامل البشرية لقيام الحضارة المصرية القديمة."
+      },
+      {
+        id: 24,
+        type: "صواب أم خطأ",
+        question: "يتميز نبات الصبار بقدرته على التكيف مع الظروف البيئية القاسية.",
+        options: ["صواب", "خطأ"],
+        answer: 0,
+        explain: "العبارة صحيحة؛ تتكيف النباتات الصحراوية كالصبار والتين الشوكي مع ندرة المياه والحرارة المرتفعة."
+      },
+      {
+        id: 25,
+        type: "صواب أم خطأ",
+        question: "عُرف عصر الدولة الحديثة بعصر بناة الأهرامات.",
+        options: ["صواب", "خطأ"],
+        answer: 1,
+        explain: "العبارة خطأ؛ عُرف عصر الدولة القديمة بعصر بناة الأهرامات، بينما عُرف عصر الدولة الحديثة بعصر المجد الحربي."
+      },
+      {
+        id: 26,
+        type: "صواب أم خطأ",
+        question: "بدأ المصري القديم في استخدام النحاس في عصر المعادن لصنع الأدوات والأسلحة.",
+        options: ["صواب", "خطأ"],
+        answer: 0,
+        explain: "العبارة صحيحة؛ في عصر المعادن استخدم المصري القديم النحاس وصنع منه أدواته."
+      },
+      {
+        id: 27,
+        type: "صواب أم خطأ",
+        question: "بدأت العصور التاريخية بمعرفة المصري القديم للكتابة واستخدامها في تسجيل أحداث حياته.",
+        options: ["صواب", "خطأ"],
+        answer: 0,
+        explain: "العبارة صحيحة؛ معرفة الكتابة هي الحد الفاصل بين عصور ما قبل التاريخ والعصور التاريخية."
+      },
+      {
+        id: 28,
+        type: "صواب أم خطأ",
+        question: "محطة جبل الزيت من أكبر محطات الشرق الأوسط وشمال إفريقيا في توليد الكهرباء من الرياح.",
+        options: ["صواب", "خطأ"],
+        answer: 0,
+        explain: "العبارة صحيحة؛ تُعد محطة جبل الزيت من أكبر محطات الشرق الأوسط وشمال إفريقيا في توليد الكهرباء من الرياح."
+      },
+      {
+        id: 29,
+        type: "صواب أم خطأ",
+        question: "وضعت الدولة خطة لتحقيق التنمية الشاملة والمستدامة بحلول عام 2030 وأطلقت عليها «رؤية مصر 2030».",
+        options: ["صواب", "خطأ"],
+        answer: 0,
+        explain: "العبارة صحيحة؛ «رؤية مصر 2030» هي خطة الدولة لتحقيق التنمية الشاملة والمستدامة بحلول عام 2030."
+      },
+      {
+        id: 30,
+        type: "صواب أم خطأ",
+        question: "تدور الأرض حول الشمس مرة كل 24 ساعة، وتُعد محطة الزعفرانة من مشروعات طاقة الرياح بالبحر الأحمر.",
+        options: ["صواب", "خطأ"],
+        answer: 1,
+        explain: "العبارة خطأ في شقها الأول؛ تدور الأرض حول محورها مرة كل 24 ساعة (لتعاقب الليل والنهار)، بينما تدور حول الشمس مرة كل 365 يوماً وربع، وتُعد الزعفرانة بالفعل من مشروعات طاقة الرياح بالبحر الأحمر."
+      }
+    ];
+
+    let activeQuestions = [...ALL_QUESTIONS];
+    let missedQuestions = [];
+    let isRetryMode = false;
+    let currentIdx = 0;
+    let score = 0;
+    let answered = false;
+    let currentCorrectIdx = 0;
+
+    const qCounterEl = document.getElementById("q-counter");
+    const scoreLiveEl = document.getElementById("score-live");
+    const progressFillEl = document.getElementById("progress-fill");
+    const questionViewEl = document.getElementById("question-view");
+    const resultBoxEl = document.getElementById("result-box");
+    const resultTagEl = document.getElementById("result-tag");
+    const qTypeEl = document.getElementById("q-type");
+    const qTextEl = document.getElementById("q-text");
+    const optionsListEl = document.getElementById("options-list");
+    const feedbackBoxEl = document.getElementById("feedback-box");
+    const nextBtnEl = document.getElementById("next-btn");
+    const retryWrongBtnEl = document.getElementById("retry-wrong-btn");
+    const restartBtnEl = document.getElementById("restart-btn");
+
+    const audioCorrect = document.getElementById("audio-correct");
+    const audioWrong = document.getElementById("audio-wrong");
+
+    function shuffleOptions(item) {
+      const indexed = item.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === item.answer
+      }));
+
+      if (item.type === "صواب أم خطأ") {
+        currentCorrectIdx = item.answer;
+        return indexed;
+      }
+
+      for (let i = indexed.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
+      }
+
+      currentCorrectIdx = indexed.findIndex((opt) => opt.isCorrect);
+      return indexed;
+    }
+
+    function playFeedbackSound(isCorrect) {
+      try {
+        const sound = isCorrect ? audioCorrect : audioWrong;
+        if (!sound) return;
+        sound.currentTime = 0;
+        const promise = sound.play();
+        if (promise && typeof promise.catch === "function") {
+          promise.catch(() => {});
+        }
+      } catch (_) {}
+    }
+
+    function addMissedQuestion(item) {
+      if (!missedQuestions.some((q) => q.id === item.id)) {
+        missedQuestions.push(item);
+      }
+    }
+
+    function removeMissedQuestion(item) {
+      missedQuestions = missedQuestions.filter((q) => q.id !== item.id);
+    }
+
+    function renderQuestion() {
+      answered = false;
+      const item = activeQuestions[currentIdx];
+      const prefix = isRetryMode ? "مراجعة الأخطاء • " : "";
+      qCounterEl.textContent = `${prefix}السؤال ${currentIdx + 1} من ${activeQuestions.length}`;
+      scoreLiveEl.textContent = `الدرجة: ${score} / ${activeQuestions.length}`;
+      progressFillEl.style.width = `${(currentIdx / activeQuestions.length) * 100}%`;
+
+      qTypeEl.textContent = item.type;
+      qTextEl.textContent = item.question;
+      feedbackBoxEl.className = "feedback-box";
+      feedbackBoxEl.textContent = "";
+      nextBtnEl.style.display = "none";
+      nextBtnEl.textContent = currentIdx === activeQuestions.length - 1 ? "عرض النتيجة" : "السؤال التالي";
+
+      const preparedOptions = shuffleOptions(item);
+      optionsListEl.innerHTML = "";
+      preparedOptions.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.textContent = opt.text;
+        btn.addEventListener("click", () => handleSelectOption(idx, btn));
+        optionsListEl.appendChild(btn);
+      });
+    }
+
+    function handleSelectOption(selectedIdx, clickedBtn) {
+      if (answered) return;
+      answered = true;
+
+      const item = activeQuestions[currentIdx];
+      const allBtns = optionsListEl.querySelectorAll(".option-btn");
+      allBtns.forEach((b) => {
+        b.disabled = true;
+      });
+
+      const isRight = selectedIdx === currentCorrectIdx;
+      if (isRight) {
+        score += 1;
+        removeMissedQuestion(item);
+        scoreLiveEl.textContent = `الدرجة: ${score} / ${activeQuestions.length}`;
+        clickedBtn.classList.add("correct");
+        feedbackBoxEl.className = "feedback-box ok";
+        feedbackBoxEl.textContent = `إجابة صحيحة! ${item.explain}`;
+        playFeedbackSound(true);
+      } else {
+        addMissedQuestion(item);
+        clickedBtn.classList.add("wrong");
+        if (allBtns[currentCorrectIdx]) {
+          allBtns[currentCorrectIdx].classList.add("correct");
+        }
+        feedbackBoxEl.className = "feedback-box bad";
+        feedbackBoxEl.textContent = `إجابة غير صحيحة. ${item.explain}`;
+        playFeedbackSound(false);
+      }
+
+      progressFillEl.style.width = `${((currentIdx + 1) / activeQuestions.length) * 100}%`;
+      nextBtnEl.style.display = "inline-block";
+    }
+
+    function showResult() {
+      progressFillEl.style.width = "100%";
+      questionViewEl.style.display = "none";
+      resultBoxEl.style.display = "block";
+
+      const total = activeQuestions.length;
+      const pct = Math.round((score / total) * 100);
+      document.getElementById("final-score").textContent = `${score}/${total}`;
+      document.getElementById("final-percent").textContent = `${pct}%`;
+
+      const msgEl = document.getElementById("result-msg");
+      const subEl = document.getElementById("result-sub");
+
+      if (missedQuestions.length > 0) {
+        resultTagEl.textContent = isRetryMode ? "نتيجة مراجعة الأخطاء" : "نتيجة المراجعة";
+        retryWrongBtnEl.style.display = "inline-block";
+        retryWrongBtnEl.textContent = `إعادة الأسئلة الخاطئة (${missedQuestions.length})`;
+        msgEl.textContent = `أنهيت الجولة ولديك ${missedQuestions.length} ${missedQuestions.length === 1 ? "سؤال يحتاج لمراجعة" : "أسئلة تحتاج لمراجعة"}`;
+        subEl.textContent = "اضغط على «إعادة الأسئلة الخاطئة» للتدرب على الأسئلة التي أخطأت فيها فقط.";
+      } else {
+        resultTagEl.textContent = "نتيجة ممتازة";
+        retryWrongBtnEl.style.display = "none";
+        msgEl.textContent = "ممتاز جداً! أجبت على جميع الأسئلة بنجاح";
+        subEl.textContent = "لا توجد أسئلة متبقية للمراجعة في هذه الجولة.";
+      }
+    }
+
+    function startFullQuiz() {
+      isRetryMode = false;
+      activeQuestions = [...ALL_QUESTIONS];
+      missedQuestions = [];
+      currentIdx = 0;
+      score = 0;
+      resultBoxEl.style.display = "none";
+      questionViewEl.style.display = "block";
+      renderQuestion();
+    }
+
+    function startWrongOnlyQuiz() {
+      if (!missedQuestions.length) return;
+      isRetryMode = true;
+      activeQuestions = [...missedQuestions];
+      missedQuestions = [];
+      currentIdx = 0;
+      score = 0;
+      resultBoxEl.style.display = "none";
+      questionViewEl.style.display = "block";
+      renderQuestion();
+    }
+
+    nextBtnEl.addEventListener("click", () => {
+      currentIdx += 1;
+      if (currentIdx < activeQuestions.length) {
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    });
+
+    retryWrongBtnEl.addEventListener("click", startWrongOnlyQuiz);
+    restartBtnEl.addEventListener("click", startFullQuiz);
+
+    renderQuestion();
+  </script>
+</body>
+</html>
