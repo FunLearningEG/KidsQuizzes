@@ -51,15 +51,42 @@
       margin-bottom: 22px;
     }
 
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
     .hero h1 {
       font-size: 1.65rem;
       font-weight: 800;
-      margin-bottom: 6px;
     }
 
     .hero p {
       color: var(--text-muted);
       font-size: 0.98rem;
+    }
+
+    .btn-switch-subject {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #67d4fc;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-soft);
+      border-radius: 11px;
+      padding: 8px 16px;
+      cursor: pointer;
+      display: none;
+      transition: background 0.18s, border-color 0.18s;
+    }
+
+    .btn-switch-subject:hover {
+      background: var(--bg-hover);
+      border-color: rgba(12, 133, 176, 0.5);
     }
 
     .stats-row {
@@ -86,6 +113,86 @@
       font-size: 0.85rem;
       color: var(--text-muted);
       font-weight: 700;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      color: var(--text-main);
+    }
+
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 16px;
+    }
+
+    .subject-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.15s ease, border-color 0.18s ease;
+    }
+
+    .subject-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(12, 133, 176, 0.5);
+    }
+
+    .subject-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.83rem;
+      color: #67d4fc;
+      font-weight: 700;
+    }
+
+    .subject-meta span {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .subject-card h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .subject-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .btn-open-subject {
+      width: 100%;
+      font-family: inherit;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent-teal-bright), var(--accent-violet));
+      border: none;
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .btn-open-subject:hover {
+      opacity: 0.95;
+    }
+
+    #subject-view {
+      display: none;
     }
 
     .toolbar {
@@ -230,56 +337,186 @@
 <body>
   <div class="container">
     <section class="hero">
-      <h1>منصة الاختبارات التفاعلية</h1>
-      <p>اختر الدرس أو التقييم لبدء التدريب الفوري مع تغذية راجعة وإعادة للأسئلة الخاطئة فقط.</p>
+      <div class="hero-top">
+        <h1 id="hero-title">منصة الاختبارات التفاعلية</h1>
+        <button type="button" class="btn-switch-subject" id="switch-subject-btn">← تغيير المادة</button>
+      </div>
+      <p id="hero-subtitle">اختر المادة الدراسية أولاً لعرض وحداتها ودروسها وتقييماتها التفاعلية.</p>
 
       <div class="stats-row">
         <div class="stat-box">
-          <div class="stat-value" id="total-lessons">0</div>
-          <div class="stat-label">إجمالي الاختبارات المتاحة</div>
+          <div class="stat-value" id="stat-primary-val">0</div>
+          <div class="stat-label" id="stat-primary-label">إجمالي المواد المتاحة</div>
         </div>
         <div class="stat-box">
-          <div class="stat-value" id="total-questions">0</div>
+          <div class="stat-value" id="stat-secondary-val">0</div>
+          <div class="stat-label" id="stat-secondary-label">إجمالي الاختبارات المتاحة</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="stat-questions-val">0</div>
           <div class="stat-label">إجمالي الأسئلة التدريبية</div>
         </div>
       </div>
     </section>
 
-    <div class="toolbar">
-      <div class="filters" id="unit-filters"></div>
-      <input
-        type="search"
-        id="search-input"
-        class="search-input"
-        placeholder="ابحث باسم الدرس أو الموضوع..."
-      />
-    </div>
+    <!-- شاشة اختيار المواد -->
+    <section id="subjects-view">
+      <h2 class="section-title">المواد الدراسية</h2>
+      <div class="subjects-grid" id="subjects-grid"></div>
+      <div class="empty-state" id="subjects-empty">لا توجد مواد دراسية مضافة في ملف lessons.js بعد.</div>
+    </section>
 
-    <div class="lessons-grid" id="lessons-grid"></div>
-    <div class="empty-state" id="empty-state">لا توجد اختبارات مطابقة لخيارات البحث الحالية.</div>
+    <!-- شاشة دروس وتقييمات المادة المختارة -->
+    <section id="subject-view">
+      <div class="toolbar">
+        <div class="filters" id="unit-filters"></div>
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="ابحث باسم الدرس أو الموضوع..."
+        />
+      </div>
+
+      <div class="lessons-grid" id="lessons-grid"></div>
+      <div class="empty-state" id="lessons-empty">لا توجد اختبارات مطابقة لخيارات البحث الحالية.</div>
+    </section>
   </div>
 
   <script src="lessons.js"></script>
   <script>
     const lessons = Array.isArray(window.QUIZ_LESSONS) ? window.QUIZ_LESSONS : [];
+    let selectedSubject = null;
     let selectedUnit = "الكل";
     let searchTerm = "";
 
-    const gridEl = document.getElementById("lessons-grid");
-    const emptyEl = document.getElementById("empty-state");
+    const heroTitleEl = document.getElementById("hero-title");
+    const heroSubtitleEl = document.getElementById("hero-subtitle");
+    const switchSubjectBtnEl = document.getElementById("switch-subject-btn");
+
+    const statPrimaryValEl = document.getElementById("stat-primary-val");
+    const statPrimaryLabelEl = document.getElementById("stat-primary-label");
+    const statSecondaryValEl = document.getElementById("stat-secondary-val");
+    const statSecondaryLabelEl = document.getElementById("stat-secondary-label");
+    const statQuestionsValEl = document.getElementById("stat-questions-val");
+
+    const subjectsViewEl = document.getElementById("subjects-view");
+    const subjectsGridEl = document.getElementById("subjects-grid");
+    const subjectsEmptyEl = document.getElementById("subjects-empty");
+
+    const subjectViewEl = document.getElementById("subject-view");
+    const lessonsGridEl = document.getElementById("lessons-grid");
+    const lessonsEmptyEl = document.getElementById("lessons-empty");
     const filtersEl = document.getElementById("unit-filters");
     const searchEl = document.getElementById("search-input");
-    const totalLessonsEl = document.getElementById("total-lessons");
-    const totalQuestionsEl = document.getElementById("total-questions");
+
+    function getSubjectsList() {
+      const map = new Map();
+      lessons.forEach((item) => {
+        const subjectName = (item.subject || "مادة عامة").trim();
+        if (!map.has(subjectName)) {
+          map.set(subjectName, {
+            name: subjectName,
+            items: [],
+            units: new Set(),
+            questionsCount: 0
+          });
+        }
+        const entry = map.get(subjectName);
+        entry.items.push(item);
+        if (item.unit) entry.units.add(item.unit);
+        entry.questionsCount += Number(item.questionsCount) || 0;
+      });
+      return Array.from(map.values());
+    }
 
     function renderStats() {
-      totalLessonsEl.textContent = lessons.length;
-      const sumQuestions = lessons.reduce((acc, item) => acc + (Number(item.questionsCount) || 0), 0);
-      totalQuestionsEl.textContent = sumQuestions;
+      if (!selectedSubject) {
+        const subjects = getSubjectsList();
+        const totalQuestions = lessons.reduce((acc, item) => acc + (Number(item.questionsCount) || 0), 0);
+        statPrimaryValEl.textContent = subjects.length;
+        statPrimaryLabelEl.textContent = "إجمالي المواد المتاحة";
+        statSecondaryValEl.textContent = lessons.length;
+        statSecondaryLabelEl.textContent = "إجمالي الاختبارات المتاحة";
+        statQuestionsValEl.textContent = totalQuestions;
+      } else {
+        const subjectItems = lessons.filter((item) => (item.subject || "مادة عامة").trim() === selectedSubject);
+        const unitsCount = new Set(subjectItems.map((item) => item.unit).filter(Boolean)).size;
+        const subjectQuestions = subjectItems.reduce((acc, item) => acc + (Number(item.questionsCount) || 0), 0);
+        statPrimaryValEl.textContent = unitsCount;
+        statPrimaryLabelEl.textContent = "عدد الوحدات والمراجعات";
+        statSecondaryValEl.textContent = subjectItems.length;
+        statSecondaryLabelEl.textContent = "اختبارات المادة";
+        statQuestionsValEl.textContent = subjectQuestions;
+      }
+    }
+
+    function renderSubjectsView() {
+      selectedSubject = null;
+      selectedUnit = "الكل";
+      searchTerm = "";
+      searchEl.value = "";
+
+      heroTitleEl.textContent = "منصة الاختبارات التفاعلية";
+      heroSubtitleEl.textContent = "اختر المادة الدراسية أولاً لعرض وحداتها ودروسها وتقييماتها التفاعلية.";
+      switchSubjectBtnEl.style.display = "none";
+
+      subjectsViewEl.style.display = "block";
+      subjectViewEl.style.display = "none";
+      renderStats();
+
+      const subjects = getSubjectsList();
+      subjectsGridEl.innerHTML = "";
+
+      if (!subjects.length) {
+        subjectsEmptyEl.style.display = "block";
+        return;
+      }
+
+      subjectsEmptyEl.style.display = "none";
+      subjects.forEach((subj) => {
+        const card = document.createElement("article");
+        card.className = "subject-card";
+        card.innerHTML = `
+          <div>
+            <h2>${subj.name}</h2>
+            <p>استعرض وحدات ودروس وتقييمات ${subj.name} وابدأ التدريب التفاعلي.</p>
+            <div class="subject-meta">
+              <span>${subj.items.length} اختبار</span>
+              <span>${subj.units.size} قسم/وحدة</span>
+              <span>${subj.questionsCount} سؤال</span>
+            </div>
+          </div>
+          <button type="button" class="btn-open-subject">دخول المادة</button>
+        `;
+        card.querySelector(".btn-open-subject").addEventListener("click", () => {
+          openSubject(subj.name);
+        });
+        subjectsGridEl.appendChild(card);
+      });
+    }
+
+    function openSubject(subjectName) {
+      selectedSubject = subjectName;
+      selectedUnit = "الكل";
+      searchTerm = "";
+      searchEl.value = "";
+
+      heroTitleEl.textContent = subjectName;
+      heroSubtitleEl.textContent = "اختر الدرس أو التقييم لبدء التدريب الفوري مع تغذية راجعة وإعادة للأسئلة الخاطئة فقط.";
+      switchSubjectBtnEl.style.display = "inline-block";
+
+      subjectsViewEl.style.display = "none";
+      subjectViewEl.style.display = "block";
+
+      renderStats();
+      renderUnitFilters();
+      renderCards();
     }
 
     function renderUnitFilters() {
-      const units = ["الكل", ...new Set(lessons.map((item) => item.unit).filter(Boolean))];
+      const subjectItems = lessons.filter((item) => (item.subject || "مادة عامة").trim() === selectedSubject);
+      const units = ["الكل", ...new Set(subjectItems.map((item) => item.unit).filter(Boolean))];
       filtersEl.innerHTML = "";
 
       units.forEach((unit) => {
@@ -297,21 +534,23 @@
     }
 
     function renderCards() {
+      const subjectItems = lessons.filter((item) => (item.subject || "مادة عامة").trim() === selectedSubject);
       const normalizedQuery = searchTerm.trim().toLowerCase();
-      const filtered = lessons.filter((item) => {
+
+      const filtered = subjectItems.filter((item) => {
         const matchesUnit = selectedUnit === "الكل" || item.unit === selectedUnit;
         const haystack = `${item.title || ""} ${item.description || ""} ${item.subject || ""} ${item.lesson || ""}`.toLowerCase();
         const matchesSearch = !normalizedQuery || haystack.includes(normalizedQuery);
         return matchesUnit && matchesSearch;
       });
 
-      gridEl.innerHTML = "";
+      lessonsGridEl.innerHTML = "";
       if (!filtered.length) {
-        emptyEl.style.display = "block";
+        lessonsEmptyEl.style.display = "block";
         return;
       }
 
-      emptyEl.style.display = "none";
+      lessonsEmptyEl.style.display = "none";
       filtered.forEach((item) => {
         const card = document.createElement("article");
         card.className = "lesson-card";
@@ -326,18 +565,18 @@
           </div>
           <a class="start-link" href="${item.file}">ابدأ الاختبار</a>
         `;
-        gridEl.appendChild(card);
+        lessonsGridEl.appendChild(card);
       });
     }
+
+    switchSubjectBtnEl.addEventListener("click", renderSubjectsView);
 
     searchEl.addEventListener("input", (e) => {
       searchTerm = e.target.value || "";
       renderCards();
     });
 
-    renderStats();
-    renderUnitFilters();
-    renderCards();
+    renderSubjectsView();
   </script>
 </body>
 </html>
