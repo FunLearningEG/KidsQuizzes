@@ -29,4 +29,11 @@ body {
   background: linear-gradient(135deg, #1d6f8a 0%, #2d7d74 55%, #3b8d7a 100%) !important;
   border: 1px solid rgba(134, 239, 172, 0.24) !important;
   color: #f8fafc !important;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.35) !important;
+}
+
+.btn-next:hover,
+.btn-start-quiz:hover {
+  filter: brightness(1.08) !important;
+  border-color: rgba(167, 243, 208, 0.45) !important;
 }
