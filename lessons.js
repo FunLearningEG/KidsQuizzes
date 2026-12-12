@@ -633,3 +633,49 @@ window.QUIZ_LESSONS = [
     badge: "Chapter 5"
   },
   
+// ================= (Science) - Chapter 7 =================
+  {
+    id: "29-science-ch7-l1",
+    file: "science/29-science-ch7-l1.html",
+    title: "7-1 Animals that Give Birth to Babies",
+    description: "اختبار تفاعلي حول الحيوانات التي تلد وتطعم صغارها الحليب ونمو القطط وأهمية التكاثر.",
+    subject: "Science",
+    unit: "Chapter 7: Animal Growth and Reproduction",
+    lesson: "7-1",
+    questionsCount: 7,
+    badge: "Chapter 7"
+  },
+  {
+    id: "30-science-ch7-l2",
+    file: "science/30-science-ch7-l2.html",
+    title: "7-2 Animals that Lay Eggs",
+    description: "اختبار تفاعلي حول تكاثر الأسماك بالبيض والفقس وسبب وضع أعداد كبيرة من البيض في الماء.",
+    subject: "Science",
+    unit: "Chapter 7: Animal Growth and Reproduction",
+    lesson: "7-2",
+    questionsCount: 6,
+    badge: "Chapter 7"
+  },
+  {
+    id: "31-science-ch7-l3",
+    file: "science/31-science-ch7-l3.html",
+    title: "7-3 Comparing Animals and Preserving the Species",
+    description: "اختبار تفاعلي حول مقارنة الحيوانات والمحميات الطبيعية وأمثلتها في مصر مثل رأس محمد والصحراء البيضاء.",
+    subject: "Science",
+    unit: "Chapter 7: Animal Growth and Reproduction",
+    lesson: "7-3",
+    questionsCount: 7,
+    badge: "Chapter 7"
+  },
+  {
+    id: "32-science-ch7-review",
+    file: "science/32-science-ch7-review.html",
+    title: "Chapter 7 Review: Animal Growth and Reproduction",
+    description: "اختبار مراجعة شامل على الشابتر السابع بالكامل ويشمل تدريبات Try وExercise.",
+    subject: "Science",
+    unit: "Chapter 7: Animal Growth and Reproduction",
+    lesson: "Chapter Review",
+    questionsCount: 11,
+    badge: "Chapter 7"
+  },
+  
