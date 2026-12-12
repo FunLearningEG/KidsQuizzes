@@ -633,6 +633,52 @@ window.QUIZ_LESSONS = [
     badge: "Chapter 5"
   },
 
+  // ================= (Science) - Chapter 6 =================
+  {
+    id: "25-science-ch6-l1",
+    file: "science/25-science-ch6-l1.html",
+    title: "6-1 Lesson 1",
+    description: "اختبار تفاعلي على الدرس الأول من الشابتر السادس لمادة العلوم.",
+    subject: "Science",
+    unit: "Chapter 6",
+    lesson: "6-1",
+    questionsCount: 7,
+    badge: "Chapter 6"
+  },
+  {
+    id: "26-science-ch6-l2",
+    file: "science/26-science-ch6-l2.html",
+    title: "6-2 Lesson 2",
+    description: "اختبار تفاعلي على الدرس الثاني من الشابتر السادس لمادة العلوم.",
+    subject: "Science",
+    unit: "Chapter 6",
+    lesson: "6-2",
+    questionsCount: 7,
+    badge: "Chapter 6"
+  },
+  {
+    id: "27-science-ch6-l3",
+    file: "science/27-science-ch6-l3.html",
+    title: "6-3 Lesson 3",
+    description: "اختبار تفاعلي على الدرس الثالث من الشابتر السادس لمادة العلوم.",
+    subject: "Science",
+    unit: "Chapter 6",
+    lesson: "6-3",
+    questionsCount: 7,
+    badge: "Chapter 6"
+  },
+  {
+    id: "28-science-ch6-review",
+    file: "science/28-science-ch6-review.html",
+    title: "Chapter 6 Review",
+    description: "اختبار مراجعة شامل على الشابتر السادس لمادة العلوم.",
+    subject: "Science",
+    unit: "Chapter 6",
+    lesson: "Chapter Review",
+    questionsCount: 10,
+    badge: "Chapter 6"
+  },
+
   // ================= (Science) - Chapter 7 =================
   {
     id: "29-science-ch7-l1",
