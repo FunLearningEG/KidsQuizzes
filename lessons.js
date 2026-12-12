@@ -471,4 +471,73 @@ window.QUIZ_LESSONS = [
     lesson: "Enrichment",
     questionsCount: 7,
     badge: "Chapter 2"
-  }
+  },
+ 
+// ================= (Science) - Chapter 3 =================
+  {
+    id: "11-science-ch3-l1",
+    file: "science/11-science-ch3-l1.html",
+    title: "3-1 Inside the Seed",
+    description: "اختبار تفاعلي حول إنبات البذور والفلقة وتخزين النشا والجنين واختبار اليود.",
+    subject: "Science",
+    unit: "Chapter 3: Conditions for Germination",
+    lesson: "3-1",
+    questionsCount: 7,
+    badge: "Chapter 3"
+  },
+  {
+    id: "12-science-ch3-l2",
+    file: "science/12-science-ch3-l2.html",
+    title: "3-2 Water and Germination",
+    description: "اختبار تفاعلي حول مقارنة الظروف وتثبيت المتغيرات ودور الماء في إنبات البذور.",
+    subject: "Science",
+    unit: "Chapter 3: Conditions for Germination",
+    lesson: "3-2",
+    questionsCount: 7,
+    badge: "Chapter 3"
+  },
+  {
+    id: "13-science-ch3-l3",
+    file: "science/13-science-ch3-l3.html",
+    title: "3-3 Air and Germination",
+    description: "اختبار تفاعلي حول حاجة البذور للهواء للإنبات وتجربة غمر البذور بالماء.",
+    subject: "Science",
+    unit: "Chapter 3: Conditions for Germination",
+    lesson: "3-3",
+    questionsCount: 7,
+    badge: "Chapter 3"
+  },
+  {
+    id: "14-science-ch3-l4",
+    file: "science/14-science-ch3-l4.html",
+    title: "3-4 Temperature and Germination",
+    description: "اختبار تفاعلي حول أثر درجة الحرارة المناسبة والدفء ومقارنة المكان الدافئ بالثلاجة.",
+    subject: "Science",
+    unit: "Chapter 3: Conditions for Germination",
+    lesson: "3-4",
+    questionsCount: 7,
+    badge: "Chapter 3"
+  },
+  {
+    id: "15-science-ch3-l5",
+    file: "science/15-science-ch3-l5.html",
+    title: "3-5 Summary of Germination",
+    description: "اختبار تفاعلي حول شروط الإنبات الثلاثة وعوامل النمو بعد الإنبات ونتائج التجارب.",
+    subject: "Science",
+    unit: "Chapter 3: Conditions for Germination",
+    lesson: "3-5",
+    questionsCount: 7,
+    badge: "Chapter 3"
+  },
+  {
+    id: "16-science-ch3-review",
+    file: "science/16-science-ch3-review.html",
+    title: "Chapter 3 Review: Conditions for Germination",
+    description: "اختبار مراجعة شامل على الشابتر الثالث بالكامل يشمل جميع الدروس وتدريبات Try وExercise والبذور المألوفة.",
+    subject: "Science",
+    unit: "Chapter 3: Conditions for Germination",
+    lesson: "Chapter Review",
+    questionsCount: 12,
+    badge: "Chapter 3"
+  },
+ 
