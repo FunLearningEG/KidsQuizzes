@@ -370,112 +370,62 @@ window.QUIZ_LESSONS = [
     badge: "مراجعة عامة"
   },
 
-  // ================= العلوم (Science) =================
+  // ================= (Science) - Chapter 1 =================
   {
-    id: "07-science-ch2-l2",
-    file: "science/07-science-ch2-l2.html",
-    title: "2-2 Animals and Temperature",
-    description: "اختبار تفاعلي حول تأثير تغير درجات الحرارة على الحيوانات وأنشطة التكيف مع الفصول.",
+    id: "01-science-ch1-l1",
+    file: "science/01-science-ch1-l1.html",
+    title: "1-1 Bones and Muscles",
+    description: "اختبار تفاعلي حول انقباض وانبساط عضلات الذراع والمفاصل وحركة الجسم.",
     subject: "Science",
-    unit: "Chapter 2: Changes in the Seasons",
-    lesson: "2-2",
-    questionsCount: 12,
-    badge: "Chapter 2"
+    unit: "Chapter 1: Bones and Muscles",
+    lesson: "1-1",
+    questionsCount: 7,
+    badge: "Chapter 1"
   },
   {
-    id: "08-science-ch2-enrichment",
-    file: "science/08-science-ch2-enrichment.html",
-    title: "Enrichment Corner: Fennec Fox & Traditional Clothes",
-    description: "اختبار إثرائي حول ثعلب الفنك والملابس التقليدية وعلاقتها بدرجات الحرارة.",
+    id: "02-science-ch1-l2",
+    file: "science/02-science-ch1-l2.html",
+    title: "1-2 Structure of Bones",
+    description: "اختبار تفاعلي حول وظائف العظام والمفاصل والغضروف وحركة المفاصل وتدريبات الدرس.",
     subject: "Science",
-    unit: "Chapter 2: Changes in the Seasons",
-    lesson: "Enrichment",
-    questionsCount: 8,
-    badge: "Chapter 2"
+    unit: "Chapter 1: Bones and Muscles",
+    lesson: "1-2",
+    questionsCount: 10,
+    badge: "Chapter 1"
   },
   {
-    id: "15-science-ch4-l2",
-    file: "science/15-science-ch4-l2.html",
-    title: "4-2 Fertilizer and Growth",
-    description: "اختبار تفاعلي حول السماد ودوره في نمو النباتات وتدريبات الدرس.",
+    id: "03-science-ch1-l3",
+    file: "science/03-science-ch1-l3.html",
+    title: "1-3 Whole Body Skeleton",
+    description: "اختبار تفاعلي حول الهيكل العظمي والجمجمة والقفص الصدري والعمود الفقري وحماية الأعضاء.",
     subject: "Science",
-    unit: "Chapter 4: Conditions for Growth",
-    lesson: "4-2",
-    questionsCount: 12,
-    badge: "Chapter 4"
+    unit: "Chapter 1: Bones and Muscles",
+    lesson: "1-3",
+    questionsCount: 7,
+    badge: "Chapter 1"
   },
   {
-    id: "16-science-ch3-4-enrichment",
-    file: "science/16-science-ch3-4-enrichment.html",
-    title: "Enrichment Corner: The \"Magic Seeds\" & Nile's Black Soil",
-    description: "اختبار إثرائي حول البذور السحرية وتربة النيل السوداء.",
+    id: "04-science-ch1-l4",
+    file: "science/04-science-ch1-l4.html",
+    title: "1-4 Animal Bodies",
+    description: "اختبار تفاعلي حول تشابه واختلاف عظام وعضلات الحيوانات مع الإنسان وتدريبات الدرس.",
     subject: "Science",
-    unit: "Chapters 3 & 4: Conditions for Growth",
+    unit: "Chapter 1: Bones and Muscles",
+    lesson: "1-4",
+    questionsCount: 10,
+    badge: "Chapter 1"
+  },
+  {
+    id: "05-science-ch1-enrichment",
+    file: "science/05-science-ch1-enrichment.html",
+    title: "Enrichment Corner: Biomechanics of \"The Camel\"",
+    description: "اختبار إثرائي حول تكيفات الجمل الحركية والوسائد والسنام في الصحراء.",
+    subject: "Science",
+    unit: "Chapter 1: Bones and Muscles",
     lesson: "Enrichment",
     questionsCount: 7,
-    badge: "Chapters 3–4"
-  },
-  {
-    id: "17-science-ch5-l1",
-    file: "science/17-science-ch5-l1.html",
-    title: "5-1 Structure of a Luffa Flower",
-    description: "اختبار تفاعلي حول تركيب زهرة اللوف المذكرة والمؤنثة وأجزاء الزهرة وتدريباتها.",
-    subject: "Science",
-    unit: "Chapter 5: From Flower to Fruit",
-    lesson: "5-1",
-    questionsCount: 10,
-    badge: "Chapter 5"
-  },
-  {
-    id: "18-science-ch5-l2",
-    file: "science/18-science-ch5-l2.html",
-    title: "5-2 How to Use a Microscope",
-    description: "اختبار تفاعلي حول تحضير الشرائح، أجزاء المجهر، تشغيله، اتجاه الصورة، وحساب التكبير.",
-    subject: "Science",
-    unit: "Chapter 5: From Flower to Fruit",
-    lesson: "5-2",
-    questionsCount: 14,
-    badge: "Chapter 5"
-  },
-  {
-    id: "19-science-ch5-l3",
-    file: "science/19-science-ch5-l3.html",
-    title: "5-3 Pollination and How Fruits Grow",
-    description: "اختبار تفاعلي حول التلقيح وتكوّن الثمار والبذور، تجربة الزهرتين المؤنثتين، ومراجعة الفصل.",
-    subject: "Science",
-    unit: "Chapter 5: From Flower to Fruit",
-    lesson: "5-3",
-    questionsCount: 13,
-    badge: "Chapter 5"
-  },
-  {
-    id: "20-science-ch6-l1",
-    file: "science/20-science-ch6-l1.html",
-    title: "6-1 Stages of Human Growth",
-    description: "اختبار تفاعلي حول استمرار الحياة بالنمو والتكاثر وخصائص مراحل النمو البشري.",
-    subject: "Science",
-    unit: "Chapter 6: Human Growth and Reproduction",
-    lesson: "6-1",
-    questionsCount: 8,
-    badge: "Chapter 6"
-  },
-  {
-    id: "21-science-ch6-l2",
-    file: "science/21-science-ch6-l2.html",
-    title: "6-2 Similarities between Parents and Children",
-    description: "اختبار تفاعلي حول بداية الحياة من الأب والأم، دور الوالدين، ووراثة الصفات.",
-    subject: "Science",
-    unit: "Chapter 6: Human Growth and Reproduction",
-    lesson: "6-2",
-    questionsCount: 6,
-    badge: "Chapter 6"
-  },
-  {
-    id: "22-science-ch6-l3",
-    file: "science/22-science-ch6-l3.html",
-    title: "6-3 Conditions for Healthy Growth",
-    description: "اختبار تفاعلي حول الغذاء الصحي والنوم الكافي وممارسة الرياضة وأسئلة Try وExercise.",
-    subject: "Science",
+    badge: "Chapter 1"
+  }
     unit: "Chapter 6: Human Growth and Reproduction",
     lesson: "6-3",
     questionsCount: 13,
