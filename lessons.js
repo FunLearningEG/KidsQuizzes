@@ -679,3 +679,49 @@ window.QUIZ_LESSONS = [
     badge: "Chapter 7"
   },
   
+// ================= (Science) - Chapter 8 =================
+  {
+    id: "33-science-ch8-l1",
+    file: "science/33-science-ch8-l1.html",
+    title: "8-1 Clouds and Weather",
+    description: "اختبار تفاعلي حول مقياس الغطاء السحابي من 0 إلى 8 وتحديد الطقس المشمس أو الغائم أو الممطر/الثلجي.",
+    subject: "Science",
+    unit: "Chapter 8: Changes in Weather",
+    lesson: "8-1",
+    questionsCount: 7,
+    badge: "Chapter 8"
+  },
+  {
+    id: "34-science-ch8-l2",
+    file: "science/34-science-ch8-l2.html",
+    title: "8-2 Cloud Movement",
+    description: "اختبار تفاعلي حول اتجاه حركة الغيوم من الغرب إلى الشرق واستخدام النقاط المرجعية والبوصلة للتنبؤ بالطقس.",
+    subject: "Science",
+    unit: "Chapter 8: Changes in Weather",
+    lesson: "8-2",
+    questionsCount: 7,
+    badge: "Chapter 8"
+  },
+  {
+    id: "35-science-ch8-l3",
+    file: "science/35-science-ch8-l3.html",
+    title: "8-3 Weather Forecast",
+    description: "اختبار تفاعلي حول صور الأقمار الاصطناعية والرادار الجوي وقراءة طقس مصر والخماسين وبخار الماء قرب النيل.",
+    subject: "Science",
+    unit: "Chapter 8: Changes in Weather",
+    lesson: "8-3",
+    questionsCount: 8,
+    badge: "Chapter 8"
+  },
+  {
+    id: "36-science-ch8-review",
+    file: "science/36-science-ch8-review.html",
+    title: "Chapter 8 Review: Changes in Weather",
+    description: "اختبار مراجعة شامل على الشابتر الثامن بالكامل ويشمل تدريبات Try وExercise.",
+    subject: "Science",
+    unit: "Chapter 8: Changes in Weather",
+    lesson: "Chapter Review",
+    questionsCount: 10,
+    badge: "Chapter 8"
+  },
+  
