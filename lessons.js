@@ -585,5 +585,51 @@ window.QUIZ_LESSONS = [
     lesson: "Enrichment",
     questionsCount: 7,
     badge: "Chapter 4"
- },
+  },
+  
+// ================= (Science) - Chapter 5 =================
+  {
+    id: "21-science-ch5-l1",
+    file: "science/21-science-ch5-l1.html",
+    title: "5-1 Structure of a Luffa Flower",
+    description: "اختبار تفاعلي حول الفرق بين الأزهار المذكرة والمؤنثة في اللوف والقرع والسداة والمدقة وحبوب اللقاح.",
+    subject: "Science",
+    unit: "Chapter 5: From Flower to Fruit",
+    lesson: "5-1",
+    questionsCount: 7,
+    badge: "Chapter 5"
+  },
+  {
+    id: "22-science-ch5-l2",
+    file: "science/22-science-ch5-l2.html",
+    title: "5-2 How to Use a Microscope",
+    description: "اختبار تفاعلي حول أجزاء المجهر وتحضير الشرائح وخطوات التركيز وحساب التكبير ومجال الرؤية.",
+    subject: "Science",
+    unit: "Chapter 5: From Flower to Fruit",
+    lesson: "5-2",
+    questionsCount: 8,
+    badge: "Chapter 5"
+  },
+  {
+    id: "23-science-ch5-l3",
+    file: "science/23-science-ch5-l3.html",
+    title: "5-3 Pollination and How Fruits Grow",
+    description: "اختبار تفاعلي حول عملية التلقيح ودور الحشرات ونمو الثمار والبذور ومصير الأزهار غير الملقحة.",
+    subject: "Science",
+    unit: "Chapter 5: From Flower to Fruit",
+    lesson: "5-3",
+    questionsCount: 7,
+    badge: "Chapter 5"
+  },
+  {
+    id: "24-science-ch5-review",
+    file: "science/24-science-ch5-review.html",
+    title: "Chapter 5 Review: From Flower to Fruit",
+    description: "اختبار مراجعة شامل على الشابتر الخامس بالكامل ويشمل تدريبات Try وExercise وReview & Practice.",
+    subject: "Science",
+    unit: "Chapter 5: From Flower to Fruit",
+    lesson: "Chapter Review",
+    questionsCount: 12,
+    badge: "Chapter 5"
+  },
   
