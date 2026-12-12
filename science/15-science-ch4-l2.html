@@ -334,16 +334,16 @@
   <div class="container">
     <div class="top-nav">
       <a class="back-link" href="../index.html">← Back to Interactive Quiz Platform</a>
-      <span class="lesson-badge">Primary 5 Science • Term 1 • Chapter 4 (4-2 &amp; Enrichment)</span>
+      <span class="lesson-badge">Primary 5 Science • Term 1 • Chapter 4 (4-2)</span>
     </div>
 
     <div class="header-card">
-      <h1>4-2 Fertilizer and Growth &amp; Enrichment Corner</h1>
-      <p>Interactive quiz covering fertilizer and nutrients for plant growth, Try &amp; Exercise review questions, and the Chapter 3 &amp; 4 enrichment stories.</p>
+      <h1>4-2 Fertilizer and Growth</h1>
+      <p>Interactive quiz covering fertilizer and nutrients for plant growth, controlling variables, and Try &amp; Exercise review questions.</p>
       <div class="progress-wrap">
         <div class="progress-meta">
-          <span id="q-counter">Question 1 of 14</span>
-          <span id="score-live">Score: 0 / 14</span>
+          <span id="q-counter">Question 1 of 12</span>
+          <span id="score-live">Score: 0 / 12</span>
         </div>
         <div class="progress-track">
           <div class="progress-fill" id="progress-fill"></div>
@@ -365,7 +365,7 @@
       <div class="result-box" id="result-box">
         <span class="q-type" id="result-tag">Quiz Result</span>
         <div class="score-circle">
-          <div class="score-num" id="final-score">0/14</div>
+          <div class="score-num" id="final-score">0/12</div>
           <div class="score-label" id="final-percent">0%</div>
         </div>
         <div class="result-msg" id="result-msg"></div>
@@ -384,12 +384,12 @@
       {
         id: 1,
         type: "Multiple Choice",
-        question: "How does fertilizer help a plant grow?",
+        question: "Why do plants need fertilizer in the soil after germinating?",
         options: [
-          "Along with water and sunlight, plants absorb nutrients from fertilizer so leaves and stems grow even bigger",
-          "Fertilizer replaces water and air completely",
-          "Fertilizer blocks sunlight from reaching the plant",
-          "Fertilizer stops the plant from growing taller"
+          "To grow bigger and stronger by absorbing nutrients from fertilizer along with water and sunlight",
+          "To replace sunlight and water completely",
+          "To stop leaves and stems from growing",
+          "To dry out the soil"
         ],
         answer: 0,
         explain: "Along with water and sunlight, plants absorb nutrients from fertilizer so their leaves and stems grow even bigger."
@@ -401,14 +401,40 @@
         options: [
           "Presence or absence of fertilizer",
           "Water, sunlight, air, temperature, type of soil, and type of plant",
-          "Amount of sunlight only",
-          "Type of plant only"
+          "Type of plant only",
+          "Amount of sunlight only"
         ],
         answer: 0,
-        explain: "Presence or absence of fertilizer is the condition changed between the two pots."
+        explain: "Presence or absence of fertilizer is the condition changed between the two setups."
       },
       {
         id: 3,
+        type: "Multiple Choice",
+        question: "When checking if plants need fertilizer to grow, which conditions are kept the same?",
+        options: [
+          "Water, sunlight, air, temperature, type of soil, and type of plant",
+          "Presence or absence of fertilizer only",
+          "Different plant types and different soil types",
+          "Water in one pot and no water in the other"
+        ],
+        answer: 0,
+        explain: "Water, sunlight, air, temperature, type of soil, and type of plant are kept the same."
+      },
+      {
+        id: 4,
+        type: "Multiple Choice",
+        question: "In the Warm Up activity, how are pot A and pot B treated differently?",
+        options: [
+          "Pot A gets only water, while pot B gets water mixed with a fixed amount of fertilizer in the same sunny place",
+          "Pot A is kept in a dark box while pot B gets sunlight",
+          "Pot A gets no water while pot B gets water",
+          "Pot A is placed in a refrigerator while pot B is in a warm room"
+        ],
+        answer: 0,
+        explain: "Pot A is given only water and pot B is given water mixed with a fixed amount of fertilizer while keeping sunlight and temperature the same."
+      },
+      {
+        id: 5,
         type: "Multiple Choice",
         question: "[Try 1(1)] Plants grown with lots of sunlight get (1) leaves and grow (2) stems.",
         options: [
@@ -417,23 +443,23 @@
           "(1) yellowish leaves and (2) long and thin stems"
         ],
         answer: 0,
-        explain: "Plants grown with plenty of sunlight get dark green leaves and grow thick and strong stems."
+        explain: "Plants grown with lots of sunlight get dark green leaves and grow thick and strong stems."
       },
       {
-        id: 4,
+        id: 6,
         type: "Multiple Choice",
         question: "[Try 1(2)] What is the 'condition to change' between the 2 pots in the experiment to check the effect of sunlight?",
         options: [
           "Presence or absence of sunlight",
           "Presence or absence of fertilizer",
-          "Type of soil only",
-          "Size of the cotton pad"
+          "Amount of water only",
+          "Type of soil only"
         ],
         answer: 0,
-        explain: "Presence or absence of sunlight is the condition changed when testing the effect of sunlight."
+        explain: "Presence or absence of sunlight is the condition changed when checking the effect of sunlight."
       },
       {
-        id: 5,
+        id: 7,
         type: "Multiple Choice",
         question: "[Try 2(1)] Seedlings grown with fertilizer ( ) than seedlings grown without it.",
         options: [
@@ -445,20 +471,19 @@
         explain: "Seedlings grown with fertilizer absorb nutrients and grow bigger than seedlings grown without it."
       },
       {
-        id: 6,
+        id: 8,
         type: "Multiple Choice",
         question: "[Try 2(2)] Which TWO are the 'conditions to keep the same' in the experiment to check the effect of fertilizer?",
         options: [
           "How sunlight hits and amount of water",
           "Amount of fertilizer in both pots",
-          "Sunlight in one pot and darkness in the other",
-          "None of these"
+          "Sunlight in one pot and darkness in the other"
         ],
         answer: 0,
-        explain: "How sunlight hits and the amount of water (along with air, temperature, soil, and plant type) are kept the same, while fertilizer is changed."
+        explain: "How sunlight hits and the amount of water are kept the same while changing fertilizer."
       },
       {
-        id: 7,
+        id: 9,
         type: "Multiple Choice",
         question: "[Exercise 1(1)] Which correctly describes a seedling grown without sunlight?",
         options: [
@@ -467,10 +492,10 @@
           "It does not grow at all"
         ],
         answer: 0,
-        explain: "Without sunlight, a seedling's leaves become yellowish and its stems grow thin and long/weak."
+        explain: "Without sunlight, leaves become yellowish and stems grow thin and long/weak."
       },
       {
-        id: 8,
+        id: 10,
         type: "Multiple Choice",
         question: "[Exercise 1(2)] Which explanation about the relationship between sunlight and plants is correct?",
         options: [
@@ -478,10 +503,10 @@
           "Plants can continue to grow healthy without sunlight, as long as they have water"
         ],
         answer: 0,
-        explain: "Plants need sunlight to make their own food and grow strong."
+        explain: "Plants need sunlight to make food and grow strong."
       },
       {
-        id: 9,
+        id: 11,
         type: "Multiple Choice",
         question: "[Exercise 1(3)] Which is NOT an effect of fertilizer on a plant?",
         options: [
@@ -490,62 +515,20 @@
           "The whole plant grows bigger"
         ],
         answer: 0,
-        explain: "Fertilizer helps plants grow bigger and stronger—it does not cause the number of leaves to decrease."
-      },
-      {
-        id: 10,
-        type: "Multiple Choice",
-        question: "[Exercise 2] Plants make nutrients by getting light from the (1) ( ), and absorb (2) ( ) to grow their bodies even bigger.",
-        options: [
-          "(1) sun (sunlight) and (2) fertilizer (nutrients)",
-          "(1) refrigerator and (2) iodine",
-          "(1) dark box and (2) salt",
-          "(1) stone and (2) dry air"
-        ],
-        answer: 0,
-        explain: "Plants make food/nutrients using light from the sun and absorb nutrients from fertilizer to grow even bigger."
-      },
-      {
-        id: 11,
-        type: "Multiple Choice",
-        question: "[Enrichment 1 - Magic Seeds in Pyramids] How were wheat seeds over 3,000 years old able to wait without rotting in ancient Egypt?",
-        options: [
-          "They 'slept' because germination conditions were not met, and Egypt's extremely dry air stopped them from rotting while starch remained inside",
-          "They stayed underwater in a cold refrigerator for 3,000 years",
-          "They grew leaves and stems inside closed stone tombs",
-          "They had no starch inside them"
-        ],
-        answer: 0,
-        explain: "Without germination conditions, seeds can stay dormant ('sleep'), and Egypt's dry air prevented rotting while starch stayed inside as an energy source."
+        explain: "Fertilizer supports plant growth—it does not decrease the number of leaves."
       },
       {
         id: 12,
         type: "Multiple Choice",
-        question: "[Enrichment 2 - Nile River's Black Soil] What did annual floods bring from the mountains of Ethiopia to create rich farmland along the Nile?",
+        question: "[Exercise 2] Plants make nutrients by getting light from the (1) ( ), and absorb (2) ( ) to grow their bodies even bigger.",
         options: [
-          "Fine, nutrient-packed soil called silt",
-          "Dry desert sand only",
-          "Frozen ice blocks",
-          "Iodine solution"
+          "(1) sun (sunlight) and (2) fertilizer (nutrients)",
+          "(1) refrigerator and (2) dry sand",
+          "(1) dark box and (2) salt",
+          "(1) rock and (2) ice"
         ],
         answer: 0,
-        explain: "Annual floods brought fine, nutrient-packed soil called silt from the mountains of Ethiopia."
-      },
-      {
-        id: 13,
-        type: "True or False",
-        question: "[Enrichment 2 - The Journey of Stones] Flowing water breaks big, sharp stones into fine mud and creates soft, loose soil that makes it easy for plant roots to stretch out and grow.",
-        options: ["True", "False"],
-        answer: 0,
-        explain: "True! Flowing water turns big stones into fine mud and soft, loose soil where roots can easily stretch and grow."
-      },
-      {
-        id: 14,
-        type: "True or False",
-        question: "In the Warm Up fertilizer experiment, pot A gets only water while pot B gets water mixed with a fixed amount of fertilizer in the same sunny place.",
-        options: ["True", "False"],
-        answer: 0,
-        explain: "True! Pot A receives only water and pot B receives water with a fixed amount of fertilizer under the same sunlight and temperature."
+        explain: "Plants make nutrients using light from the sun and absorb nutrients from fertilizer to grow even bigger."
       }
     ];
 
