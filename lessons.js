@@ -725,3 +725,58 @@ window.QUIZ_LESSONS = [
     badge: "Chapter 8"
   },
   
+  // ================= (Science) - Chapter 9 =================
+  {
+    id: "37-science-ch9-l1",
+    file: "science/37-science-ch9-l1.html",
+    title: "9-1 Water Evaporation",
+    description: "اختبار تفاعلي حول تبخر الماء إلى بخار غير مرئي والعوامل التي تزيد سرعة التبخر وجفاف الغسيل والبرك.",
+    subject: "Science",
+    unit: "Chapter 9: Water Cycle",
+    lesson: "9-1",
+    questionsCount: 7,
+    badge: "Chapter 9"
+  },
+  {
+    id: "38-science-ch9-l2",
+    file: "science/38-science-ch9-l2.html",
+    title: "9-2 Water in the Air",
+    description: "اختبار تفاعلي حول تكثف بخار الماء عند التبريد وتكون قطرات الماء على الأسطح الباردة في الهواء.",
+    subject: "Science",
+    unit: "Chapter 9: Water Cycle",
+    lesson: "9-2",
+    questionsCount: 7,
+    badge: "Chapter 9"
+  },
+  {
+    id: "39-science-ch9-l3",
+    file: "science/39-science-ch9-l3.html",
+    title: "9-3 Where Does Water Go?",
+    description: "اختبار تفاعلي حول دورة الماء المستمرة وحرارة الشمس وتكون الغيوم والأمطار وجريان الأنهار.",
+    subject: "Science",
+    unit: "Chapter 9: Water Cycle",
+    lesson: "9-3",
+    questionsCount: 6,
+    badge: "Chapter 9"
+  },
+  {
+    id: "40-science-ch9-review",
+    file: "science/40-science-ch9-review.html",
+    title: "Chapter 9 Review: Water Cycle",
+    description: "اختبار مراجعة شامل على الشابتر التاسع بالكامل ويشمل تدريبات Try وExercise.",
+    subject: "Science",
+    unit: "Chapter 9: Water Cycle",
+    lesson: "Chapter Review",
+    questionsCount: 10,
+    badge: "Chapter 9"
+  },
+  {
+    id: "41-science-ch9-enrichment",
+    file: "science/41-science-ch9-enrichment.html",
+    title: "Chapter 9 Enrichment Corner: The Nile's Water Cycle",
+    description: "اختبار ركن الإثراء حول التبخر في مصر وتكثف الندى ليلاً ورحلة المياه إلى النيل والسد العالي.",
+    subject: "Science",
+    unit: "Chapter 9: Water Cycle",
+    lesson: "Enrichment Corner",
+    questionsCount: 6,
+    badge: "Chapter 9"
