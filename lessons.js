@@ -426,7 +426,7 @@ window.QUIZ_LESSONS = [
     questionsCount: 7,
     badge: "Chapter 1"
   },
-  
+
   // ================= (Science) - Chapter 2 =================
   {
     id: "07-science-ch2-l1",
@@ -472,8 +472,8 @@ window.QUIZ_LESSONS = [
     questionsCount: 7,
     badge: "Chapter 2"
   },
- 
-// ================= (Science) - Chapter 3 =================
+
+  // ================= (Science) - Chapter 3 =================
   {
     id: "11-science-ch3-l1",
     file: "science/11-science-ch3-l1.html",
@@ -540,8 +540,8 @@ window.QUIZ_LESSONS = [
     questionsCount: 12,
     badge: "Chapter 3"
   },
-  
- // ================= (Science) - Chapter 4 =================
+
+  // ================= (Science) - Chapter 4 =================
   {
     id: "17-science-ch4-l1",
     file: "science/17-science-ch4-l1.html",
@@ -586,8 +586,8 @@ window.QUIZ_LESSONS = [
     questionsCount: 7,
     badge: "Chapter 4"
   },
-  
-// ================= (Science) - Chapter 5 =================
+
+  // ================= (Science) - Chapter 5 =================
   {
     id: "21-science-ch5-l1",
     file: "science/21-science-ch5-l1.html",
@@ -632,8 +632,8 @@ window.QUIZ_LESSONS = [
     questionsCount: 12,
     badge: "Chapter 5"
   },
-  
-// ================= (Science) - Chapter 7 =================
+
+  // ================= (Science) - Chapter 7 =================
   {
     id: "29-science-ch7-l1",
     file: "science/29-science-ch7-l1.html",
@@ -678,8 +678,8 @@ window.QUIZ_LESSONS = [
     questionsCount: 11,
     badge: "Chapter 7"
   },
-  
-// ================= (Science) - Chapter 8 =================
+
+  // ================= (Science) - Chapter 8 =================
   {
     id: "33-science-ch8-l1",
     file: "science/33-science-ch8-l1.html",
@@ -724,7 +724,7 @@ window.QUIZ_LESSONS = [
     questionsCount: 10,
     badge: "Chapter 8"
   },
-  
+
   // ================= (Science) - Chapter 9 =================
   {
     id: "37-science-ch9-l1",
@@ -826,4 +826,5 @@ window.QUIZ_LESSONS = [
     lesson: "Inquiry Cycle",
     questionsCount: 7,
     badge: "Inquiry Skills"
- 
+  }
+];
