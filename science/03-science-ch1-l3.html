@@ -339,11 +339,11 @@
 
     <div class="header-card">
       <h1>1-3 Whole Body Skeleton</h1>
-      <p>Interactive quiz covering the ~206 connected bones in the human body, the skeleton, skull, ribs, backbone, and feeling bones from the surface.</p>
+      <p>Interactive quiz covering the skeleton (~206 bones), skull, ribs, backbone, and how bones support and protect the body.</p>
       <div class="progress-wrap">
         <div class="progress-meta">
-          <span id="q-counter">Question 1 of 10</span>
-          <span id="score-live">Score: 0 / 10</span>
+          <span id="q-counter">Question 1 of 7</span>
+          <span id="score-live">Score: 0 / 7</span>
         </div>
         <div class="progress-track">
           <div class="progress-fill" id="progress-fill"></div>
@@ -365,7 +365,7 @@
       <div class="result-box" id="result-box">
         <span class="q-type" id="result-tag">Quiz Result</span>
         <div class="score-circle">
-          <div class="score-num" id="final-score">0/10</div>
+          <div class="score-num" id="final-score">0/7</div>
           <div class="score-label" id="final-percent">0%</div>
         </div>
         <div class="result-msg" id="result-msg"></div>
@@ -384,117 +384,83 @@
       {
         id: 1,
         type: "Multiple Choice",
-        question: "Approximately how many connected bones make up the human body?",
+        question: "About how many connected bones make up the human body?",
         options: [
           "About 206 connected bones",
-          "About 50 connected bones",
-          "About 500 connected bones",
-          "About 20 connected bones"
+          "About 20 connected bones",
+          "About 2,000 connected bones",
+          "About 12 connected bones"
         ],
         answer: 0,
-        explain: "The human body is made of about 206 connected bones that support the body."
+        explain: "The human body is made of about 206 connected bones forming the skeleton."
       },
       {
         id: 2,
         type: "Multiple Choice",
-        question: "What is the skeleton?",
+        question: "What does the skull do?",
         options: [
-          "The structure where many bones combine to make the shape of the whole body",
-          "The soft tissue that covers only the fingers",
-          "A single long bone in the leg",
-          "The liquid inside the joints"
-        ],
-        answer: 0,
-        explain: "The skeleton is the structure formed by many combined bones that gives the whole body its shape."
-      },
-      {
-        id: 3,
-        type: "Multiple Choice",
-        question: "What is the role of the skull?",
-        options: [
-          "It wraps and protects the soft brain like a helmet",
-          "It pumps blood to the lungs",
-          "It lets you bend your waist in different directions",
-          "It digests food in the stomach"
+          "Wraps and protects the soft brain like a helmet",
+          "Protects the heart and lungs in a cage-like shape",
+          "Forms many small connected bones along the back for bending",
+          "Pulls leg bones during running"
         ],
         answer: 0,
         explain: "The skull is a strong bone structure that wraps and protects the soft brain like a helmet."
       },
       {
-        id: 4,
+        id: 3,
         type: "Multiple Choice",
-        question: "Which organs are protected by the ribs in a cage-like shape?",
+        question: "Which organs do the ribs protect in a cage-like shape?",
         options: [
           "The heart and lungs",
           "The brain and eyes",
           "The knees and ankles",
-          "The fingers and toes"
+          "The ears and tongue"
         ],
         answer: 0,
         explain: "The ribs protect the heart and lungs in a cage-like shape."
       },
       {
-        id: 5,
+        id: 4,
         type: "Multiple Choice",
         question: "Why is the backbone made of many small connected bones?",
         options: [
           "To act as the pillar supporting the whole body and give flexibility to bend in different directions",
-          "To prevent the body from bending at all",
-          "To replace the skull around the brain",
-          "To store air inside the chest"
+          "To prevent any bending of the body",
+          "To wrap around the brain inside the head",
+          "To act as soft muscle tissue"
         ],
         answer: 0,
-        explain: "The backbone supports the whole body as a pillar and consists of many small connected bones for flexibility."
+        explain: "The backbone supports the whole body and consists of many small connected bones that give flexibility so you can bend in different directions."
+      },
+      {
+        id: 5,
+        type: "Multiple Choice",
+        question: "What is the structure where many bones combine to make the shape of the whole body called?",
+        options: [
+          "The skeleton",
+          "The cartilage",
+          "The biceps",
+          "The callus"
+        ],
+        answer: 0,
+        explain: "The structure where many bones combine to form the shape of the whole body is called the skeleton."
       },
       {
         id: 6,
         type: "True or False",
-        question: "Bones only support the body and do not have a role in protecting organs.",
+        question: "Bones only support the body and do not play a role in protecting it.",
         options: ["True", "False"],
         answer: 1,
-        explain: "False! Bones both support the body and protect vital organs such as the brain, heart, and lungs."
+        explain: "False! Bones both support the body and protect important organs like the brain, heart, and lungs."
       },
       {
         id: 7,
         type: "True or False",
-        question: "When you touch the middle of your back, you can feel bumpy bones lined up vertically, which is the backbone.",
+        question: "Touching the middle of your back lets you feel bumpy bones lined up vertically, which form the backbone.",
         options: ["True", "False"],
         answer: 0,
-        explain: "True! Touching the middle of your back lets you feel the vertically lined bumpy bones of the backbone."
-      },
-      {
-        id: 8,
-        type: "True or False",
-        question: "When you take a deep breath and touch your chest, you can feel many thin bones located under the skin.",
-        options: ["True", "False"],
-        answer: 0,
-        explain: "True! You can feel the thin bones of the rib cage beneath the skin of your chest."
-      },
-      {
-        id: 9,
-        type: "Multiple Choice",
-        question: "Which part of the skeleton is described as the pillar that supports the whole body?",
-        options: [
-          "The backbone",
-          "The skull",
-          "The ribs",
-          "The finger joints"
-        ],
-        answer: 0,
-        explain: "The backbone acts as the pillar of the body and supports the whole body."
-      },
-      {
-        id: 10,
-        type: "Multiple Choice",
-        question: "What do you feel when you touch your head in the Warm Up activity?",
-        options: [
-          "A hard, strong bone structure that protects the brain",
-          "Soft, bumpy bones lined up vertically",
-          "Thin bones that move in and out with breathing",
-          "Flexible muscles that contract and relax"
-        ],
-        answer: 0,
-        explain: "Touching your head reveals the hard skull that protects the brain."
+        explain: "True! The backbone runs vertically along the back and can be felt as connected bumpy bones."
       }
     ];
 
