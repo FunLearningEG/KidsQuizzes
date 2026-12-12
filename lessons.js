@@ -104,8 +104,8 @@ window.QUIZ_LESSONS = [
   {
     id: "10-arabic-u2-l4",
     file: "arabic/10-Arabic-U2-L4.html",
-    title: "الدرس الرابع (النص الشعري): أَغْلَى هَدِيَّةٍ",
-    description: "اختبار النص الشعري «أَغْلَى هَدِيَّةٍ» ومفرداته والترادف والتضاد والتعبيرات المجازية.",
+    title: "الدرس الرابع (النص الشعري): أَغْلَى هَدِيَّةٍ",
+    description: "اختبار النص الشعري «أَغْلَى هَدِيَّةٍ» ومفرداته والترادف والتضاد والتعبيرات المجازية.",
     subject: "اللغة العربية",
     unit: "الوحدة الثانية: فن التواصل",
     lesson: "الدرس الرابع",
@@ -161,8 +161,8 @@ window.QUIZ_LESSONS = [
   {
     id: "15-arabic-u3-l3",
     file: "arabic/15-Arabic-U3-L3.html",
-    title: "الدرس الثالث (القراءة): حَائِرٌ أَمَامَ مَحَلِّ الزُّهُورِ",
-    description: "اختبار درس «حَائِرٌ أَمَامَ مَحَلِّ الزُّهُورِ» والحقيقة والرأي، وإعراب ظرفي الزمان والمكان، والهمزة المتطرفة على الألف، وكتابة اليوميات.",
+    title: "الدرس الثالث (القراءة): حَائِرٌ أَمَامَ مَحَلِّ الزُّهُورِ",
+    description: "اختبار درس «حَائِرٌ أَمَامَ مَحَلِّ الزُّهُورِ» والحقيقة والرأي، وإعراب ظرفي الزمان والمكان، والهمزة المتطرفة على الألف، وكتابة اليوميات.",
     subject: "اللغة العربية",
     unit: "الوحدة الثالثة: جمال الاختلاف",
     lesson: "الدرس الثالث",
@@ -172,8 +172,8 @@ window.QUIZ_LESSONS = [
   {
     id: "16-arabic-u3-l4",
     file: "arabic/16-Arabic-U3-L4.html",
-    title: "الدرس الرابع (النص الشعري): جَمَالُ التَّنَوُّعِ",
-    description: "اختبار النص الشعري «جَمَالُ التَّنَوُّعِ» للشاعر محمد عرب صالح ومفرداته وجمالياته والموازنة بين الأبيات.",
+    title: "الدرس الرابع (النص الشعري): جَمَالُ التَّنَوُّعِ",
+    description: "اختبار النص الشعري «جَمَالُ التَّنَوُّعِ» للشاعر محمد عرب صالح ومفرداته وجمالياته والموازنة بين الأبيات.",
     subject: "اللغة العربية",
     unit: "الوحدة الثالثة: جمال الاختلاف",
     lesson: "الدرس الرابع",
@@ -368,5 +368,117 @@ window.QUIZ_LESSONS = [
     lesson: "الفصل الدراسي الأول",
     questionsCount: 30,
     badge: "مراجعة عامة"
+  },
+
+  // ================= العلوم (Science) =================
+  {
+    id: "07-science-ch2-l2",
+    file: "science/07-science-ch2-l2.html",
+    title: "2-2 Animals and Temperature",
+    description: "اختبار تفاعلي حول تأثير تغير درجات الحرارة على الحيوانات وأنشطة التكيف مع الفصول.",
+    subject: "Science",
+    unit: "Chapter 2: Changes in the Seasons",
+    lesson: "2-2",
+    questionsCount: 12,
+    badge: "Chapter 2"
+  },
+  {
+    id: "08-science-ch2-enrichment",
+    file: "science/08-science-ch2-enrichment.html",
+    title: "Enrichment Corner: Fennec Fox & Traditional Clothes",
+    description: "اختبار إثرائي حول ثعلب الفنك والملابس التقليدية وعلاقتها بدرجات الحرارة.",
+    subject: "Science",
+    unit: "Chapter 2: Changes in the Seasons",
+    lesson: "Enrichment",
+    questionsCount: 8,
+    badge: "Chapter 2"
+  },
+  {
+    id: "15-science-ch4-l2",
+    file: "science/15-science-ch4-l2.html",
+    title: "4-2 Fertilizer and Growth",
+    description: "اختبار تفاعلي حول السماد ودوره في نمو النباتات وتدريبات الدرس.",
+    subject: "Science",
+    unit: "Chapter 4: Conditions for Growth",
+    lesson: "4-2",
+    questionsCount: 12,
+    badge: "Chapter 4"
+  },
+  {
+    id: "16-science-ch3-4-enrichment",
+    file: "science/16-science-ch3-4-enrichment.html",
+    title: "Enrichment Corner: The \"Magic Seeds\" & Nile's Black Soil",
+    description: "اختبار إثرائي حول البذور السحرية وتربة النيل السوداء.",
+    subject: "Science",
+    unit: "Chapters 3 & 4: Conditions for Growth",
+    lesson: "Enrichment",
+    questionsCount: 7,
+    badge: "Chapters 3–4"
+  },
+  {
+    id: "17-science-ch5-l1",
+    file: "science/17-science-ch5-l1.html",
+    title: "5-1 Structure of a Luffa Flower",
+    description: "اختبار تفاعلي حول تركيب زهرة اللوف المذكرة والمؤنثة وأجزاء الزهرة وتدريباتها.",
+    subject: "Science",
+    unit: "Chapter 5: From Flower to Fruit",
+    lesson: "5-1",
+    questionsCount: 10,
+    badge: "Chapter 5"
+  },
+  {
+    id: "18-science-ch5-l2",
+    file: "science/18-science-ch5-l2.html",
+    title: "5-2 How to Use a Microscope",
+    description: "اختبار تفاعلي حول تحضير الشرائح، أجزاء المجهر، تشغيله، اتجاه الصورة، وحساب التكبير.",
+    subject: "Science",
+    unit: "Chapter 5: From Flower to Fruit",
+    lesson: "5-2",
+    questionsCount: 14,
+    badge: "Chapter 5"
+  },
+  {
+    id: "19-science-ch5-l3",
+    file: "science/19-science-ch5-l3.html",
+    title: "5-3 Pollination and How Fruits Grow",
+    description: "اختبار تفاعلي حول التلقيح وتكوّن الثمار والبذور، تجربة الزهرتين المؤنثتين، ومراجعة الفصل.",
+    subject: "Science",
+    unit: "Chapter 5: From Flower to Fruit",
+    lesson: "5-3",
+    questionsCount: 13,
+    badge: "Chapter 5"
+  },
+  {
+    id: "20-science-ch6-l1",
+    file: "science/20-science-ch6-l1.html",
+    title: "6-1 Stages of Human Growth",
+    description: "اختبار تفاعلي حول استمرار الحياة بالنمو والتكاثر وخصائص مراحل النمو البشري.",
+    subject: "Science",
+    unit: "Chapter 6: Human Growth and Reproduction",
+    lesson: "6-1",
+    questionsCount: 8,
+    badge: "Chapter 6"
+  },
+  {
+    id: "21-science-ch6-l2",
+    file: "science/21-science-ch6-l2.html",
+    title: "6-2 Similarities between Parents and Children",
+    description: "اختبار تفاعلي حول بداية الحياة من الأب والأم، دور الوالدين، ووراثة الصفات.",
+    subject: "Science",
+    unit: "Chapter 6: Human Growth and Reproduction",
+    lesson: "6-2",
+    questionsCount: 6,
+    badge: "Chapter 6"
+  },
+  {
+    id: "22-science-ch6-l3",
+    file: "science/22-science-ch6-l3.html",
+    title: "6-3 Conditions for Healthy Growth",
+    description: "اختبار تفاعلي حول الغذاء الصحي والنوم الكافي وممارسة الرياضة وأسئلة Try وExercise.",
+    subject: "Science",
+    unit: "Chapter 6: Human Growth and Reproduction",
+    lesson: "6-3",
+    questionsCount: 13,
+    badge: "Chapter 6"
   }
 ];
