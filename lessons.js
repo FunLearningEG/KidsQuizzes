@@ -780,3 +780,50 @@ window.QUIZ_LESSONS = [
     lesson: "Enrichment Corner",
     questionsCount: 6,
     badge: "Chapter 9"
+  },
+
+  // ================= (Science) - Inquiry Skills =================
+  {
+    id: "42-science-inquiry-fair-tests",
+    file: "science/42-science-inquiry-fair-tests.html",
+    title: "How to Do Science: Fair Tests",
+    description: "اختبار تفاعلي حول إجراء الاختبار العادل بتغيير متغير واحد فقط وتثبيت باقي العوامل.",
+    subject: "Science",
+    unit: "Scientific Inquiry Skills",
+    lesson: "Fair Tests",
+    questionsCount: 6,
+    badge: "Inquiry Skills"
+  },
+  {
+    id: "43-science-inquiry-microscope",
+    file: "science/43-science-inquiry-microscope.html",
+    title: "How to Use Observation Tools: The Microscope (Review)",
+    description: "اختبار تفاعلي حول أجزاء المجهر وخطوات تشغيله الصحيحة وحماية الشريحة والعدسة.",
+    subject: "Science",
+    unit: "Scientific Inquiry Skills",
+    lesson: "The Microscope",
+    questionsCount: 7,
+    badge: "Inquiry Skills"
+  },
+  {
+    id: "44-science-inquiry-tracking-changes",
+    file: "science/44-science-inquiry-tracking-changes.html",
+    title: "Recording Observations and Experiments: Tracking Changes",
+    description: "اختبار تفاعلي حول تتبع التغيرات بالرسوم البيانية ومراقبة نمو النبات واختبار النشا باليود.",
+    subject: "Science",
+    unit: "Scientific Inquiry Skills",
+    lesson: "Tracking Changes",
+    questionsCount: 6,
+    badge: "Inquiry Skills"
+  },
+  {
+    id: "45-science-inquiry-cycle",
+    file: "science/45-science-inquiry-cycle.html",
+    title: "How to Do Science (Scientific Inquiry Cycle)",
+    description: "اختبار تفاعلي حول الخطوات الست لدورة الاستقصاء العلمي ونصائح الاختبار العادل.",
+    subject: "Science",
+    unit: "Scientific Inquiry Skills",
+    lesson: "Inquiry Cycle",
+    questionsCount: 7,
+    badge: "Inquiry Skills"
+ 
