@@ -640,7 +640,7 @@ window.QUIZ_LESSONS = [
     title: "6-1 Lesson 1",
     description: "اختبار تفاعلي على الدرس الأول من الشابتر السادس لمادة العلوم.",
     subject: "Science",
-    unit: "Chapter 6",
+    unit: "Chapter 6: Human Growth and Reproduction",
     lesson: "6-1",
     questionsCount: 7,
     badge: "Chapter 6"
@@ -651,7 +651,7 @@ window.QUIZ_LESSONS = [
     title: "6-2 Lesson 2",
     description: "اختبار تفاعلي على الدرس الثاني من الشابتر السادس لمادة العلوم.",
     subject: "Science",
-    unit: "Chapter 6",
+    unit: "Chapter 6: Human Growth and Reproduction",
     lesson: "6-2",
     questionsCount: 7,
     badge: "Chapter 6"
@@ -662,7 +662,7 @@ window.QUIZ_LESSONS = [
     title: "6-3 Lesson 3",
     description: "اختبار تفاعلي على الدرس الثالث من الشابتر السادس لمادة العلوم.",
     subject: "Science",
-    unit: "Chapter 6",
+    unit: "Chapter 6: Human Growth and Reproduction",
     lesson: "6-3",
     questionsCount: 7,
     badge: "Chapter 6"
@@ -673,7 +673,7 @@ window.QUIZ_LESSONS = [
     title: "Chapter 6 Review",
     description: "اختبار مراجعة شامل على الشابتر السادس لمادة العلوم.",
     subject: "Science",
-    unit: "Chapter 6",
+    unit: "Chapter 6: Human Growth and Reproduction",
     lesson: "Chapter Review",
     questionsCount: 10,
     badge: "Chapter 6"
