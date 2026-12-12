@@ -338,12 +338,12 @@
     </div>
 
     <div class="header-card">
-      <h1>2-1 Changes over a Year: A Plant's Yearly Cycle</h1>
-      <p>Interactive quiz covering seasonal temperature effects on plants in summer and winter, seed production, and yearly plant cycles such as luffa and tomato.</p>
+      <h1>2-1 Changes over a Year</h1>
+      <p>Interactive quiz covering a plant's yearly cycle across warm and cold seasons, luffa and tomato growth stages, and seed production.</p>
       <div class="progress-wrap">
         <div class="progress-meta">
-          <span id="q-counter">Question 1 of 10</span>
-          <span id="score-live">Score: 0 / 10</span>
+          <span id="q-counter">Question 1 of 7</span>
+          <span id="score-live">Score: 0 / 7</span>
         </div>
         <div class="progress-track">
           <div class="progress-fill" id="progress-fill"></div>
@@ -365,7 +365,7 @@
       <div class="result-box" id="result-box">
         <span class="q-type" id="result-tag">Quiz Result</span>
         <div class="score-circle">
-          <div class="score-num" id="final-score">0/10</div>
+          <div class="score-num" id="final-score">0/7</div>
           <div class="score-label" id="final-percent">0%</div>
         </div>
         <div class="result-msg" id="result-msg"></div>
@@ -384,117 +384,83 @@
       {
         id: 1,
         type: "Multiple Choice",
-        question: "What mainly causes plants to grow and change their appearance significantly throughout the year?",
+        question: "What happens to many plants in summer when the temperature is high?",
+        options: [
+          "Seeds sprout, stems grow tall, leaves spread wide, and plants produce flowers",
+          "Plants freeze and stop sprouting seeds",
+          "Plants lose all seeds without ever flowering",
+          "Plants turn into rocks"
+        ],
+        answer: 0,
+        explain: "When temperatures are high in summer, seeds sprout, stems grow tall, leaves spread wide, and plants produce flowers."
+      },
+      {
+        id: 2,
+        type: "Multiple Choice",
+        question: "What happens to plants in winter when the temperature is low?",
+        options: [
+          "Plants start to wither, but they produce seeds to continue the cycle in the next warm season",
+          "Plants grow tallest and bloom most flowers",
+          "Plants disappear completely without leaving seeds",
+          "Plants turn into animals"
+        ],
+        answer: 0,
+        explain: "In cold winter temperatures, plants start to wither while producing seeds that wait for the next warm season to continue their life cycle."
+      },
+      {
+        id: 3,
+        type: "Multiple Choice",
+        question: "What is the correct order of stages in a plant's yearly cycle?",
+        options: [
+          "Seeds sprout → Flowers bloom → Fruit grows",
+          "Fruit grows → Flowers bloom → Seeds sprout",
+          "Seeds sprout → Fruit grows → Flowers bloom",
+          "Flowers bloom → Seeds sprout → Fruit grows"
+        ],
+        answer: 0,
+        explain: "In a plant's yearly cycle, seeds sprout first, then flowers bloom, and then fruit grows."
+      },
+      {
+        id: 4,
+        type: "Multiple Choice",
+        question: "Inside a withered brown luffa fruit, why are seeds important?",
+        options: [
+          "They continue the plant's life cycle and can sprout in the next warm season",
+          "They make the plant wither permanently with no next generation",
+          "They are only used to cool the soil",
+          "They stop the plant from growing again"
+        ],
+        answer: 0,
+        explain: "Plants do not just 'wither and die'—they leave seeds behind to sprout and continue the life cycle the following year."
+      },
+      {
+        id: 5,
+        type: "Multiple Choice",
+        question: "What mainly drives seasonal changes in plant growth and appearance in a yearly cycle?",
         options: [
           "Seasonal temperature changes",
-          "The color of the garden fence",
-          "The number of rocks in the soil",
-          "The size of the leaves only"
+          "Changing the color of the pot only",
+          "Removing all sunlight all year",
+          "Keeping temperature frozen every day"
         ],
         answer: 0,
         explain: "Plants grow and change their appearance significantly depending on seasonal temperature."
       },
       {
-        id: 2,
-        type: "Multiple Choice",
-        question: "What happens to plants in summer when the temperature is high?",
-        options: [
-          "Seeds sprout, stems grow tall, leaves spread wide, and flowers are produced",
-          "Plants wither completely and stop producing seeds",
-          "Seeds freeze inside the ground without sprouting",
-          "Leaves fall off and roots turn into stones"
-        ],
-        answer: 0,
-        explain: "In summer (when temperature is high), seeds sprout, stems grow tall, leaves spread wide, and flowers are produced."
-      },
-      {
-        id: 3,
-        type: "Multiple Choice",
-        question: "What happens to plants in winter when the temperature is low?",
-        options: [
-          "Plants start to wither, but they produce seeds for the next generation and wait for the next warm season",
-          "Plants sprout and bloom more than in summer",
-          "Plants disappear without leaving any seeds",
-          "Stems grow taller and produce bright flowers"
-        ],
-        answer: 0,
-        explain: "In winter (when temperature is low), plants start to wither, but they produce seeds for the next generation and wait for the next warm season."
-      },
-      {
-        id: 4,
-        type: "Multiple Choice",
-        question: "What is inside the withered brown luffa fruit shown in the lesson?",
-        options: [
-          "Many seeds packed inside that will sprout the following year",
-          "Pure liquid water only",
-          "Green flowers ready to open in winter",
-          "Small pebbles from the soil"
-        ],
-        answer: 0,
-        explain: "Inside the withered brown fruit, there are many seeds packed in that will sprout next year to continue the life cycle."
-      },
-      {
-        id: 5,
-        type: "True or False",
-        question: "When a plant withers in winter, it simply dies with no way to continue its life cycle the following year.",
-        options: ["True", "False"],
-        answer: 1,
-        explain: "False! Plants do not just 'wither and die'; they produce seeds so they can continue their life cycle the following year."
-      },
-      {
         id: 6,
         type: "True or False",
-        question: "Observing a plant's yearly cycle includes looking at when seeds are planted, when flowers bloom, and when fruit turns brown.",
+        question: "Plants only wither and end their life cycle completely when winter comes, without producing seeds for the next year.",
         options: ["True", "False"],
-        answer: 0,
-        explain: "True! Tracking the order of planting seeds, blooming flowers, fruit growth, and turning brown helps us observe a plant's yearly cycle."
+        answer: 1,
+        explain: "False! Even when plants wither in cold weather, they produce seeds so the life cycle can continue in the next warm season."
       },
       {
         id: 7,
-        type: "Multiple Choice",
-        question: "In the luffa cycle shown at the beginning of the lesson, what happens after the plant grows and blooms yellow flowers?",
-        options: [
-          "Fruits form and later wither and turn brown, holding seeds for the next year",
-          "The plant turns back into unplanted soil",
-          "The yellow flowers turn into roots",
-          "The plant stops growing before any fruit appears"
-        ],
-        answer: 0,
-        explain: "After growing and blooming yellow flowers, luffa fruits develop and eventually wither and turn brown while holding seeds for the next cycle."
-      },
-      {
-        id: 8,
-        type: "Multiple Choice",
-        question: "Why do plants produce seeds before or as they wither in colder conditions?",
-        options: [
-          "To pass life to the next generation until the next warm season",
-          "To make the soil harder",
-          "To stop roots from growing",
-          "To keep leaves green all winter"
-        ],
-        answer: 0,
-        explain: "Seeds preserve the next generation so the plant can sprout and grow again in the next warm season."
-      },
-      {
-        id: 9,
         type: "True or False",
-        question: "Spreading leaves wide and growing stems tall are part of plant growth during warm summer conditions.",
+        question: "In summer, many plants spread their leaves wide and produce flowers.",
         options: ["True", "False"],
         answer: 0,
-        explain: "True! Warm summer temperatures support sprouting, tall stem growth, wide leaf spreading, and flower production."
-      },
-      {
-        id: 10,
-        type: "Multiple Choice",
-        question: "Which example of a plant's yearly cycle is illustrated in the lesson alongside luffa?",
-        options: [
-          "A tomato's yearly cycle",
-          "A pine tree without seeds",
-          "A desert cactus in snow",
-          "A seaweed cycle in the ocean"
-        ],
-        answer: 0,
-        explain: "The lesson shows a tomato's yearly cycle alongside observing how a luffa changes over the year."
+        explain: "True! Warm summer temperatures support sprouting, stem growth, wide leaves, and flower production."
       }
     ];
 
