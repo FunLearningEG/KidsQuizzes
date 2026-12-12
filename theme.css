@@ -1,0 +1,32 @@
+:root {
+  --bg-main: #0c131d !important;
+  --bg-card: #131d2b !important;
+  --bg-option: #182436 !important;
+  --bg-option-hover: #1f2f46 !important;
+  --accent-teal: #1d6f8a !important;
+  --accent-teal-bright: #2d7d74 !important;
+  --accent-violet: #3b8d7a !important;
+  --text-main: #f1f5f9 !important;
+  --text-muted: #94a3b8 !important;
+  --border-soft: rgba(148, 163, 184, 0.14) !important;
+}
+
+body {
+  background: radial-gradient(circle at top right, rgba(29, 111, 138, 0.22), transparent 45%),
+              radial-gradient(circle at bottom left, rgba(59, 141, 122, 0.16), transparent 45%),
+              var(--bg-main) !important;
+}
+
+.lesson-badge,
+.badge-chapter {
+  background: rgba(45, 125, 116, 0.18) !important;
+  color: #a7f3d0 !important;
+  border: 1px solid rgba(110, 231, 183, 0.25) !important;
+}
+
+.btn-next,
+.btn-start-quiz {
+  background: linear-gradient(135deg, #1d6f8a 0%, #2d7d74 55%, #3b8d7a 100%) !important;
+  border: 1px solid rgba(134, 239, 172, 0.24) !important;
+  color: #f8fafc !important;
+}
