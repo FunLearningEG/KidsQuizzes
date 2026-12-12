@@ -425,10 +425,50 @@ window.QUIZ_LESSONS = [
     lesson: "Enrichment",
     questionsCount: 7,
     badge: "Chapter 1"
+  },
+  
+  // ================= (Science) - Chapter 2 =================
+  {
+    id: "07-science-ch2-l1",
+    file: "science/07-science-ch2-l1.html",
+    title: "2-1 Changes over a Year",
+    description: "اختبار تفاعلي حول دورة النبات السنوية وتغير نموه حسب درجات الحرارة الموسمية وإنتاج البذور.",
+    subject: "Science",
+    unit: "Chapter 2: Changes in the Seasons",
+    lesson: "2-1",
+    questionsCount: 7,
+    badge: "Chapter 2"
+  },
+  {
+    id: "08-science-ch2-l2",
+    file: "science/08-science-ch2-l2.html",
+    title: "2-2 Animals and Temperature",
+    description: "اختبار تفاعلي حول تأثير الحرارة على نشاط الحيوانات والبيات الشتوي والطيور المهاجرة شتاءً.",
+    subject: "Science",
+    unit: "Chapter 2: Changes in the Seasons",
+    lesson: "2-2",
+    questionsCount: 7,
+    badge: "Chapter 2"
+  },
+  {
+    id: "09-science-ch2-review",
+    file: "science/09-science-ch2-review.html",
+    title: "Chapter 2 Review: Changes in the Seasons",
+    description: "اختبار مراجعة شامل على الشابتر الثاني بالكامل يشمل درسي الفصل وتدريبات Try وExercise.",
+    subject: "Science",
+    unit: "Chapter 2: Changes in the Seasons",
+    lesson: "Chapter Review",
+    questionsCount: 10,
+    badge: "Chapter 2"
+  },
+  {
+    id: "10-science-ch2-enrichment",
+    file: "science/10-science-ch2-enrichment.html",
+    title: "Enrichment Corner: Desert Wisdom, Fennec Fox & Traditional Clothes",
+    description: "اختبار إثرائي حول تكيف ثعلب الفنك مع الحرارة وتصميم الجلابية التقليدية لتدوير الهواء.",
+    subject: "Science",
+    unit: "Chapter 2: Changes in the Seasons",
+    lesson: "Enrichment",
+    questionsCount: 7,
+    badge: "Chapter 2"
   }
-    unit: "Chapter 6: Human Growth and Reproduction",
-    lesson: "6-3",
-    questionsCount: 13,
-    badge: "Chapter 6"
-  }
-];
