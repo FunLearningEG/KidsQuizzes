@@ -227,6 +227,8 @@
     .filters {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-start;
       gap: 8px;
     }
 
@@ -239,6 +241,7 @@
       border: 1px solid var(--border-soft);
       border-radius: 11px;
       padding: 8px 15px;
+      white-space: nowrap;
       cursor: pointer;
       transition: background 0.18s, color 0.18s, border-color 0.18s;
     }
@@ -455,6 +458,23 @@
         .toLowerCase();
     }
 
+    function getUnitSortOrder(unitName, subjectName) {
+      const normalized = String(unitName || "").trim();
+      if (normalized === "الكل") return -100;
+
+      if (normalizeSubjectKey(subjectName) === "science") {
+        const chapterMatch = normalized.match(/^chapter\s+(\d+)/i);
+        if (chapterMatch) {
+          return Number(chapterMatch[1]);
+        }
+        if (/inquiry/i.test(normalized)) {
+          return 999;
+        }
+      }
+
+      return 500;
+    }
+
     function getSubjectsList() {
       const grouped = new Map();
 
@@ -580,7 +600,16 @@
       const subjectItems = lessons.filter(
         (item) => normalizeSubjectKey(item.subject) === normalizeSubjectKey(selectedSubject)
       );
-      const units = ["الكل", ...new Set(subjectItems.map((item) => item.unit).filter(Boolean))];
+      const uniqueUnits = [...new Set(subjectItems.map((item) => item.unit).filter(Boolean))];
+
+      uniqueUnits.sort((a, b) => {
+        const orderA = getUnitSortOrder(a, selectedSubject);
+        const orderB = getUnitSortOrder(b, selectedSubject);
+        if (orderA !== orderB) return orderA - orderB;
+        return a.localeCompare(b);
+      });
+
+      const units = ["الكل", ...uniqueUnits];
       filtersEl.innerHTML = "";
 
       units.forEach((unit) => {
