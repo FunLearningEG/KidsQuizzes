@@ -540,4 +540,50 @@ window.QUIZ_LESSONS = [
     questionsCount: 12,
     badge: "Chapter 3"
   },
- 
+  
+ // ================= (Science) - Chapter 4 =================
+  {
+    id: "17-science-ch4-l1",
+    file: "science/17-science-ch4-l1.html",
+    title: "4-1 Sunlight and Growth",
+    description: "اختبار تفاعلي حول دور ضوء الشمس في صنع الغذاء ونمو النبات وتثبيت العوامل في التجارب.",
+    subject: "Science",
+    unit: "Chapter 4: Conditions for Growth",
+    lesson: "4-1",
+    questionsCount: 7,
+    badge: "Chapter 4"
+  },
+  {
+    id: "18-science-ch4-l2",
+    file: "science/18-science-ch4-l2.html",
+    title: "4-2 Fertilizer and Growth",
+    description: "اختبار تفاعلي حول أثر السماد والعناصر الغذائية في التربة على نمو النبات وزيادة طوله وحجمه.",
+    subject: "Science",
+    unit: "Chapter 4: Conditions for Growth",
+    lesson: "4-2",
+    questionsCount: 7,
+    badge: "Chapter 4"
+  },
+  {
+    id: "19-science-ch4-review",
+    file: "science/19-science-ch4-review.html",
+    title: "Chapter 4 Review: Conditions for Growth",
+    description: "اختبار مراجعة شامل على الشابتر الرابع بالكامل يشمل درسي الفصل وتدريبات Try وExercise.",
+    subject: "Science",
+    unit: "Chapter 4: Conditions for Growth",
+    lesson: "Chapter Review",
+    questionsCount: 9,
+    badge: "Chapter 4"
+  },
+  {
+    id: "20-science-ch3-ch4-enrichment",
+    file: "science/20-science-ch3-ch4-enrichment.html",
+    title: "Enrichment Corner (Ch 3 & 4): The \"Magic Seeds\"",
+    description: "اختبار إثرائي مدمج للشابتر 3 و4 حول البذور القديمة وسكونها وطمي النيل الغني بالعناصر الغذائية.",
+    subject: "Science",
+    unit: "Chapter 4: Conditions for Growth",
+    lesson: "Enrichment",
+    questionsCount: 7,
+    badge: "Chapter 4"
+ },
+  
